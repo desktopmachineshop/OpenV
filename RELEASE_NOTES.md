@@ -42,6 +42,8 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## 0.37.0 — 2026-11-20
 
+Stable channel release since 2026-12-02.
+
 ### New features
 
 - **Cover photos for projects.** Give a project a cover photo from the
