@@ -9,6 +9,13 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+### Security fixes
+
+- **Updated the app's page router.** OpenV now uses a version of its
+  page-routing library with the fixes for three advisories published this
+  month, which describe a denial of service, prototype pollution and
+  cross-site scripting.
+
 ### Maintenance updates
 
 - **The help panel's manual comes with OpenV.** The manual pages the help
