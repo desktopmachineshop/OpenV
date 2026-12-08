@@ -9,6 +9,8 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+## 0.38.0 — 2026-12-02
+
 ### New features
 
 - **Email an interview invite, and add someone with no account to a
@@ -39,6 +41,8 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
   and removed.
 
 ## 0.37.0 — 2026-11-20
+
+Stable channel release since 2026-12-02.
 
 ### New features
 
