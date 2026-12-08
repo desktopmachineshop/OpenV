@@ -1,381 +1,328 @@
 package help
 
 import (
-	"context"
-	"crypto/hmac"
-	"crypto/sha256"
-	"encoding/base64"
+	"compress/gzip"
 	"encoding/json"
 	"errors"
-	"net/http"
-	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
-	"sync"
 	"testing"
 )
 
-// secret is the fake embed secret both sides of the tests sign with.
-var secret = strings.Repeat("k", 32)
+const base = "https://manual.openv.invalid/"
 
-// fakeOpenD answers the embed help API for the lines in published, checks
-// every token, and records entitlement syncs.
-type fakeOpenD struct {
-	t         *testing.T
-	url       string
-	published map[string]bool // lines with docs
-	mu        sync.Mutex
-	synced    []string        // org slugs upserted
-	known     map[string]bool // org slugs OpenD has a reader for
-	calls     int
+// testBundle is a small bundle as help-bundle.mjs writes it, for one line.
+func testBundle(line string) map[string]any {
+	return map[string]any{
+		"format": 1, "base": base, "line": line, "release": line, "title": "OpenV",
+		"apps": map[string]any{
+			App: map[string]any{
+				"default": "home",
+				"routes": []map[string]any{
+					{"key": "projects.settings", "segments": []string{"projects", "*", "settings"}},
+					{"key": "projects.detail", "segments": []string{"projects", "*"}},
+					{"key": "vv", "segments": []string{"vv", "**"}},
+				},
+				"keys": map[string]any{
+					"home":                 map[string]any{"topic_id": "topics/index"},
+					"projects":             map[string]any{"topic_id": "topics/projects/index"},
+					"projects.settings":    map[string]any{"topic_id": "topics/projects/settings"},
+					"settings.members":     map[string]any{"topic_id": "topics/projects/members", "fragment": "invite"},
+					"settings":             map[string]any{"topic_id": "topics/settings"},
+					"vv":                   map[string]any{"topic_id": "topics/vv/test-runs"},
+					"vv.runs.record":       map[string]any{"topic_id": "topics/vv/record"},
+					"unrelated.share-link": map[string]any{"topic_id": "topics/share"},
+				},
+			},
+		},
+		"topics": map[string]any{
+			"topics/index":             topic("Welcome "+line, "Start here.", "OpenV keeps requirements."),
+			"topics/projects/index":    topic("Projects", "", "A project holds artifacts."),
+			"topics/projects/settings": topic("Project settings", "", "Rename or archive a project."),
+			"topics/projects/members":  topic("Project access", "", "Invite members to a project."),
+			"topics/settings":          topic("Settings", "", "Workspace settings."),
+			"topics/share":             topic("Share links", "", "Share a read-only view."),
+			"topics/vv/record":         topic("Record results", "", "Record a test result."),
+			"topics/vv/test-runs": map[string]any{
+				"title": "Test runs", "shortdesc": "Runs.", "text": "A test run records results for test cases.",
+				"html": `<article><p onclick="x()">See <a href="` + base + `topics/vv/gaps.html#g">gaps</a>` +
+					`<script>alert(1)</script><img src="` + base + `x.png"></p></article>`,
+				"related": []map[string]string{{"topic_id": "topics/vv/gaps", "title": "Gaps"}},
+			},
+			"topics/vv/gaps": topic("Gaps", "Find what is not verified.", strings.Repeat("word ", 40)+
+				"verification gaps are requirements with no passing test "+strings.Repeat("tail ", 40)),
+		},
+	}
 }
 
-func newFake(t *testing.T, lines ...string) (*fakeOpenD, *httptest.Server) {
-	f := &fakeOpenD{t: t, published: map[string]bool{}, known: map[string]bool{}}
+func topic(title, shortdesc, text string) map[string]any {
+	return map[string]any{"title": title, "shortdesc": shortdesc, "text": text, "html": "<p>" + text + "</p>"}
+}
+
+func writeBundle(t *testing.T, dir, name string, b any) {
+	t.Helper()
+	f, err := os.Create(filepath.Join(dir, name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	zw := gzip.NewWriter(f)
+	if err := json.NewEncoder(zw).Encode(b); err != nil {
+		t.Fatal(err)
+	}
+	if err := zw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func load(t *testing.T, lines ...string) *Service {
+	t.Helper()
+	dir := t.TempDir()
 	for _, l := range lines {
-		f.published[l] = true
+		writeBundle(t, dir, l+".json.gz", testBundle(l))
 	}
-	srv := httptest.NewServer(f)
-	t.Cleanup(srv.Close)
-	f.url = srv.URL
-	return f, srv
+	s, err := Load(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
 }
 
-func (f *fakeOpenD) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if r.URL.Path == "/admin/api/entitlements/sync" {
-		if r.Header.Get("Authorization") != "Bearer admin" {
-			w.WriteHeader(401)
-			return
+func TestLoadIsOffWithoutBundles(t *testing.T) {
+	for _, dir := range []string{"", t.TempDir(), filepath.Join(t.TempDir(), "missing")} {
+		s, err := Load(dir)
+		if s != nil || err != nil {
+			t.Errorf("Load(%q) = %v, %v; want nil, nil", dir, s, err)
 		}
-		var body struct {
-			Orgs []struct {
-				Slug         string `json:"slug"`
-				Entitlements struct {
-					Products []string `json:"products"`
-					Version  string   `json:"version"`
-				} `json:"entitlements"`
-				Readers []string `json:"readers"`
-			} `json:"orgs"`
-		}
-		_ = json.NewDecoder(r.Body).Decode(&body)
-		for _, o := range body.Orgs {
-			f.synced = append(f.synced, o.Slug)
-			f.known[o.Slug] = true
-		}
-		w.WriteHeader(200)
-		return
 	}
-	f.calls++
-	claims := f.verify(r.Header.Get("Authorization"))
-	if claims == nil {
-		w.WriteHeader(401)
-		return
-	}
-	org := claims["org"].(string)
-	if !f.known[org] {
-		w.WriteHeader(403)
-		_, _ = w.Write([]byte(`{"error":"no access"}`))
-		return
-	}
-	// openv-0-23-business -> 0.23
-	parts := strings.Split(org, "-")
-	line := parts[1] + "." + parts[2]
-	if !f.published[line] {
-		w.WriteHeader(404)
-		_, _ = w.Write([]byte(`{"error":"Nothing is published for release ` + line + ` yet."}`))
-		return
-	}
-	switch {
-	case r.URL.Path == "/api/v1/help/context" && r.URL.Query().Get("key") == "nothing":
-		w.WriteHeader(404)
-		_, _ = w.Write([]byte(`{"error":"no help for this context"}`))
-	case r.URL.Path == "/api/v1/help/context", strings.HasPrefix(r.URL.Path, "/api/v1/help/topics/"):
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"key": r.URL.Query().Get("key"), "via": "key", "fragment": nil,
-			"topicId": "topics/vv/test-runs", "title": "Test runs " + line, "shortdesc": "Runs.",
-			"html": `<article><p onclick="x()">See <a href="` + f.url + `/topics/vv/gaps.html#g">gaps</a>` +
-				`<script>alert(1)</script><img src="https://evil.example/x.png"></p></article>`,
-			"related": []map[string]string{{"topicId": "topics/vv/gaps", "title": "Gaps"}},
-			"fullUrl": f.url + "/topics/vv/test-runs.html",
-		})
-	case r.URL.Path == "/api/v1/help/search":
-		_ = json.NewEncoder(w).Encode(map[string]any{"query": r.URL.Query().Get("q"),
-			"hits": []map[string]any{{"topicId": "topics/vv/gaps", "title": "Gaps", "snippet": "…gaps…", "score": 1}}})
-	default:
-		w.WriteHeader(404)
-		_, _ = w.Write([]byte(`{"error":"not found"}`))
+	dir := t.TempDir()
+	_ = os.WriteFile(filepath.Join(dir, "notes.json.gz"), []byte("x"), 0o644)
+	_ = os.WriteFile(filepath.Join(dir, "0.3.json"), []byte("x"), 0o644)
+	if s, _ := Load(dir); s != nil {
+		t.Error("files that are not line bundles must be ignored")
 	}
 }
 
-func (f *fakeOpenD) verify(auth string) map[string]any {
-	tok, ok := strings.CutPrefix(auth, "Bearer ")
-	parts := strings.Split(tok, ".")
-	if !ok || len(parts) != 3 {
-		return nil
-	}
-	mac := hmac.New(sha256.New, []byte(secret))
-	mac.Write([]byte(parts[0] + "." + parts[1]))
-	if base64.RawURLEncoding.EncodeToString(mac.Sum(nil)) != parts[2] {
-		return nil
-	}
-	raw, _ := base64.RawURLEncoding.DecodeString(parts[1])
-	var c map[string]any
-	_ = json.Unmarshal(raw, &c)
-	if c["aud"] != f.url || c["exp"].(float64)-c["iat"].(float64) > 600 {
-		return nil
-	}
-	if c["email"] != c["org"].(string)+"@help.openv.app" {
-		return nil
-	}
-	return c
-}
-
-func service(f *fakeOpenD, admin string) *Service {
-	return NewService(Config{URL: f.url + "/", Secret: secret, AdminToken: admin}, nil)
-}
-
-func TestNewServiceIsOffWithoutURL(t *testing.T) {
-	if NewService(Config{Secret: secret}, nil) != nil {
-		t.Fatal("help must be off without the docs URL")
-	}
-	if NewService(Config{URL: "https://docs"}, nil) == nil {
-		t.Fatal("the docs URL alone turns public help on")
+func TestLines(t *testing.T) {
+	s := load(t, "0.9", "0.10", "1.0", "0.2")
+	if got := strings.Join(s.Lines(), " "); got != "1.0 0.10 0.9 0.2" {
+		t.Errorf("Lines() = %q", got)
 	}
 }
 
-// publicOpenD answers the help API anonymously, as a public OpenD site
-// does: a version it offers is served from its own line, any other from
-// the default, and the line served is named in OpenD-Release-Line.
-func publicOpenD(t *testing.T, lines ...string) (*httptest.Server, *[]string) {
-	var seen []string
-	var mu sync.Mutex
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		mu.Lock()
-		seen = append(seen, r.URL.RequestURI())
-		mu.Unlock()
-		if r.Header.Get("Authorization") != "" {
-			t.Errorf("public read sent credentials: %s", r.Header.Get("Authorization"))
-		}
-		line := lines[0]
-		for _, l := range lines {
-			if l == r.URL.Query().Get("version") {
-				line = l
-			}
-		}
-		w.Header().Set("OpenD-Release-Line", line)
-		switch r.URL.Path {
-		case "/api/v1/help/context":
-			_ = json.NewEncoder(w).Encode(map[string]any{"topicId": "topics/vv/test-runs", "title": "Test runs " + line,
-				"html": `<p>Runs<script>x()</script></p>`, "fullUrl": "https://docs/topics/vv/test-runs.html"})
-		case "/api/v1/help/search":
-			_ = json.NewEncoder(w).Encode(map[string]any{"query": r.URL.Query().Get("q"), "hits": []any{}})
-		default:
-			w.WriteHeader(404)
-		}
-	}))
-	t.Cleanup(srv.Close)
-	return srv, &seen
+func TestContextByKeyAndSanitizes(t *testing.T) {
+	s := load(t, "0.3")
+	got, err := s.Context(Profile{Line: "0.3"}, Request{Key: "vv"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.TopicID != "topics/vv/test-runs" || got.Key != "vv" || got.Via != "key" || got.Signal != "view" || got.Line != "0.3" {
+		t.Errorf("topic = %+v", got)
+	}
+	want := `<article><p>See <a href="#g" data-help-topic="topics/vv/gaps" data-help-fragment="g">gaps</a></p></article>`
+	if got.HTML != want {
+		t.Errorf("html\n got %s\nwant %s", got.HTML, want)
+	}
+	if len(got.Related) != 1 || got.Related[0].TopicID != "topics/vv/gaps" {
+		t.Errorf("related = %+v", got.Related)
+	}
 }
 
-func TestPublicModeAsksForTheLineAndReportsTheOneServed(t *testing.T) {
-	srv, seen := publicOpenD(t, "0.23", "0.22")
-	s := NewService(Config{URL: srv.URL}, nil)
-	for _, c := range []struct{ asked, served string }{{"0.22", "0.22"}, {"0.24", "0.23"}} {
-		topic, err := s.Context(context.Background(), Profile{Line: c.asked, Plan: "free"}, Request{Key: "vv.runs"})
+func TestContextResolution(t *testing.T) {
+	s := load(t, "0.3")
+	for _, tc := range []struct {
+		name                       string
+		req                        Request
+		topic, key, via, sig, frag string
+	}{
+		{"key's parent", Request{Key: "projects.archive"}, "topics/projects/index", "projects", "parent", "view", ""},
+		{"path route", Request{Path: "/projects/P1/settings?tab=x"}, "topics/projects/settings", "projects.settings", "key", "view", ""},
+		{"path wildcard rest", Request{Path: "/vv/runs/r1"}, "topics/vv/test-runs", "vv", "key", "view", ""},
+		{"path route without its own key falls to the parent", Request{Path: "/projects/p1"}, "topics/projects/index", "projects", "parent", "view", ""},
+		{"unknown path is the default", Request{Path: "/nowhere"}, "topics/index", "home", "default", "", ""},
+		{"unknown key is the default", Request{Key: "nothing.here"}, "topics/index", "home", "default", "", ""},
+		{"pane beats the view, with its fragment", Request{Path: "/projects/p1/settings", Pane: "settings.members"},
+			"topics/projects/members", "settings.members", "key", "pane", "invite"},
+		{"focus beats the pane", Request{Key: "vv", Focus: "unrelated.share-link", Pane: "settings.members"},
+			"topics/share", "unrelated.share-link", "key", "focus", ""},
+		{"action's own key", Request{Key: "home", Action: "vv.runs.record"}, "topics/vv/record", "vv.runs.record", "key", "action", ""},
+		{"a parent shared with the view waits for the view",
+			Request{Key: "vv.runs", Action: "vv.unknown"}, "topics/vv/test-runs", "vv", "parent", "view", ""},
+		{"a parent not shared is used by its signal",
+			Request{Key: "projects", Pane: "settings.unknown"}, "topics/settings", "settings", "parent", "pane", ""},
+		{"overlong signal is ignored", Request{Key: "vv", Focus: strings.Repeat("a", MaxSignal+1)}, "topics/vv/test-runs", "vv", "key", "view", ""},
+	} {
+		got, err := s.Context(Profile{Line: "0.3"}, tc.req)
 		if err != nil {
-			t.Fatal(err)
+			t.Errorf("%s: %v", tc.name, err)
+			continue
 		}
-		if topic.Line != c.served || topic.Title != "Test runs "+c.served || strings.Contains(topic.HTML, "<script") {
-			t.Fatalf("asked %s: topic = %+v", c.asked, topic)
+		if got.TopicID != tc.topic || got.Key != tc.key || got.Via != tc.via || got.Signal != tc.sig || got.Fragment != tc.frag {
+			t.Errorf("%s: got %s key=%s via=%s signal=%s fragment=%s; want %s key=%s via=%s signal=%s fragment=%s",
+				tc.name, got.TopicID, got.Key, got.Via, got.Signal, got.Fragment, tc.topic, tc.key, tc.via, tc.sig, tc.frag)
 		}
-	}
-	if _, err := s.Context(context.Background(), Profile{Line: "0.22", Plan: "business"}, Request{Key: "vv.runs"}); err != nil {
-		t.Fatal(err)
-	}
-	if len(*seen) != 2 || !strings.Contains((*seen)[0], "version=0.22") {
-		t.Fatalf("requests = %v; want one per line, cached across plans", *seen)
-	}
-	if _, err := s.Search(context.Background(), Profile{Line: "0.23"}, "gaps"); err != nil {
-		t.Fatal(err)
-	}
-	if last := (*seen)[len(*seen)-1]; !strings.Contains(last, "q=gaps") || !strings.Contains(last, "&version=0.23") {
-		t.Fatalf("search request = %s", last)
 	}
 }
 
-func TestContextProvisionsTheProfileAndSanitizes(t *testing.T) {
-	f, _ := newFake(t, "0.23")
-	s := service(f, "admin")
-	topic, err := s.Context(context.Background(), Profile{Line: "0.23", Plan: "business"}, Request{Key: "vv.runs"})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if topic.Title != "Test runs 0.23" || topic.Line != "0.23" || topic.TopicID != "topics/vv/test-runs" {
-		t.Fatalf("topic = %+v", topic)
-	}
-	if len(f.synced) != 1 || f.synced[0] != "openv-0-23-business" {
-		t.Fatalf("synced = %v", f.synced)
-	}
-	for _, bad := range []string{"<script", "onclick", "evil.example"} {
-		if strings.Contains(topic.HTML, bad) {
-			t.Errorf("html keeps %q: %s", bad, topic.HTML)
-		}
-	}
-	if !strings.Contains(topic.HTML, `data-help-topic="topics/vv/gaps"`) || !strings.Contains(topic.HTML, `data-help-fragment="g"`) {
-		t.Errorf("docs link not marked for the drawer: %s", topic.HTML)
-	}
-	if topic.FullURL != f.url+"/topics/vv/test-runs.html" {
-		t.Errorf("full url = %q", topic.FullURL)
-	}
-}
-
-func TestFallsBackToTheNewestPublishedLine(t *testing.T) {
-	f, _ := newFake(t, "0.21")
-	s := service(f, "admin")
-	topic, err := s.Context(context.Background(), Profile{Line: "0.23", Plan: "free"}, Request{Key: "vv"})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if topic.Line != "0.21" {
-		t.Fatalf("line = %q, want the newest published, 0.21", topic.Line)
-	}
-	// The choice is remembered: the next request asks 0.21 straight away.
-	before := f.calls
-	if _, err := s.Search(context.Background(), Profile{Line: "0.23", Plan: "free"}, "gaps"); err != nil {
-		t.Fatal(err)
-	}
-	if f.calls-before != 1 {
-		t.Fatalf("search took %d calls, want 1", f.calls-before)
-	}
-}
-
-func TestNoHelpForAContextIsNotFound(t *testing.T) {
-	f, _ := newFake(t, "0.23")
-	_, err := service(f, "admin").Context(context.Background(), Profile{Line: "0.23", Plan: "free"}, Request{Key: "nothing"})
-	if !errors.Is(err, ErrNotFound) {
+func TestNoDefaultAndNoMatchIsNotFound(t *testing.T) {
+	dir := t.TempDir()
+	b := testBundle("0.3")
+	b["apps"].(map[string]any)[App].(map[string]any)["default"] = ""
+	writeBundle(t, dir, "0.3.json.gz", b)
+	s, _ := Load(dir)
+	if _, err := s.Context(Profile{Line: "0.3"}, Request{Key: "nothing"}); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("err = %v, want ErrNotFound", err)
 	}
 }
 
-func TestNothingPublishedAtAllIsNotFound(t *testing.T) {
-	f, _ := newFake(t)
-	_, err := service(f, "admin").Context(context.Background(), Profile{Line: "0.3", Plan: "free"}, Request{Key: "vv"})
-	if !errors.Is(err, ErrNotFound) {
-		t.Fatalf("err = %v, want ErrNotFound", err)
+func TestLineFallback(t *testing.T) {
+	s := load(t, "0.20", "0.23", "0.25")
+	for asked, served := range map[string]string{
+		"0.23": "0.23", // its own
+		"0.24": "0.23", // the newest older line
+		"0.30": "0.25",
+		"0.19": "0.25", // older than every bundle: the newest
+		"0.40": "0.25", // too far ahead for the walk back: the newest
+		"":     "0.25",
+	} {
+		got, err := s.Context(Profile{Line: asked}, Request{Key: "home"})
+		if err != nil {
+			t.Fatalf("%q: %v", asked, err)
+		}
+		if got.Line != served || got.Title != "Welcome "+served {
+			t.Errorf("line %q served %q (%s), want %q", asked, got.Line, got.Title, served)
+		}
+	}
+	// A line too far ahead for the walk back falls to the newest too.
+	s = load(t, "0.1", "0.2")
+	if got, _ := s.Context(Profile{Line: "0.30"}, Request{Key: "home"}); got.Line != "0.2" {
+		t.Errorf("served %q, want 0.2", got.Line)
 	}
 }
 
-func TestAnswersAreCachedPerProfile(t *testing.T) {
-	f, _ := newFake(t, "0.23")
-	s := service(f, "admin")
-	ctx := context.Background()
-	for i := 0; i < 3; i++ {
-		if _, err := s.TopicByID(ctx, Profile{Line: "0.23", Plan: "free"}, "topics/vv/test-runs"); err != nil {
-			t.Fatal(err)
+func TestUnreadableBundleIsUnavailable(t *testing.T) {
+	dir := t.TempDir()
+	_ = os.WriteFile(filepath.Join(dir, "0.3.json.gz"), []byte("not gzip"), 0o644)
+	b := testBundle("0.4")
+	b["format"] = 2
+	writeBundle(t, dir, "0.4.json.gz", b)
+	s, err := Load(dir)
+	if err != nil || s == nil {
+		t.Fatalf("Load = %v, %v", s, err)
+	}
+	for _, l := range []string{"0.3", "0.4"} {
+		if _, err := s.Context(Profile{Line: l}, Request{Key: "home"}); !errors.Is(err, ErrUnavailable) {
+			t.Errorf("%s: err = %v, want ErrUnavailable", l, err)
 		}
 	}
-	if f.calls != 1 {
-		t.Fatalf("calls = %d, want 1", f.calls)
+}
+
+func TestTopicByID(t *testing.T) {
+	s := load(t, "0.3")
+	got, err := s.TopicByID(Profile{Line: "0.3"}, "topics/vv/gaps")
+	if err != nil || got.Title != "Gaps" || got.Key != "" || got.Via != "" || got.Related == nil {
+		t.Fatalf("TopicByID = %+v, %v", got, err)
 	}
-	if _, err := s.TopicByID(ctx, Profile{Line: "0.23", Plan: "business"}, "topics/vv/test-runs"); err != nil {
+	for _, id := range []string{"", "topics/none", "../etc/passwd", "/topics/vv/gaps", "topics/vv/gaps?x", strings.Repeat("a", 301)} {
+		if _, err := s.TopicByID(Profile{Line: "0.3"}, id); !errors.Is(err, ErrNotFound) {
+			t.Errorf("TopicByID(%q) err = %v, want ErrNotFound", id, err)
+		}
+	}
+}
+
+func TestSearch(t *testing.T) {
+	s := load(t, "0.3")
+	res, err := s.Search(Profile{Line: "0.3"}, "Test")
+	if err != nil {
 		t.Fatal(err)
 	}
-	if f.calls != 2 {
-		t.Fatalf("another profile shared the cache: calls = %d", f.calls)
+	if res.Line != "0.3" || res.Query != "Test" || len(res.Hits) == 0 || res.Hits[0].TopicID != "topics/vv/test-runs" {
+		t.Fatalf("results = %+v", res)
 	}
-}
-
-func TestWithoutAnAdminTokenAnUnknownProfileIsUnavailable(t *testing.T) {
-	f, _ := newFake(t, "0.23")
-	_, err := service(f, "").Context(context.Background(), Profile{Line: "0.23", Plan: "free"}, Request{Key: "vv"})
-	if !errors.Is(err, ErrUnavailable) {
-		t.Fatalf("err = %v, want ErrUnavailable", err)
+	// A term finds its other forms.
+	res, _ = s.Search(Profile{Line: "0.3"}, "recording")
+	if len(res.Hits) != 2 {
+		t.Errorf("recording: hits = %+v, want the two topics with record", res.Hits)
 	}
-}
-
-func TestTopicIDsAreChecked(t *testing.T) {
-	f, _ := newFake(t, "0.23")
-	for _, id := range []string{"", "../admin", "/etc", "topics/a?b", "topics/%2e%2e"} {
-		if _, err := service(f, "admin").TopicByID(context.Background(), Profile{Line: "0.23", Plan: "free"}, id); !errors.Is(err, ErrNotFound) {
-			t.Errorf("%q: err = %v, want ErrNotFound", id, err)
+	// Every term must match; a one-letter term is ignored.
+	res, _ = s.Search(Profile{Line: "0.3"}, "verification a gaps")
+	if len(res.Hits) != 1 || res.Hits[0].TopicID != "topics/vv/gaps" {
+		t.Fatalf("hits = %+v", res.Hits)
+	}
+	snip := res.Hits[0].Snippet
+	if !strings.HasPrefix(snip, "…") || !strings.HasSuffix(snip, "…") || !strings.Contains(snip, "verification gaps") {
+		t.Errorf("snippet = %q", snip)
+	}
+	for _, q := range []string{"", "a", "?!", "zebra"} {
+		res, err := s.Search(Profile{Line: "0.3"}, q)
+		if err != nil || res.Hits == nil || len(res.Hits) != 0 {
+			t.Errorf("Search(%q) = %+v, %v; want no hits", q, res, err)
 		}
 	}
 }
 
-func TestUnreachableDocsAreUnavailable(t *testing.T) {
-	s := NewService(Config{URL: "http://127.0.0.1:1", Secret: secret}, nil)
-	if _, err := s.Search(context.Background(), Profile{Line: "0.23", Plan: "free"}, "x"); !errors.Is(err, ErrUnavailable) {
-		t.Fatalf("err = %v, want ErrUnavailable", err)
+func TestSearchRanksTitlesFirstAndLimits(t *testing.T) {
+	dir := t.TempDir()
+	b := testBundle("0.3")
+	topics := b["topics"].(map[string]any)
+	for i := range 15 {
+		topics["topics/many/"+string(rune('a'+i))] = topic("Other "+string(rune('a'+i)), "", "mentions widget once")
+	}
+	topics["topics/widget"] = topic("Widget", "", "about it")
+	writeBundle(t, dir, "0.3.json.gz", b)
+	s, _ := Load(dir)
+	res, _ := s.Search(Profile{Line: "0.3"}, "widget")
+	if len(res.Hits) != searchLimit || res.Hits[0].TopicID != "topics/widget" {
+		t.Fatalf("hits = %d, first %+v", len(res.Hits), res.Hits[0])
+	}
+	if res.Hits[1].Title != "Other a" {
+		t.Errorf("ties are by title: second = %q", res.Hits[1].Title)
 	}
 }
 
-func TestLineAndPlanFamily(t *testing.T) {
-	for in, want := range map[string]string{"0.23.1": "0.23", "v1.2.0": "1.2", "0.23": "0.23", "x": "", "1": "", "a.b.c": ""} {
+func TestLine(t *testing.T) {
+	for in, want := range map[string]string{"0.23.1": "0.23", "v1.2.3": "1.2", "0.23": "0.23", "1": "", "x.y": "", "": ""} {
 		if got := Line(in); got != want {
 			t.Errorf("Line(%q) = %q, want %q", in, got, want)
-		}
-	}
-	for in, want := range map[string]string{"single": "free", "free": "free", "business_lite": "lite", "team": "business",
-		"open_source": "business", "enterprise": "enterprise", "self_host": "self-host", "": "free"} {
-		if got := PlanFamily(in); got != want {
-			t.Errorf("PlanFamily(%q) = %q, want %q", in, got, want)
 		}
 	}
 	if previousLine("0.1") != "0.0" || previousLine("0.0") != "" || previousLine("x") != "" {
 		t.Error("previousLine")
 	}
+	if !newer("0.10", "0.9") || newer("0.9", "1.0") || newer("0.3", "0.3") {
+		t.Error("newer")
+	}
+}
+
+func TestPathSegments(t *testing.T) {
+	if got := strings.Join(pathSegments("/Projects//p%201/settings?x=1#y"), "|"); got != "projects|p 1|settings" {
+		t.Errorf("pathSegments = %q", got)
+	}
 }
 
 func TestSanitize(t *testing.T) {
-	docs := "https://docs.openv.app"
+	b := strings.TrimSuffix(base, "/")
 	cases := map[string]string{
-		`<p>a &amp; <b>b</b></p>`:                                   `<p>a &amp; <b>b</b></p>`,
-		`<p><a href="javascript:alert(1)">x</a></p>`:                `<p><a>x</a></p>`,
-		`<p><a href="#s">x</a></p>`:                                 `<p><a href="#s">x</a></p>`,
-		`<p><a href="https://example.com">x</a></p>`:                `<p><a href="https://example.com" target="_blank" rel="noopener noreferrer">x</a></p>`,
-		`<div><style>p{}</style><iframe src="x"></iframe>t</div>`:   `<div>t</div>`,
-		`<p class="a&quot;b" id="ok" style="color:red">x</p>`:       `<p id="ok">x</p>`,
-		`<img src="https://docs.openv.app/_assets/a.png" alt="A">`:  `<img src="https://docs.openv.app/_assets/a.png" alt="A">`,
-		`<p><img src="data:image/png;base64,AA" onerror="x()"></p>`: `<p></p>`,
-		`<custom-el><p>kept</p></custom-el>`:                        `<p>kept</p>`,
-		`<svg><script>alert(1)</script></svg><p>z</p>`:              `<p>z</p>`,
+		`<p>a &amp; <b>b</b></p>`:                                 `<p>a &amp; <b>b</b></p>`,
+		`<p><a href="javascript:alert(1)">x</a></p>`:              `<p><a>x</a></p>`,
+		`<p><a href="#s">x</a></p>`:                               `<p><a href="#s">x</a></p>`,
+		`<p><a href="https://example.com">x</a></p>`:              `<p><a href="https://example.com" target="_blank" rel="noopener noreferrer">x</a></p>`,
+		`<p><a href="` + base + `topics/a/b.html">x</a></p>`:      `<p><a href="#" data-help-topic="topics/a/b">x</a></p>`,
+		`<p><a href="` + base + `search.html">x</a></p>`:          `<p><a>x</a></p>`,
+		`<p><a href="` + base + `topics/a/c.html">x</a></p>`:      `<p><a>x</a></p>`,
+		`<div><style>p{}</style><iframe src="x"></iframe>t</div>`: `<div>t</div>`,
+		`<p class="a&quot;b" id="ok" style="color:red">x</p>`:     `<p id="ok">x</p>`,
+		`<p><img src="` + base + `a.png" alt="A">t</p>`:           `<p>t</p>`,
+		`<custom-el><p>kept</p></custom-el>`:                      `<p>kept</p>`,
+		`<svg><script>alert(1)</script></svg><p>z</p>`:            `<p>z</p>`,
 	}
 	for in, want := range cases {
-		if got := Sanitize(in, docs); got != want {
+		if got := Sanitize(in, b, func(id string) bool { return id == "topics/a/b" }); got != want {
 			t.Errorf("Sanitize(%s)\n got %s\nwant %s", in, got, want)
 		}
-	}
-}
-
-// TestContextForwardsActivitySignals: focus, action and pane reach OpenD
-// beside the view when they are keys, values that are not are dropped, and
-// the answer says which signal OpenD used.
-func TestContextForwardsActivitySignals(t *testing.T) {
-	var query string
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		query = r.URL.RawQuery
-		_ = json.NewEncoder(w).Encode(map[string]any{"key": "settings.members", "via": "key", "signal": "pane",
-			"topicId": "topics/projects/project-access-members", "title": "Project access", "html": "<p>x</p>"})
-	}))
-	t.Cleanup(srv.Close)
-	s := NewService(Config{URL: srv.URL}, nil)
-	topic, err := s.Context(context.Background(), Profile{Line: "0.25", Plan: "free"}, Request{
-		Path: "/projects/p1/settings", Focus: "settings.share-links", Action: "<script>", Pane: "settings.members",
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, want := range []string{"path=%2Fprojects%2Fp1%2Fsettings", "focus=settings.share-links", "pane=settings.members"} {
-		if !strings.Contains(query, want) {
-			t.Errorf("query %q lacks %q", query, want)
-		}
-	}
-	if strings.Contains(query, "action=") {
-		t.Errorf("query %q forwarded an action that is not a key", query)
-	}
-	if topic.Signal != "pane" {
-		t.Errorf("signal = %q, want pane", topic.Signal)
 	}
 }
 
@@ -384,6 +331,15 @@ func TestValidSignal(t *testing.T) {
 		"a/b": false, "<x>": false, strings.Repeat("a", MaxSignal): true, strings.Repeat("a", MaxSignal+1): false} {
 		if got := ValidSignal(v); got != want {
 			t.Errorf("ValidSignal(%q) = %v, want %v", v, got, want)
+		}
+	}
+}
+
+func TestStem(t *testing.T) {
+	for in, want := range map[string]string{"invite": "invit", "invitations": "invit", "members": "member",
+		"baselines": "baselin", "running": "runn", "mode": "mode", "runs": "runs", "matrix": "matrix", "copied": "copi"} {
+		if got := stem(in); got != want {
+			t.Errorf("stem(%q) = %q, want %q", in, got, want)
 		}
 	}
 }

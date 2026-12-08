@@ -1,9 +1,9 @@
 # manual: the OpenV user manual
 
 The user manual as an [OpenD](https://github.com/desktopmachineshop/OpenD)
-DITA project. OpenD publishes it at docs.openv.app, one release line per
-OpenV minor version, and serves the topics the app's help opens by context
-key. `docs/plans/opend-help.md` is the plan that moves the app's help onto
+DITA project, one release line per OpenV minor version. The server image
+carries it as help bundles (`scripts/manual/help-bundle.sh`), from which
+the server answers the topics the app's help opens by context key. `docs/plans/opend-help.md` is the plan that moves the app's help onto
 it, and `docs/docs-maintenance.md` the rules for keeping it current.
 `go run ./internal/tools/areas which <path>` names a file's area.
 
@@ -20,6 +20,7 @@ it, and `docs/docs-maintenance.md` the rules for keeping it current.
 | `opend.config.yaml` | the project: title, map, `release:` (the major.minor line this branch documents, stamped by Promote to release), the `product` values (OpenV plan families) |
 | `help-contexts.yaml` | the `openv-web` app's routes to context keys, and its default key `start` |
 | `preview-contexts.yaml` | sample readers for `opend preview manual --as <name>`, one per plan family |
+| `../scripts/manual/help-bundle.sh` | writes the bundles the server reads (`OPENV_HELP_DIR`, default `./help`): this tree's line and the older `docs/*` lines |
 | `filters/publish.ditaval` | the build-time filter: `audience="internal"` never publishes |
 | `maps/manual.ditamap` | the navigation: one chapter topic per chapter, its sections beneath it (generated) |
 | `topics/<chapter>/index.dita` | a chapter's introduction (generated) |
@@ -59,6 +60,10 @@ button pressed, then the tab, then the page) and opens the most specific
 one the manual has (`frontend/src/hooks/useHelpActivity.ts`). An untagged
 child key falls back to its parent, so a tab can be marked before its topic
 exists.
+
+**See what the help panel serves.** `scripts/manual/help-bundle.sh help`
+writes the bundles into `./help`, which a server started from the
+repository root reads.
 
 **Read it as a reader would.** `opend preview manual --as business`, with
 the OpenD CLI that `scripts/manual/validate.sh` builds into `.cache/opend`:

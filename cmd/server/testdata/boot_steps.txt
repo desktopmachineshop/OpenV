@@ -164,6 +164,7 @@ func main()
       if
         call (*internal/billing.Service).SetReturnURL
       call (*internal/billing.Service).Start
+  call internal/domain/help.Load
   inline internal/api.NewHandler
     for
       if

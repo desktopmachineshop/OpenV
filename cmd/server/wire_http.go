@@ -272,12 +272,13 @@ func (m extMail) SendToAdmins(ctx context.Context, orgID string, n ext.Notice) (
 
 var _ ext.MailBoot = extBoot{}
 
-// helpServiceFor builds the in-app help, which reads the manual from OpenD
-// when a docs site is set (docs/plans/opend-help.md); nil otherwise.
+// helpServiceFor builds the in-app help from the image's help bundles
+// (docs/plans/opend-help.md); nil when there are none.
 func helpServiceFor(cfg *config.Config) *help.Service {
-	docs := cfg.HelpDocs()
-	if docs == nil {
+	svc, err := help.Load(cfg.HelpDir())
+	if err != nil {
+		slog.Error("help: bundles unreadable, help is off", "dir", cfg.HelpDir(), "err", err)
 		return nil
 	}
-	return help.NewService(help.Config{URL: docs.URL, Secret: docs.EmbedSecret, AdminToken: docs.AdminToken}, nil)
+	return svc
 }

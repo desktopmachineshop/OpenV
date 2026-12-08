@@ -1,5 +1,6 @@
-# The OpenV user manual, an OpenD project published at docs.openv.app and shown
-# in the app's help drawer. Preview it with the OpenD CLI: opend preview manual
+# The OpenV user manual, an OpenD project built into the server image and shown
+# in the app's help drawer (scripts/manual/help-bundle.sh). Preview it with the
+# OpenD CLI: opend preview manual
 title: OpenV User Manual
 
 # The OpenV release this branch documents, as major.minor. Promote to release
@@ -21,15 +22,3 @@ attributes:
 
 # Applied to every reader at build time.
 buildFilter: filters/publish.ditaval
-
-# How the docs site is set up (OpenD ADR 0017): OpenD applies this block
-# whenever the newest docs line goes live, and the site's console shows these
-# settings as set here. Each docs/<minor> branch is its own release line; the
-# public site serves anonymous visitors the free plan's manual on the newest
-# line, and its version menu lists every live line.
-site:
-  releaseRefs: ['docs/*']
-  releaseLines: minor
-  access: public
-  publicEntitlements: { products: [free], version: latest }
-  versionPicker: { mode: live }

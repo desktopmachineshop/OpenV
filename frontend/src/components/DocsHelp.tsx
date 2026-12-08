@@ -4,12 +4,11 @@ import { apiErrorMessage } from '../api/errors';
 import type { HelpHit, HelpTopic } from '../api/client';
 import { activityParams, type HelpActivity } from '../hooks/useHelpActivity';
 
-// The help panel's content when the deployment serves help from the user
-// manual on OpenD (capability help-docs, docs/plans/opend-help.md): the
-// manual's topic for the page you are on, for the release your workspace is
-// on, or for the section, button or tab you are using on it. Links between topics open in the panel, with Back to return; search
-// covers the topics your workspace may read; "Open in the docs" opens the
-// same page on the public docs site.
+// The help panel's content when the server has the user manual built in
+// (capability help-docs, docs/plans/opend-help.md): the manual's topic for
+// the page you are on, for the release your workspace is on, or for the
+// section, button or tab you are using on it. Links between topics open in
+// the panel, with Back to return; search covers the whole manual.
 //
 // The server sanitizes every topic's HTML (internal/domain/help), so it is
 // rendered as given.
@@ -76,7 +75,7 @@ export const DocsHelp: React.FC<DocsHelpProps> = ({ orgId, path, onUnavailable, 
         .catch((err) => {
           if (!live || pinned.current) return;
           // No topic for this page: say so and offer search. Anything else
-          // (help not configured, the docs site down): the app's own help.
+          // (no manual built in, a bundle unreadable): the app's own help.
           if (apiErrorMessage(err, '') === 'no help for this') {
             setTopic(null);
             setStatus('missing');
@@ -230,11 +229,6 @@ export const DocsHelp: React.FC<DocsHelpProps> = ({ orgId, path, onUnavailable, 
 
           <footer className="help-docs-footer">
             <span>Manual for OpenV {topic.line}</span>
-            {topic.full_url && (
-              <a href={topic.full_url} target="_blank" rel="noopener noreferrer">
-                Open in the docs ↗
-              </a>
-            )}
           </footer>
         </>
       )}

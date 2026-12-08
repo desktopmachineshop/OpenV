@@ -23,7 +23,7 @@ var allowed = map[atom.Atom][]string{
 	atom.Code: nil, atom.Pre: nil, atom.Kbd: nil, atom.Samp: nil, atom.Var: nil,
 	atom.Sup: nil, atom.Sub: nil, atom.Span: {"class"}, atom.Q: nil, atom.Cite: nil,
 	atom.Blockquote: nil, atom.Br: nil, atom.Hr: nil,
-	atom.A: {"href"}, atom.Img: {"src", "alt", "width", "height"},
+	atom.A: {"href"},
 }
 
 // dropped elements go with everything inside them.
@@ -31,25 +31,28 @@ var dropped = map[atom.Atom]bool{
 	atom.Script: true, atom.Style: true, atom.Iframe: true, atom.Object: true, atom.Embed: true,
 	atom.Form: true, atom.Input: true, atom.Button: true, atom.Select: true, atom.Textarea: true,
 	atom.Template: true, atom.Noscript: true, atom.Svg: true, atom.Math: true, atom.Link: true, atom.Meta: true,
+	// No docs site serves the manual's images: an image would only show as broken.
+	atom.Img: true, atom.Picture: true, atom.Video: true, atom.Audio: true,
 }
 
-// Sanitize keeps only the allowed markup of an OpenD topic. Links to topics
-// on the docs site gain data-help-topic with the topic's page id, which the
-// drawer opens in place; other links open in a new tab; only https and
-// same-page links survive, and images only from the docs site.
-func Sanitize(fragment, docsURL string) string {
+// Sanitize keeps only the allowed markup of a rendered manual topic. Links
+// to other topics (pages under base, the bundle's link base, for which
+// isTopic is true) become in-drawer links with data-help-topic, the topic's
+// page id, and a same-page href; other https links open in a new tab;
+// nothing else survives, and no images.
+func Sanitize(fragment, base string, isTopic func(id string) bool) string {
 	nodes, err := html.ParseFragment(strings.NewReader(fragment), &html.Node{Type: html.ElementNode, Data: "div", DataAtom: atom.Div})
 	if err != nil {
 		return ""
 	}
 	var b strings.Builder
 	for _, n := range nodes {
-		clean(n, docsURL, &b)
+		clean(n, base, isTopic, &b)
 	}
 	return b.String()
 }
 
-func clean(n *html.Node, docsURL string, b *strings.Builder) {
+func clean(n *html.Node, base string, isTopic func(string) bool, b *strings.Builder) {
 	switch n.Type {
 	case html.TextNode:
 		b.WriteString(html.EscapeString(n.Data))
@@ -64,31 +67,27 @@ func clean(n *html.Node, docsURL string, b *strings.Builder) {
 	attrs, ok := allowed[n.DataAtom]
 	if !ok || n.DataAtom == 0 {
 		for c := n.FirstChild; c != nil; c = c.NextSibling {
-			clean(c, docsURL, b)
+			clean(c, base, isTopic, b)
 		}
 		return
 	}
-	kept := keepAttrs(n, attrs, docsURL)
-	if kept == nil {
-		// An image from anywhere else: dropped.
-		return
-	}
+	kept := keepAttrs(n, attrs, base, isTopic)
 	b.WriteString("<" + n.Data)
 	for _, a := range kept {
 		b.WriteString(" " + a.Key + `="` + html.EscapeString(a.Val) + `"`)
 	}
 	b.WriteString(">")
-	if n.DataAtom == atom.Br || n.DataAtom == atom.Hr || n.DataAtom == atom.Img {
+	if n.DataAtom == atom.Br || n.DataAtom == atom.Hr {
 		return
 	}
 	for c := n.FirstChild; c != nil; c = c.NextSibling {
-		clean(c, docsURL, b)
+		clean(c, base, isTopic, b)
 	}
 	b.WriteString("</" + n.Data + ">")
 }
 
-// keepAttrs returns the attributes n keeps, or nil when n must go.
-func keepAttrs(n *html.Node, names []string, docsURL string) []html.Attribute {
+// keepAttrs returns the attributes n keeps.
+func keepAttrs(n *html.Node, names []string, base string, isTopic func(string) bool) []html.Attribute {
 	kept := []html.Attribute{}
 	for _, a := range n.Attr {
 		if a.Namespace != "" || !contains(names, a.Key) {
@@ -96,16 +95,12 @@ func keepAttrs(n *html.Node, names []string, docsURL string) []html.Attribute {
 		}
 		switch a.Key {
 		case "href":
-			link, ok := cleanLink(a.Val, docsURL)
+			link, ok := cleanLink(a.Val, base, isTopic)
 			if !ok {
 				continue
 			}
 			kept = append(kept, link...)
 			continue
-		case "src":
-			if !strings.HasPrefix(a.Val, docsURL+"/") {
-				return nil
-			}
 		case "id", "class":
 			if strings.ContainsAny(a.Val, "<>\"'`") {
 				continue
@@ -113,48 +108,39 @@ func keepAttrs(n *html.Node, names []string, docsURL string) []html.Attribute {
 		}
 		kept = append(kept, a)
 	}
-	if n.DataAtom == atom.Img && !hasAttr(kept, "src") {
-		return nil
-	}
 	return kept
 }
 
 // cleanLink returns the attributes a link keeps: in-page anchors as they
-// are, a docs-site topic as its page with data-help-topic, any other https
-// link with a new-tab target.
-func cleanLink(href, docsURL string) ([]html.Attribute, bool) {
+// are, another topic as an in-drawer link (data-help-topic, and
+// data-help-fragment for a section), any other https link with a new-tab
+// target. A link to anything else under base is dropped.
+func cleanLink(href, base string, isTopic func(string) bool) ([]html.Attribute, bool) {
 	if strings.HasPrefix(href, "#") {
 		return []html.Attribute{{Key: "href", Val: href}}, true
 	}
+	if rest, ok := strings.CutPrefix(href, base+"/"); ok {
+		page, fragment, _ := strings.Cut(rest, "#")
+		id, ok := strings.CutSuffix(page, ".html")
+		if !ok || !validTopicID(id) || !isTopic(id) {
+			return nil, false
+		}
+		attrs := []html.Attribute{{Key: "href", Val: "#" + fragment}, {Key: "data-help-topic", Val: id}}
+		if fragment != "" {
+			attrs = append(attrs, html.Attribute{Key: "data-help-fragment", Val: fragment})
+		}
+		return attrs, true
+	}
 	u, err := url.Parse(href)
-	if err != nil || u.Scheme != "https" && !strings.HasPrefix(href, docsURL+"/") {
+	if err != nil || u.Scheme != "https" || u.Host == "" {
 		return nil, false
 	}
-	attrs := []html.Attribute{{Key: "href", Val: href}, {Key: "target", Val: "_blank"}, {Key: "rel", Val: "noopener noreferrer"}}
-	if rest, ok := strings.CutPrefix(href, docsURL+"/"); ok {
-		page, fragment, _ := strings.Cut(rest, "#")
-		if id, ok := strings.CutSuffix(page, ".html"); ok && validTopicID(id) {
-			attrs = append(attrs, html.Attribute{Key: "data-help-topic", Val: id})
-			if fragment != "" {
-				attrs = append(attrs, html.Attribute{Key: "data-help-fragment", Val: fragment})
-			}
-		}
-	}
-	return attrs, true
+	return []html.Attribute{{Key: "href", Val: href}, {Key: "target", Val: "_blank"}, {Key: "rel", Val: "noopener noreferrer"}}, true
 }
 
 func contains(list []string, s string) bool {
 	for _, v := range list {
 		if v == s {
-			return true
-		}
-	}
-	return false
-}
-
-func hasAttr(attrs []html.Attribute, key string) bool {
-	for _, a := range attrs {
-		if a.Key == key {
 			return true
 		}
 	}
