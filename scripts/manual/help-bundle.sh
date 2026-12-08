@@ -39,13 +39,22 @@ if [ -z "$refs" ]; then
   refs="$(git -C "$repo" for-each-ref --format='%(refname)' 'refs/heads/docs/*')"
 fi
 
-# Lines older than this tree's, newest first, one ref each.
+# before A B: whether docs line A is older than line B.
+before() {
+  local am="${1%%.*}" an="${1#*.}" bm="${2%%.*}" bn="${2#*.}"
+  [ "$am" -lt "$bm" ] || { [ "$am" -eq "$bm" ] && [ "$an" -lt "$bn" ]; }
+}
+
+# Lines older than this tree's, newest first, one ref each. (No `| head`
+# here: under pipefail, a writer that head leaves behind dies of SIGPIPE.)
 n=1
 for line in $(printf '%s\n' $refs | sed 's#.*/docs/##' | grep -E '^[0-9]+\.[0-9]+$' | sort -u -t. -k1,1nr -k2,2nr); do
   [ "$n" -ge "$max" ] && break
-  older="$(printf '%s\n%s\n' "$line" "$own" | sort -t. -k1,1n -k2,2n | head -1)"
-  { [ "$line" = "$own" ] || [ "$older" != "$line" ]; } && continue
-  ref="$(printf '%s\n' $refs | grep -E "/docs/$line\$" | head -1)"
+  before "$line" "$own" || continue
+  ref=""
+  for r in $refs; do
+    case "$r" in */docs/"$line") ref="$r"; break ;; esac
+  done
   bundle "$repo/manual" "$out/$line.json.gz" "$ref"
   n=$((n + 1))
 done
