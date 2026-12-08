@@ -1,4 +1,5 @@
-// In-app help from the user manual on OpenD (docs/plans/opend-help.md):
+// In-app help from the user manual built into the server
+// (docs/plans/opend-help.md):
 // the topics GET /orgs/{id}/help/* answers for a workspace's docs line.
 
 /** A topic near another in the manual's navigation. */
@@ -22,8 +23,6 @@ export interface HelpTopic {
   shortdesc: string;
   html: string;
   related: HelpRelated[];
-  /** The page on the public docs site, or "" when there is none. */
-  full_url: string;
   /** The docs line served, such as "0.23". */
   line: string;
 }

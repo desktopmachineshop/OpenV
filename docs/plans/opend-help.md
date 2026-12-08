@@ -2,7 +2,24 @@
 
 Move the user manual and the in-app help onto OpenD-hosted docs, served for
 the release each workspace is on, and retire the manual compiled into the
-frontend. Status: **in progress**. Decided:
+frontend. Status: **in progress**.
+
+**Changed in December 2026: no docs site.** OpenD-hosted is shut down to
+save its running cost, so the help no longer comes from openv.opend.app.
+OpenD still builds the manual, at image build time:
+`scripts/manual/help-bundle.sh` (run by `Dockerfile.api`) renders this
+tree's line and the older `docs/*` lines, up to 12, for the free plan, as
+the public site showed them, into one bundle per line. The server reads them
+from `OPENV_HELP_DIR` (default `./help`) and answers `/help/context`,
+`/help/topic` and `/help/search` itself (`internal/domain/help`, a port of
+OpenD's context resolution and search, with light stemming in place of the
+site's Postgres search). `OPENV_DOCS_URL`, `OPENV_DOCS_EMBED_SECRET` and
+`OPENV_DOCS_ADMIN_TOKEN` are gone, and the drawer's "Open in the docs" link
+with them. Decisions 1 to 5 still hold, with the bundles in place of the
+site's API; decision 6 (a public site) and workstream A are withdrawn, and
+G's redirect target is to be decided. The text below is the plan as it was.
+
+Decided:
 - the docs source lives in this repository under `manual/`;
 - docs.openv.app is a public site that shows the latest line by default,
   with a version menu to switch lines;

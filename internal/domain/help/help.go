@@ -1,76 +1,56 @@
-// Package help serves the user manual's context help from OpenD, the docs
-// server that publishes manual/ (docs/plans/opend-help.md).
+// Package help serves the user manual's context help from bundles built into
+// the image (docs/plans/opend-help.md).
 //
-// Two ways to read it. With only the docs site's address it reads the
-// site's public view, which a public OpenD site answers without a token:
-// every workspace reads the manual anonymous visitors see, for the version
-// it asks for, and nothing has to be shared with the docs site. With the
-// site's embed secret as well, it reads per profile, as below, so the
-// manual can also carry content gated by plan.
-//
-// OpenV's API calls OpenD's embed JSON help API server to server and hands
-// the browser sanitized topics, so the app's CSP never admits the docs
-// origin and the embed secret never leaves the server. OpenD decides what
-// a reader may see from their organization's entitlements, and what a
-// workspace may see here is decided by its profile alone: the docs line of
-// the release it is on, and its plan family. Each profile is one OpenD
-// organization with one service reader, which this package creates through
-// OpenD's entitlement-sync API the first time the profile asks for help,
-// and signs embed tokens for.
+// The manual (manual/) is an OpenD docs project. At build time,
+// scripts/manual/help-bundle.sh runs OpenD over it and writes one bundle per
+// docs line: every topic rendered and filtered for the free plan, as the
+// public docs site showed it, each context key's topic, and the routes of
+// help-contexts.yaml. This package only looks things up in them: the context
+// resolution and search below follow OpenD's (its resolveContext and
+// searchView), so the drawer answers as the docs site did, with no docs site
+// to run.
 package help
 
 import (
-	"context"
-	"crypto/hmac"
-	"crypto/sha256"
-	"encoding/base64"
+	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"net/url"
+	"os"
+	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
-	"time"
+	"unicode"
 )
 
 // App is the help-contexts app name the manual's topics declare
 // (manual/help-contexts.yaml).
 const App = "openv-web"
 
-// ErrNotFound is returned when the docs have nothing for a request: no
-// topic for the context, no such topic, or no docs line published at all.
+// ErrNotFound is returned when the manual has nothing for a request: no
+// topic for the context, no such topic, or no docs line at all.
 var ErrNotFound = errors.New("help: not found")
 
-// ErrUnavailable is returned when OpenD cannot be reached or refuses the
-// request; the app then falls back to the help it ships.
+// ErrUnavailable is returned when a bundle cannot be read; the app then
+// falls back to the help it ships.
 var ErrUnavailable = errors.New("help: docs unavailable")
 
-// Config is where OpenD is and how to sign in to it.
-type Config struct {
-	// URL is the docs site's PUBLIC_URL, without a trailing slash. It is
-	// also the audience of every embed token.
-	URL string
-	// Secret is the docs site's OPEND_EMBED_SECRET. Without it the service
-	// reads the site's public view.
-	Secret string
-	// AdminToken is the docs site's OPEND_ADMIN_TOKEN, used only to upsert
-	// a profile's organization and reader.
-	AdminToken string
-	// ReaderDomain is the email domain of the service readers.
-	ReaderDomain string
-}
+// bundleFormat is the bundle shape this package reads
+// (scripts/manual/help-bundle.mjs); other formats are refused.
+const bundleFormat = 1
 
-// Profile is what decides which docs a workspace reads.
+// fallbackMax is how many older lines are tried for a line with no bundle.
+const fallbackMax = 12
+
+// Profile is what decides which docs a workspace reads: the docs line of the
+// release it is on.
 type Profile struct {
 	Line string // docs line, major.minor: "0.23"
-	Plan string // plan family: free, lite, business, enterprise, self-host
-}
-
-func (p Profile) slug() string {
-	return "openv-" + strings.ReplaceAll(p.Line, ".", "-") + "-" + p.Plan
 }
 
 // Line is the docs line of a release version: "0.23.1" -> "0.23".
@@ -98,21 +78,18 @@ func previousLine(line string) string {
 	return major + "." + strconv.Itoa(n-1)
 }
 
-// PlanFamily maps an OpenV plan to the manual's `product` values
-// (manual/opend.config.yaml).
-func PlanFamily(plan string) string {
-	switch plan {
-	case "business_lite":
-		return "lite"
-	case "business", "team", "open_source":
-		return "business"
-	case "enterprise":
-		return "enterprise"
-	case "self_host":
-		return "self-host"
-	default:
-		return "free"
+// newer reports whether line a is newer than line b.
+func newer(a, b string) bool {
+	am, an, _ := strings.Cut(a, ".")
+	bm, bn, _ := strings.Cut(b, ".")
+	ami, _ := strconv.Atoi(am)
+	bmi, _ := strconv.Atoi(bm)
+	if ami != bmi {
+		return ami > bmi
 	}
+	ani, _ := strconv.Atoi(an)
+	bni, _ := strconv.Atoi(bn)
+	return ani > bni
 }
 
 // Related is a topic near another in the manual's navigation.
@@ -137,9 +114,8 @@ type Topic struct {
 	Shortdesc string    `json:"shortdesc"`
 	HTML      string    `json:"html"`
 	Related   []Related `json:"related"`
-	FullURL   string    `json:"full_url"`
 	// Line is the docs line served, which is older than the one asked for
-	// while a new line's docs are still building.
+	// when the image has no bundle for that line.
 	Line string `json:"line"`
 }
 
@@ -157,65 +133,11 @@ type Results struct {
 	Line  string `json:"line"`
 }
 
-// Service fetches help from OpenD for a profile.
-type Service struct {
-	cfg    Config
-	client *http.Client
-	now    func() time.Time
-
-	mu      sync.Mutex
-	ensured map[string]bool       // profile slugs upserted on OpenD
-	lines   map[string]lineChoice // requested line -> line served
-	cache   map[string]cacheEntry // request -> answer
-}
-
-type lineChoice struct {
-	line    string
-	expires time.Time
-}
-
-type cacheEntry struct {
-	body    []byte
-	expires time.Time
-}
-
-const (
-	cacheTTL    = 5 * time.Minute
-	cacheMax    = 2000
-	tokenTTL    = 5 * time.Minute
-	fallbackMax = 12 // older lines tried when a line is not published
-	responseMax = 4 << 20
-)
-
-// NewService returns a service for cfg, or nil when cfg names no docs site:
-// help is then off and the app keeps the help it ships.
-func NewService(cfg Config, client *http.Client) *Service {
-	cfg.URL = strings.TrimRight(cfg.URL, "/")
-	if cfg.URL == "" {
-		return nil
-	}
-	if cfg.ReaderDomain == "" {
-		cfg.ReaderDomain = "help.openv.app"
-	}
-	if client == nil {
-		client = &http.Client{Timeout: 10 * time.Second}
-	}
-	return &Service{
-		cfg:     cfg,
-		client:  client,
-		now:     time.Now,
-		ensured: map[string]bool{},
-		lines:   map[string]lineChoice{},
-		cache:   map[string]cacheEntry{},
-	}
-}
-
 // Request is what a context asks help for: the view, as a key or an app
-// path, and optionally what the reader is doing in it. OpenD tries the
-// signals most specific first (focus, then action, then pane, then the
-// view), each with its parents, and answers the first whose help the
-// reader may see (OpenD ADR 0018, "Help for the field, button or pane in
-// use").
+// path, and optionally what the reader is doing in it. The signals are tried
+// most specific first (focus, then action, then pane, then the view), each
+// with its parents, as OpenD does (its ADR 0018, "Help for the field, button
+// or pane in use").
 type Request struct {
 	Key  string // the view's context key; Path is used when it is empty
 	Path string // the app path, mapped to a key by help-contexts.yaml
@@ -227,10 +149,11 @@ type Request struct {
 	Pane string
 }
 
-// MaxSignal is the longest activity signal OpenD reads; it ignores longer.
+// MaxSignal is the longest context key or path a request may carry; longer
+// values are ignored, as OpenD ignores them.
 const MaxSignal = 256
 
-// ValidSignal reports whether v can be sent as an activity signal: a
+// ValidSignal reports whether v can be used as an activity signal: a
 // context key of letters, digits, dots, dashes and underscores, as the
 // manual's resourceids are, no longer than MaxSignal.
 func ValidSignal(v string) bool {
@@ -245,60 +168,197 @@ func ValidSignal(v string) bool {
 	return true
 }
 
-// Context is the topic for a request: its activity signals first, then its
-// key, or its app path when key is empty.
-func (s *Service) Context(ctx context.Context, p Profile, req Request) (*Topic, error) {
-	q := url.Values{"app": {App}}
-	if req.Key != "" {
-		q.Set("key", req.Key)
-	} else {
-		q.Set("path", req.Path)
+// Service answers help from the bundles in one directory.
+type Service struct {
+	dir    string
+	lines  map[string]*line // by docs line, read on first use
+	newest string
+}
+
+// line is one docs line's bundle, read and checked once.
+type line struct {
+	file string
+	once sync.Once
+	b    *bundle
+	err  error
+}
+
+// bundle is what help-bundle.mjs writes for one docs line.
+type bundle struct {
+	Format  int                     `json:"format"`
+	Base    string                  `json:"base"`
+	Line    string                  `json:"line"`
+	Release string                  `json:"release"`
+	Title   string                  `json:"title"`
+	Apps    map[string]*app         `json:"apps"`
+	Topics  map[string]*bundleTopic `json:"topics"`
+	search  []searchEntry
+}
+
+type app struct {
+	Default string `json:"default"`
+	// Routes in match order, most specific first; each segment is a
+	// lower-case literal, "*" (one segment) or "**" (the rest, last only).
+	Routes []struct {
+		Key      string   `json:"key"`
+		Segments []string `json:"segments"`
+	} `json:"routes"`
+	// Keys maps each context key to the topic this reader sees for it.
+	Keys map[string]struct {
+		TopicID  string `json:"topic_id"`
+		Fragment string `json:"fragment"`
+	} `json:"keys"`
+}
+
+type bundleTopic struct {
+	Title     string    `json:"title"`
+	Shortdesc string    `json:"shortdesc"`
+	HTML      string    `json:"html"`
+	Related   []Related `json:"related"`
+	Text      string    `json:"text"`
+}
+
+// Load returns the service for the bundles in dir (<line>.json.gz), or nil
+// when dir has none: help is then off and the app keeps the help it ships.
+// Bundles are read when a line is first asked for.
+func Load(dir string) (*Service, error) {
+	if dir == "" {
+		return nil, nil
 	}
-	for name, v := range map[string]string{"focus": req.Focus, "action": req.Action, "pane": req.Pane} {
-		if ValidSignal(v) {
-			q.Set(name, v)
-		}
-	}
-	var t Topic
-	line, err := s.get(ctx, p, "/api/v1/help/context?"+q.Encode(), &t)
+	files, err := filepath.Glob(filepath.Join(dir, "*.json.gz"))
 	if err != nil {
 		return nil, err
 	}
-	return s.finish(&t, line), nil
+	s := &Service{dir: dir, lines: map[string]*line{}}
+	for _, f := range files {
+		name := strings.TrimSuffix(filepath.Base(f), ".json.gz")
+		if Line(name+".0") != name {
+			continue
+		}
+		s.lines[name] = &line{file: f}
+		if s.newest == "" || newer(name, s.newest) {
+			s.newest = name
+		}
+	}
+	if len(s.lines) == 0 {
+		return nil, nil
+	}
+	return s, nil
+}
+
+// Lines are the docs lines the service has bundles for, newest first.
+func (s *Service) Lines() []string {
+	out := make([]string, 0, len(s.lines))
+	for l := range s.lines {
+		out = append(out, l)
+	}
+	sort.Slice(out, func(i, j int) bool { return newer(out[i], out[j]) })
+	return out
+}
+
+// bundleFor is the bundle for the profile's line: that line's own, else the
+// newest older one, else (for a line older than every bundle, or none) the
+// newest line, as the public docs site answered a version it did not offer.
+func (s *Service) bundleFor(p Profile) (*bundle, error) {
+	name := p.Line
+	for i := 0; name != "" && i <= fallbackMax; i++ {
+		if l, ok := s.lines[name]; ok {
+			return l.read()
+		}
+		name = previousLine(name)
+	}
+	if l, ok := s.lines[s.newest]; ok {
+		return l.read()
+	}
+	return nil, ErrNotFound
+}
+
+func (l *line) read() (*bundle, error) {
+	l.once.Do(func() {
+		l.b, l.err = readBundle(l.file)
+		if l.err != nil {
+			l.err = fmt.Errorf("%w: %s: %v", ErrUnavailable, filepath.Base(l.file), l.err)
+		}
+	})
+	return l.b, l.err
+}
+
+func readBundle(file string) (*bundle, error) {
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		return nil, err
+	}
+	zr, err := gzip.NewReader(bytes.NewReader(raw))
+	if err != nil {
+		return nil, err
+	}
+	data, err := io.ReadAll(io.LimitReader(zr, 64<<20))
+	if err != nil {
+		return nil, err
+	}
+	var b bundle
+	if err := json.Unmarshal(data, &b); err != nil {
+		return nil, err
+	}
+	if b.Format != bundleFormat {
+		return nil, fmt.Errorf("bundle format %d, want %d", b.Format, bundleFormat)
+	}
+	base := strings.TrimRight(b.Base, "/")
+	isTopic := func(id string) bool { _, ok := b.Topics[id]; return ok }
+	for id, t := range b.Topics {
+		t.HTML = Sanitize(t.HTML, base, isTopic)
+		if t.Related == nil {
+			t.Related = []Related{}
+		}
+		b.search = append(b.search, newSearchEntry(id, t))
+	}
+	sort.Slice(b.search, func(i, j int) bool { return b.search[i].topicID < b.search[j].topicID })
+	return &b, nil
+}
+
+// topic is the answer for one topic of b.
+func (b *bundle) topic(id string) (*Topic, bool) {
+	t, ok := b.Topics[id]
+	if !ok {
+		return nil, false
+	}
+	return &Topic{TopicID: id, Title: t.Title, Shortdesc: t.Shortdesc, HTML: t.HTML,
+		Related: append([]Related{}, t.Related...), Line: b.Line}, true
+}
+
+// Context is the topic for a request: its activity signals first, then its
+// key, or its app path when key is empty.
+func (s *Service) Context(p Profile, req Request) (*Topic, error) {
+	b, err := s.bundleFor(p)
+	if err != nil {
+		return nil, err
+	}
+	r, ok := b.resolve(req)
+	if !ok {
+		return nil, ErrNotFound
+	}
+	t, ok := b.topic(r.topicID)
+	if !ok {
+		return nil, ErrNotFound
+	}
+	t.Key, t.Via, t.Signal, t.Fragment = r.key, r.via, r.signal, r.fragment
+	return t, nil
 }
 
 // TopicByID is one topic by its page id, such as "topics/vv/test-runs".
-func (s *Service) TopicByID(ctx context.Context, p Profile, id string) (*Topic, error) {
+func (s *Service) TopicByID(p Profile, id string) (*Topic, error) {
 	if !validTopicID(id) {
 		return nil, ErrNotFound
 	}
-	var t Topic
-	line, err := s.get(ctx, p, "/api/v1/help/topics/"+id, &t)
+	b, err := s.bundleFor(p)
 	if err != nil {
 		return nil, err
 	}
-	return s.finish(&t, line), nil
-}
-
-// Search searches the topics the profile may read.
-func (s *Service) Search(ctx context.Context, p Profile, query string) (*Results, error) {
-	var r struct {
-		Query string `json:"query"`
-		Hits  []struct {
-			TopicID string `json:"topicId"`
-			Title   string `json:"title"`
-			Snippet string `json:"snippet"`
-		} `json:"hits"`
+	t, ok := b.topic(id)
+	if !ok {
+		return nil, ErrNotFound
 	}
-	line, err := s.get(ctx, p, "/api/v1/help/search?"+url.Values{"q": {query}}.Encode(), &r)
-	if err != nil {
-		return nil, err
-	}
-	out := &Results{Query: r.Query, Hits: []Hit{}, Line: line}
-	for _, h := range r.Hits {
-		out.Hits = append(out.Hits, Hit{TopicID: h.TopicID, Title: h.Title, Snippet: h.Snippet})
-	}
-	return out, nil
+	return t, nil
 }
 
 func validTopicID(id string) bool {
@@ -313,302 +373,290 @@ func validTopicID(id string) bool {
 	return true
 }
 
-// openDTopic is the JSON OpenD sends for a topic.
-type openDTopic struct {
-	Key       string  `json:"key"`
-	Via       string  `json:"via"`
-	Signal    *string `json:"signal"`
-	Fragment  *string `json:"fragment"`
-	TopicID   string  `json:"topicId"`
-	Title     string  `json:"title"`
-	Shortdesc string  `json:"shortdesc"`
-	HTML      string  `json:"html"`
-	Related   []struct {
-		TopicID string `json:"topicId"`
-		Title   string `json:"title"`
-	} `json:"related"`
-	FullURL string `json:"fullUrl"`
+// resolved is where a context request led.
+type resolved struct {
+	topicID, fragment, key, via, signal string
 }
 
-func (t *Topic) UnmarshalJSON(b []byte) error {
-	var o openDTopic
-	if err := json.Unmarshal(b, &o); err != nil {
-		return err
-	}
-	*t = Topic{Key: o.Key, Via: o.Via, TopicID: o.TopicID, Title: o.Title, Shortdesc: o.Shortdesc,
-		HTML: o.HTML, FullURL: o.FullURL, Related: []Related{}}
-	if o.Fragment != nil {
-		t.Fragment = *o.Fragment
-	}
-	if o.Signal != nil {
-		t.Signal = *o.Signal
-	}
-	for _, r := range o.Related {
-		t.Related = append(t.Related, Related{TopicID: r.TopicID, Title: r.Title})
-	}
-	return nil
-}
-
-// finish sanitizes a topic for the app and records the line it came from.
-func (s *Service) finish(t *Topic, line string) *Topic {
-	t.HTML = Sanitize(t.HTML, s.cfg.URL)
-	if !strings.HasPrefix(t.FullURL, s.cfg.URL+"/") {
-		t.FullURL = ""
-	}
-	t.Line = line
-	return t
-}
-
-// get fetches path for profile p into out, falling back to older lines while
-// the profile's own is not published, and returns the line that answered.
-func (s *Service) get(ctx context.Context, p Profile, path string, out any) (string, error) {
-	if s.cfg.Secret == "" {
-		return s.getPublic(ctx, p.Line, path, out)
-	}
-	line := s.servedLine(p.Line)
-	for i := 0; line != "" && i <= fallbackMax; i++ {
-		body, status, err := s.fetch(ctx, Profile{Line: line, Plan: p.Plan}, path)
-		switch {
-		case err != nil:
-			return "", err
-		case status == http.StatusOK:
-			if line != p.Line {
-				s.rememberLine(p.Line, line)
-			}
-			if err := json.Unmarshal(body, out); err != nil {
-				return "", fmt.Errorf("%w: %v", ErrUnavailable, err)
-			}
-			return line, nil
-		case status == http.StatusNotFound && !lineMissing(body):
-			return "", ErrNotFound
-		case status == http.StatusNotFound:
-			line = previousLine(line)
-		default:
-			return "", fmt.Errorf("%w: %s answered %d", ErrUnavailable, path, status)
-		}
-	}
-	return "", ErrNotFound
-}
-
-// getPublic fetches path from the site's public view at version line. The
-// site answers a version it does not offer with its default, and names the
-// line it answered from in OpenD-Release-Line.
-func (s *Service) getPublic(ctx context.Context, line, path string, out any) (string, error) {
-	sep := "?"
-	if strings.Contains(path, "?") {
-		sep = "&"
-	}
-	path += sep + url.Values{"version": {line}}.Encode()
-	key := "public " + path
-	body, served, ok := s.cachedPublic(key)
+// resolve finds the help topic for a request, as OpenD's resolveContext
+// does: the signals most specific first (focus, action, pane, then the view
+// by key or path), each falling back to its parents before the next is
+// tried, except parents it shares with a later signal, which wait for that
+// signal's turn; then the app's default and its parents.
+func (b *bundle) resolve(req Request) (resolved, bool) {
+	a, ok := b.Apps[App]
 	if !ok {
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, s.cfg.URL+path, nil)
-		if err != nil {
-			return "", err
-		}
-		req.Header.Set("Accept", "application/json")
-		resp, err := s.client.Do(req)
-		if err != nil {
-			return "", fmt.Errorf("%w: %v", ErrUnavailable, err)
-		}
-		defer resp.Body.Close()
-		body, err = io.ReadAll(io.LimitReader(resp.Body, responseMax))
-		if err != nil {
-			return "", fmt.Errorf("%w: %v", ErrUnavailable, err)
-		}
-		switch {
-		case resp.StatusCode == http.StatusNotFound:
-			return "", ErrNotFound
-		case resp.StatusCode != http.StatusOK:
-			return "", fmt.Errorf("%w: %s answered %d", ErrUnavailable, path, resp.StatusCode)
-		}
-		served = resp.Header.Get("OpenD-Release-Line")
-		if served == "" {
-			served = line
-		}
-		s.store(key, append([]byte(served+"\n"), body...))
+		return resolved{}, false
 	}
-	if err := json.Unmarshal(body, out); err != nil {
-		return "", fmt.Errorf("%w: %v", ErrUnavailable, err)
+	viewKey := ""
+	if req.Key != "" {
+		viewKey = req.Key
+	} else if req.Path != "" {
+		viewKey = a.match(req.Path)
 	}
-	return served, nil
+	type signal struct{ key, name string }
+	var signals []signal
+	for _, s := range []signal{{req.Focus, "focus"}, {req.Action, "action"}, {req.Pane, "pane"}} {
+		if s.key != "" && len(s.key) <= MaxSignal {
+			signals = append(signals, s)
+		}
+	}
+	if viewKey != "" && len(viewKey) <= MaxSignal {
+		signals = append(signals, signal{viewKey, "view"})
+	}
+	type attempt struct{ key, via, signal string }
+	var attempts []attempt
+	for i, s := range signals {
+		later := map[string]bool{}
+		for _, l := range signals[i+1:] {
+			for _, k := range keyAncestry(l.key) {
+				later[k] = true
+			}
+		}
+		for depth, k := range keyAncestry(s.key) {
+			if depth > 0 && later[k] {
+				break
+			}
+			via := "key"
+			if depth > 0 {
+				via = "parent"
+			}
+			attempts = append(attempts, attempt{k, via, s.name})
+		}
+	}
+	if a.Default != "" {
+		for _, k := range keyAncestry(a.Default) {
+			attempts = append(attempts, attempt{k, "default", ""})
+		}
+	}
+	tried := map[string]bool{}
+	for _, at := range attempts {
+		if tried[at.key] {
+			continue
+		}
+		tried[at.key] = true
+		if t, ok := a.Keys[at.key]; ok {
+			return resolved{topicID: t.TopicID, fragment: t.Fragment, key: at.key, via: at.via, signal: at.signal}, true
+		}
+	}
+	return resolved{}, false
 }
 
-// cachedPublic is a cached public answer: the line it came from, then its body.
-func (s *Service) cachedPublic(key string) (body []byte, line string, ok bool) {
-	raw, ok := s.cached(key)
-	if !ok {
-		return nil, "", false
+// keyAncestry is a key and its parents: "a.b.c" -> [a.b.c a.b a].
+func keyAncestry(key string) []string {
+	parts := strings.Split(key, ".")
+	out := make([]string, len(parts))
+	for i := range parts {
+		out[i] = strings.Join(parts[:len(parts)-i], ".")
 	}
-	first, rest, found := strings.Cut(string(raw), "\n")
-	if !found {
-		return nil, "", false
-	}
-	return []byte(rest), first, true
+	return out
 }
 
-// lineMissing reports whether a 404 from OpenD means the reader's release
-// line has nothing published, rather than that this one thing is missing.
-func lineMissing(body []byte) bool {
-	var e struct {
-		Error string `json:"error"`
-	}
-	_ = json.Unmarshal(body, &e)
-	return e.Error != "no help for this context" && e.Error != "not found"
-}
-
-func (s *Service) servedLine(line string) string {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if c, ok := s.lines[line]; ok && s.now().Before(c.expires) {
-		return c.line
-	}
-	return line
-}
-
-func (s *Service) rememberLine(asked, served string) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.lines[asked] = lineChoice{line: served, expires: s.now().Add(cacheTTL)}
-}
-
-// fetch answers path for p, from the cache or from OpenD. A refusal of the
-// profile's reader (403) upserts the profile and tries once more.
-func (s *Service) fetch(ctx context.Context, p Profile, path string) ([]byte, int, error) {
-	key := p.slug() + " " + path
-	if body, ok := s.cached(key); ok {
-		return body, http.StatusOK, nil
-	}
-	if err := s.ensure(ctx, p, false); err != nil {
-		return nil, 0, err
-	}
-	body, status, err := s.call(ctx, p, path)
-	if err == nil && status == http.StatusForbidden {
-		if err := s.ensure(ctx, p, true); err != nil {
-			return nil, 0, err
+// match is the key of the most specific route matching path, or "".
+func (a *app) match(path string) string {
+	parts := pathSegments(path)
+	for _, r := range a.Routes {
+		if routeMatches(r.Segments, parts) {
+			return r.Key
 		}
-		body, status, err = s.call(ctx, p, path)
 	}
-	if err == nil && status == http.StatusOK {
-		s.store(key, body)
-	}
-	return body, status, err
+	return ""
 }
 
-func (s *Service) call(ctx context.Context, p Profile, path string) ([]byte, int, error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, s.cfg.URL+path, nil)
+func routeMatches(segments, path []string) bool {
+	for i, seg := range segments {
+		if seg == "**" {
+			return true
+		}
+		if i >= len(path) {
+			return false
+		}
+		if seg != "*" && seg != path[i] {
+			return false
+		}
+	}
+	return len(segments) == len(path)
+}
+
+// pathSegments splits an app path into lower-cased segments, ignoring the
+// query, the fragment and empty segments.
+func pathSegments(path string) []string {
+	if i := strings.IndexAny(path, "?#"); i >= 0 {
+		path = path[:i]
+	}
+	var out []string
+	for _, s := range strings.Split(path, "/") {
+		if s == "" {
+			continue
+		}
+		if d, err := url.PathUnescape(s); err == nil {
+			s = d
+		}
+		out = append(out, strings.ToLower(s))
+	}
+	return out
+}
+
+// searchEntry is one topic's text, lower-cased once for matching.
+type searchEntry struct {
+	topicID, title, shortdesc string
+	body                      []rune
+	lowerTitle, lowerShort    string
+	lowerBody                 []rune
+}
+
+func newSearchEntry(id string, t *bundleTopic) searchEntry {
+	body := []rune(t.Text)
+	lower := []rune(strings.ToLower(t.Text))
+	if len(lower) != len(body) {
+		// Lower-casing changed the length: quote the lower-cased text.
+		body = lower
+	}
+	return searchEntry{topicID: id, title: t.Title, shortdesc: t.Shortdesc, body: body,
+		lowerTitle: strings.ToLower(t.Title), lowerShort: strings.ToLower(t.Shortdesc), lowerBody: lower}
+}
+
+// searchLimit is the most hits a search answers.
+const searchLimit = 10
+
+// Search searches the line's topics as OpenD's searchView does: every term
+// of two or more letters or digits must appear; titles weigh most, then
+// short descriptions, then body text. Unlike searchView, a term matches its
+// other word forms too ("invite" finds "invitation"; see stem), as the docs
+// site's Postgres English search did.
+func (s *Service) Search(p Profile, query string) (*Results, error) {
+	b, err := s.bundleFor(p)
 	if err != nil {
-		return nil, 0, err
+		return nil, err
 	}
-	req.Header.Set("Authorization", "Bearer "+s.token(p))
-	req.Header.Set("Accept", "application/json")
-	resp, err := s.client.Do(req)
-	if err != nil {
-		return nil, 0, fmt.Errorf("%w: %v", ErrUnavailable, err)
+	out := &Results{Query: query, Hits: []Hit{}, Line: b.Line}
+	terms := searchTerms(query)
+	if len(terms) == 0 {
+		return out, nil
 	}
-	defer resp.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(resp.Body, responseMax))
-	if err != nil {
-		return nil, 0, fmt.Errorf("%w: %v", ErrUnavailable, err)
+	type scored struct {
+		hit   Hit
+		score int
 	}
-	return body, resp.StatusCode, nil
-}
-
-// ensure upserts the profile's organization and service reader on OpenD,
-// once per process unless force.
-func (s *Service) ensure(ctx context.Context, p Profile, force bool) error {
-	slug := p.slug()
-	s.mu.Lock()
-	done := s.ensured[slug]
-	s.mu.Unlock()
-	if done && !force {
-		return nil
+	var hits []scored
+	for _, e := range b.search {
+		score := 0
+		all := true
+		for _, term := range terms {
+			n := countIn(e.lowerTitle, term)*10 + countIn(e.lowerShort, term)*3 + countIn(string(e.lowerBody), term)
+			if n == 0 {
+				all = false
+				break
+			}
+			score += n
+		}
+		if all {
+			hits = append(hits, scored{Hit{TopicID: e.topicID, Title: e.title, Snippet: e.snippet(terms)}, score})
+		}
 	}
-	if s.cfg.AdminToken == "" {
-		// Profiles are then provisioned on OpenD by its operator.
-		return nil
-	}
-	snapshot := map[string]any{
-		"mode": "merge",
-		"orgs": []map[string]any{{
-			"slug": slug,
-			"name": "OpenV " + p.Line + " " + p.Plan,
-			"entitlements": map[string]any{
-				"products": []string{p.Plan},
-				"features": []string{},
-				"version":  p.Line,
-			},
-			"readers": []string{s.readerEmail(p)},
-		}},
-	}
-	body, _ := json.Marshal(snapshot)
-	req, err := http.NewRequestWithContext(ctx, http.MethodPut, s.cfg.URL+"/admin/api/entitlements/sync", strings.NewReader(string(body)))
-	if err != nil {
-		return err
-	}
-	req.Header.Set("Authorization", "Bearer "+s.cfg.AdminToken)
-	req.Header.Set("Content-Type", "application/json")
-	resp, err := s.client.Do(req)
-	if err != nil {
-		return fmt.Errorf("%w: %v", ErrUnavailable, err)
-	}
-	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<16))
-	resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("%w: entitlement sync answered %d", ErrUnavailable, resp.StatusCode)
-	}
-	s.mu.Lock()
-	s.ensured[slug] = true
-	s.mu.Unlock()
-	return nil
-}
-
-func (s *Service) readerEmail(p Profile) string {
-	return p.slug() + "@" + s.cfg.ReaderDomain
-}
-
-// token is an OpenD embed token for the profile's service reader: HS256
-// over {email, org, aud, iat, exp} (OpenD's "Sign embed tokens" topic).
-func (s *Service) token(p Profile) string {
-	b64 := base64.RawURLEncoding.EncodeToString
-	now := s.now().Unix()
-	header, _ := json.Marshal(map[string]string{"alg": "HS256", "typ": "JWT"})
-	claims, _ := json.Marshal(map[string]any{
-		"email": s.readerEmail(p),
-		"org":   p.slug(),
-		"aud":   s.cfg.URL,
-		"iat":   now,
-		"exp":   now + int64(tokenTTL/time.Second),
+	sort.SliceStable(hits, func(i, j int) bool {
+		if hits[i].score != hits[j].score {
+			return hits[i].score > hits[j].score
+		}
+		return strings.ToLower(hits[i].hit.Title) < strings.ToLower(hits[j].hit.Title)
 	})
-	signing := b64(header) + "." + b64(claims)
-	mac := hmac.New(sha256.New, []byte(s.cfg.Secret))
-	mac.Write([]byte(signing))
-	return signing + "." + b64(mac.Sum(nil))
-}
-
-func (s *Service) cached(key string) ([]byte, bool) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	e, ok := s.cache[key]
-	if !ok || !s.now().Before(e.expires) {
-		return nil, false
+	for i, h := range hits {
+		if i == searchLimit {
+			break
+		}
+		out.Hits = append(out.Hits, h.hit)
 	}
-	return e.body, true
+	return out, nil
 }
 
-func (s *Service) store(key string, body []byte) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if len(s.cache) >= cacheMax {
-		now := s.now()
-		for k, e := range s.cache {
-			if !now.Before(e.expires) {
-				delete(s.cache, k)
+// searchTerms are the distinct stems (stem) of the lower-cased words of two
+// or more letters or digits in a query, in order.
+func searchTerms(query string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, w := range strings.FieldsFunc(strings.ToLower(query), func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsNumber(r)
+	}) {
+		if len([]rune(w)) < 2 {
+			continue
+		}
+		if w = stem(w); !seen[w] {
+			seen[w] = true
+			out = append(out, w)
+		}
+	}
+	return out
+}
+
+// stemSuffixes are the English endings stem removes, longest first.
+var stemSuffixes = []string{"ations", "ation", "ings", "ing", "ies", "ied", "ed", "es", "s", "e", "y"}
+
+// stem cuts one common English ending off a search term, keeping at least
+// four letters, so that the term, matched as a substring, also finds its
+// other forms: "invite" and "invitations" both become "invit", "members"
+// "member", "baselines" "baselin". Short words stay whole ("mode", "runs").
+func stem(term string) string {
+	for _, suf := range stemSuffixes {
+		if rest, ok := strings.CutSuffix(term, suf); ok && len([]rune(rest)) >= 4 {
+			return rest
+		}
+	}
+	return term
+}
+
+// countIn counts non-overlapping occurrences of needle, up to 20.
+func countIn(haystack, needle string) int {
+	n := 0
+	for i := strings.Index(haystack, needle); i != -1 && n < 20; {
+		n++
+		next := strings.Index(haystack[i+len(needle):], needle)
+		if next == -1 {
+			break
+		}
+		i += len(needle) + next
+	}
+	return n
+}
+
+// snippet is the body text around the first term found, else the short
+// description, else the start of the body.
+func (e searchEntry) snippet(terms []string) string {
+	at := -1
+	for _, t := range terms {
+		if i := runeIndex(e.lowerBody, []rune(t)); i >= 0 && (at == -1 || i < at) {
+			at = i
+		}
+	}
+	if at == -1 {
+		if e.shortdesc != "" {
+			return e.shortdesc
+		}
+		return string(e.body[:min(len(e.body), 160)])
+	}
+	start := max(0, at-60)
+	end := min(len(e.body), at+100)
+	out := strings.TrimSpace(string(e.body[start:end]))
+	if start > 0 {
+		out = "…" + out
+	}
+	if end < len(e.body) {
+		out += "…"
+	}
+	return out
+}
+
+func runeIndex(haystack, needle []rune) int {
+	for i := 0; i+len(needle) <= len(haystack); i++ {
+		match := true
+		for j, r := range needle {
+			if haystack[i+j] != r {
+				match = false
+				break
 			}
 		}
-		if len(s.cache) >= cacheMax {
-			s.cache = map[string]cacheEntry{}
+		if match {
+			return i
 		}
 	}
-	s.cache[key] = cacheEntry{body: body, expires: s.now().Add(cacheTTL)}
+	return -1
 }

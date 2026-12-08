@@ -1,10 +1,13 @@
 # Maintaining the user manual
 
-The user manual is an OpenD project in `manual/`. OpenD publishes it at
-docs.openv.app and serves the app's context help from it, one release line
-per OpenV minor version, so every workspace reads the manual for the
-version it is on (`docs/plans/opend-help.md`). These are the rules that
-keep it true. CI enforces the ones marked **(enforced)**.
+The user manual is an OpenD project in `manual/`, one release line per
+OpenV minor version. The server image carries it: at build time,
+`scripts/manual/help-bundle.sh` runs OpenD over this tree's manual and over
+the older released lines and writes one help bundle per line, which the
+server answers the help panel from (`internal/domain/help`), so every
+workspace reads the manual for the version it is on
+(`docs/plans/opend-help.md`). No docs site runs beside the server.
+These are the rules that keep it true. CI enforces the ones marked **(enforced)**.
 
 ## The docs travel with the code
 
@@ -77,16 +80,13 @@ promotion, never on their own.
    documents. A patch release leaves the line as it is.
 
 8. **Publish the line.** **(enforced)** After the release is pushed and
-   tagged, the shipped commit is pushed to `docs/<major.minor>`. The docs
-   site builds each `docs/*` branch as its own release line. A patch moves
-   its line's branch on, so 0.24.2's docs replace 0.24.1's.
-   The docs site follows on its own: its version menu lists every live line
-   and its public default is the newest, so a new line becomes what
-   visitors read as soon as its build is live. How the site is set up
-   (release branches, minor lines, public access, the version menu) is the
-   `site:` block of `manual/opend.config.yaml`, which the site applies when
-   the newest line goes live; change it there, never in the site's console.
-   No credentials for the docs site are kept here.
+   tagged, the shipped commit is pushed to `docs/<major.minor>`. Each image
+   build bundles its own tree's manual and the newest older `docs/*` lines,
+   up to 12 in all (`HELP_LINES`), so a workspace on an older release still
+   reads its own line. A patch moves its line's branch on, so 0.24.2's docs
+   replace 0.24.1's in the next image built. A workspace on a line older
+   than every bundle reads the nearest older line the image has, else the
+   newest.
 
 9. **Before asking for a release, read the manual for what is going out.**
    The checks prove the manual builds; only a person can say it is right.
@@ -96,7 +96,7 @@ promotion, never on their own.
    - check that the help button on its page opens it.
 
    Run `opend preview manual --as <plan>` to read the manual as each plan's
-   readers do.
+   readers do. The help panel shows what the free plan reads.
 
 ## After a release
 
@@ -113,12 +113,9 @@ promotion, never on their own.
 
 11. **Keep every line still served.** A line stays published while any
     workspace, dedicated instance or supported self-hosted version is on
-    it. The stable line and the latest line always are.
-
-12. **The version menu lists the live lines.** OpenD's version picker
-    offers every line still live, newest first; the public default is the
-    latest release. Retiring a line (rule 11) means deleting its
-    `docs/<line>` branch, which takes it off the menu.
+    it. The stable line and the latest line always are. Retiring a line
+    means deleting its `docs/<line>` branch; the next image built leaves it
+    out.
 
 ## Where this lives
 
@@ -126,6 +123,7 @@ promotion, never on their own.
 |---|---|
 | The manual | `manual/` (its `README.md` is the area guide) |
 | The rules' code | `scripts/manual/docs.py`, `scripts/manual/validate.sh` |
+| The help bundles | `scripts/manual/help-bundle.sh` (run by `Dockerfile.api`), read by `internal/domain/help` from `OPENV_HELP_DIR` |
 | The CI job | `.github/workflows/docs.yml` |
 | Release steps | `.github/workflows/promote-release.yml` ("Stamp the manual's release line", "Publish the manual's release line") |
 | The plan | `docs/plans/opend-help.md` |

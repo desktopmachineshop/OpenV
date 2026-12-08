@@ -16,6 +16,16 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
   month, which describe a denial of service, prototype pollution and
   cross-site scripting.
 
+### Maintenance updates
+
+- **The help panel's manual comes with OpenV.** The manual pages the help
+  panel opens are now built into OpenV itself instead of being fetched from
+  a separate docs site, so help answers for the release your workspace is
+  on even when nothing else is running, including on self-hosted
+  installs. Search in the panel also finds other forms of a word, so
+  *invite* finds *invitation*. The panel's *Open in the docs* link is gone
+  with the docs site.
+
 ## 0.38.0 — 2026-12-02
 
 ### New features

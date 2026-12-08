@@ -147,28 +147,13 @@ func (c *Config) PublicAPIURL() string {
 	return c.text("PUBLIC_URL", "http://localhost:"+c.Port())
 }
 
-// HelpDocs is where the in-app help reads the user manual from: the OpenD
-// docs site that publishes manual/ (docs/plans/opend-help.md). Help is off,
-// and the app keeps the help it ships, unless OPENV_DOCS_URL is set. With
-// the URL alone it reads the site's public view; OPENV_DOCS_EMBED_SECRET
-// reads per profile instead, and only with it is OPENV_DOCS_ADMIN_TOKEN read.
-type HelpDocs struct {
-	URL         string // OPENV_DOCS_URL: the docs site's PUBLIC_URL
-	EmbedSecret string // OPENV_DOCS_EMBED_SECRET: its OPEND_EMBED_SECRET
-	AdminToken  string // OPENV_DOCS_ADMIN_TOKEN: its OPEND_ADMIN_TOKEN, to provision profiles
-}
-
-// HelpDocs is nil unless the docs site is set.
-func (c *Config) HelpDocs() *HelpDocs {
-	url := c.text("OPENV_DOCS_URL", "")
-	if url == "" {
-		return nil
-	}
-	d := &HelpDocs{URL: url, EmbedSecret: c.text("OPENV_DOCS_EMBED_SECRET", "")}
-	if d.EmbedSecret != "" {
-		d.AdminToken = c.text("OPENV_DOCS_ADMIN_TOKEN", "")
-	}
-	return d
+// HelpDir is where the in-app help's bundles are (OPENV_HELP_DIR, default
+// ./help): one <line>.json.gz per docs line of the user manual, which
+// scripts/manual/help-bundle.sh writes and the image carries
+// (docs/plans/opend-help.md). Without any, help is off and the app keeps the
+// help it ships.
+func (c *Config) HelpDir() string {
+	return c.text("OPENV_HELP_DIR", "help")
 }
 
 // ConnectorDistDir is where the connector downloads are served from

@@ -165,13 +165,12 @@ func (h *Handler) SetMyStablePreview(w http.ResponseWriter, r *http.Request) {
 	writeJSONBare(w, h.resolveFeatures(org, CurrentUser(r).ID))
 }
 
-// In-app help from the user manual on OpenD (docs/plans/opend-help.md).
+// In-app help from the user manual (docs/plans/opend-help.md).
 //
-// The browser asks OpenV, never the docs site: these routes fetch the
-// manual's topics for the workspace's profile — the docs line of the release
-// its members are on, and its plan family — and answer them sanitized.
-// Without OPENV_DOCS_URL and OPENV_DOCS_EMBED_SECRET every route answers
-// 404 and the app keeps the help it ships.
+// These routes answer the manual's topics for the workspace's docs line —
+// the line of the release its members are on — from the help bundles built
+// into the image (internal/domain/help). Without bundles (OPENV_HELP_DIR)
+// every route answers 404 and the app keeps the help it ships.
 
 func (h *Handler) registerHelpRoutes(router *mux.Router) {
 	router.HandleFunc("/api/v1/orgs/{id}/help/context", h.GetHelpContext).Methods("GET")
@@ -186,7 +185,7 @@ func (h *Handler) helpProfile(w http.ResponseWriter, r *http.Request) (help.Prof
 	if !h.requireOrgRole(w, r, orgID, orgs.RoleMember) {
 		return help.Profile{}, false
 	}
-	// Off where no docs site is configured, and for a member whose channel
+	// Off where the image has no help bundles, and for a member whose channel
 	// has not reached the feature yet: the panel then keeps its summary.
 	if h.HelpService == nil || !h.featureEnabled(r, orgID, release.FeatureManualHelp) {
 		writeJSONError(w, http.StatusNotFound, "help is not configured")
@@ -211,11 +210,11 @@ func (h *Handler) helpProfile(w http.ResponseWriter, r *http.Request) (help.Prof
 		writeJSONError(w, http.StatusNotFound, "no release to show help for")
 		return help.Profile{}, false
 	}
-	return help.Profile{Line: line, Plan: help.PlanFamily(org.BilledPlan)}, true
+	return help.Profile{Line: line}, true
 }
 
 // writeHelpError answers a help failure: 404 when the manual has nothing
-// for the request, 502 when the docs site could not answer.
+// for the request, 502 when a help bundle could not be read.
 func writeHelpError(w http.ResponseWriter, err error) {
 	if errors.Is(err, help.ErrNotFound) {
 		writeJSONError(w, http.StatusNotFound, "no help for this")
@@ -241,15 +240,15 @@ func (h *Handler) GetHelpContext(w http.ResponseWriter, r *http.Request) {
 	}
 	req := help.Request{Key: key, Path: path}
 	// What the reader is doing on the page, most specific first: the
-	// section with focus, the button pressed last, the tab. OpenD answers
-	// the first whose help the workspace may read. Anything that is not a
+	// section with focus, the button pressed last, the tab. The first with
+	// help answers. Anything that is not a
 	// context key is dropped, and nothing is forwarded until the member's
 	// channel has the feature.
 	if h.featureEnabled(r, mux.Vars(r)["id"], release.FeatureHelpActivity) {
 		q := r.URL.Query()
 		req.Focus, req.Action, req.Pane = signal(q.Get("focus")), signal(q.Get("action")), signal(q.Get("pane"))
 	}
-	topic, err := h.HelpService.Context(r.Context(), profile, req)
+	topic, err := h.HelpService.Context(profile, req)
 	if err != nil {
 		writeHelpError(w, err)
 		return
@@ -258,7 +257,7 @@ func (h *Handler) GetHelpContext(w http.ResponseWriter, r *http.Request) {
 	writeJSONBare(w, topic)
 }
 
-// signal is v when it is a context key OpenD may be sent, otherwise "".
+// signal is v when it is a context key the help may be asked for, otherwise "".
 func signal(v string) string {
 	v = strings.TrimSpace(v)
 	if !help.ValidSignal(v) {
@@ -273,7 +272,7 @@ func (h *Handler) GetHelpTopic(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	topic, err := h.HelpService.TopicByID(r.Context(), profile, r.URL.Query().Get("id"))
+	topic, err := h.HelpService.TopicByID(profile, r.URL.Query().Get("id"))
 	if err != nil {
 		writeHelpError(w, err)
 		return
@@ -293,7 +292,7 @@ func (h *Handler) SearchHelp(w http.ResponseWriter, r *http.Request) {
 		writeJSONError(w, http.StatusBadRequest, "q must be 1 to 200 characters")
 		return
 	}
-	results, err := h.HelpService.Search(r.Context(), profile, q)
+	results, err := h.HelpService.Search(profile, q)
 	if err != nil {
 		writeHelpError(w, err)
 		return

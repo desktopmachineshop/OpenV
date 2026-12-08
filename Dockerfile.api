@@ -43,6 +43,19 @@ RUN mkdir -p dist cmd/openv-connector/payload && \
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -tags embedpayload -o dist/openv-connector-linux ./cmd/openv-connector && \
 	rm -rf cmd/openv-connector/payload
 
+# The user manual's in-app help: one bundle per docs line (manual/ for this
+# release, older lines from the docs/* branches), which the server reads from
+# ./help, the OPENV_HELP_DIR default (internal/domain/help). OpenD renders them
+# here, at build time, so no docs site runs beside the server.
+FROM node:24.21-alpine AS help
+
+RUN apk --no-cache add bash git
+
+WORKDIR /src
+COPY scripts/manual scripts/manual
+COPY manual manual
+RUN COREPACK_ENABLE_DOWNLOAD_PROMPT=0 OPEND_DIR=/opend scripts/manual/help-bundle.sh /help
+
 # Final stage (alpine:3.24 floats only across 3.24.x patch releases)
 FROM alpine:3.24
 
@@ -54,6 +67,7 @@ COPY --from=builder /app/server .
 COPY --from=builder /app/examples ./examples
 # Connector download bundles; ./dist is the CONNECTOR_DIST_DIR default.
 COPY --from=builder /app/dist ./dist
+COPY --from=help /help ./help
 
 EXPOSE 8080
 

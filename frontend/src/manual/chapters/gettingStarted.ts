@@ -299,8 +299,7 @@ there too. It shows
 the page of this manual for the screen you are on, written for the release
 your workspace is on, so what it describes matches what you see. Links
 between pages open in the panel, **Back** returns, and the search box at
-the top searches the whole manual. **Open in the docs** opens the same page
-on the docs site, where a menu lets you read the manual for other releases.
+the top searches the whole manual.
 
 Help also follows what you are doing on the page. It opens on the part of
 the manual for the form, field or dialog you are working in, the button you

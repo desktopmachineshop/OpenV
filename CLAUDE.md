@@ -135,7 +135,7 @@ completes normally.
 ## The user manual
 
 The user manual travels with the code (`docs/docs-maintenance.md`). It is
-the OpenD project in `manual/`, published at docs.openv.app with one
+the OpenD project in `manual/`, built into the server image with one
 release line per minor version, so each workspace reads the manual for the
 version it is on. `docs/plans/opend-help.md` moves the app's help onto it.
 
@@ -150,7 +150,8 @@ version it is on. `docs/plans/opend-help.md` moves the app's help onto it.
   interface: add them, never rename them.
 - **Promotion carries the docs.** It refuses a master whose *Docs* check is
   red. The release commit stamps `manual/opend.config.yaml`. The shipped
-  commit goes to `docs/<major.minor>`, which the docs site publishes.
+  commit goes to `docs/<major.minor>`, which later images bundle as an older
+  line.
 - **Before asking for a release,** read the manual's topic for each new
   feature going out. Never push to a `docs/*` branch by hand: corrections
   land on master and are cherry-picked onto the lines still served.

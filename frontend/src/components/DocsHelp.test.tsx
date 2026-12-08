@@ -3,7 +3,7 @@ import { createRoot, Root } from 'react-dom/client';
 import { mockApi } from '../test/mockApi';
 import type { HelpTopic } from '../api/client';
 
-// The help panel's content from the user manual on OpenD: the page's topic,
+// The help panel's content from the user manual built into the server: the page's topic,
 // links between topics opening in the panel with Back to return, search,
 // and handing back to the app's own help when the docs cannot answer.
 
@@ -11,9 +11,8 @@ const topic = (id: string, title: string, extra: Partial<HelpTopic> = {}): HelpT
   topic_id: id,
   title,
   shortdesc: `${title} in short.`,
-  html: `<article><p>Body of ${title}. See <a href="https://docs.example/topics/vv/gaps.html" data-help-topic="topics/vv/gaps">gaps</a>.</p></article>`,
+  html: `<article><p>Body of ${title}. See <a href="#" data-help-topic="topics/vv/gaps">gaps</a>.</p></article>`,
   related: [{ topic_id: 'topics/vv/baselines', title: 'Baselines' }],
-  full_url: `https://docs.example/${id}.html`,
   line: '0.23',
   ...extra,
 });
@@ -70,13 +69,13 @@ describe('DocsHelp', () => {
     await new Promise((r) => setTimeout(r, ms));
   });
 
-  it('shows the topic for the page, with its docs line and full page', async () => {
+  it('shows the topic for the page, with its docs line', async () => {
     context.mockResolvedValue({ data: topic('topics/vv/index', 'V&V') });
     await render();
     expect(context).toHaveBeenCalledWith('org-1', { path: '/projects/p1/vv' });
     expect(container.querySelector('h3')?.textContent).toBe('V&V');
     expect(container.textContent).toContain('Manual for OpenV 0.23');
-    expect(container.querySelector('.help-docs-footer a')?.getAttribute('href')).toBe('https://docs.example/topics/vv/index.html');
+    expect(container.querySelector('.help-docs-footer a')).toBeNull();
   });
 
   it('opens a linked topic in the panel, and Back returns', async () => {

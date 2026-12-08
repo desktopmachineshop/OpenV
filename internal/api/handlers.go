@@ -88,8 +88,8 @@ type HandlerDeps struct {
 	EvidenceService evidence.Service
 	SettingsService settings.Service
 	ReleaseService  release.Service
-	// HelpService serves the user manual's topics from OpenD; nil when
-	// OPENV_DOCS_URL and OPENV_DOCS_EMBED_SECRET are unset.
+	// HelpService serves the user manual's topics from the help bundles
+	// built into the image; nil when there are none (OPENV_HELP_DIR).
 	HelpService *help.Service
 	// DeploymentKind is "shared" (default) or "dedicated" (REQ-139).
 	DeploymentKind string

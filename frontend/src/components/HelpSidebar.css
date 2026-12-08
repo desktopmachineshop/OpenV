@@ -350,6 +350,3 @@ body.sidebar-expanded {
   color: var(--text-secondary);
 }
 
-.help-docs-footer a {
-  color: var(--accent);
-}

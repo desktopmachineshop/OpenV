@@ -1,10 +1,12 @@
 package api
 
 import (
-	"encoding/base64"
+	"compress/gzip"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -15,29 +17,46 @@ import (
 	"github.com/openv/requirements-platform/internal/domain/release"
 )
 
-// fakeDocs is an OpenD docs site that answers every help request with the
-// organization its embed token names, so a test can see which profile a
-// workspace read.
-func fakeDocs(t *testing.T) *httptest.Server {
+// helpBundles writes a help bundle for each docs line into a directory, as
+// scripts/manual/help-bundle.sh does, and loads it. Each line's one topic is
+// titled with its line, so a test can see which line a workspace read.
+func helpBundles(t *testing.T, lines ...string) *help.Service {
 	t.Helper()
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/admin/api/entitlements/sync" {
-			w.WriteHeader(http.StatusOK)
-			return
+	dir := t.TempDir()
+	for _, l := range lines {
+		page := func(title string) map[string]any {
+			return map[string]any{"title": title, "shortdesc": "", "html": "<p>x</p>", "text": "x"}
 		}
-		parts := strings.Split(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "), ".")
-		raw, _ := base64.RawURLEncoding.DecodeString(parts[1])
-		var claims struct {
-			Org string `json:"org"`
+		b := map[string]any{
+			"format": 1, "base": "https://manual.openv.invalid/", "line": l, "release": l, "title": "OpenV",
+			"apps": map[string]any{help.App: map[string]any{
+				"routes": []map[string]any{{"key": "projects.settings", "segments": []string{"projects", "*", "settings"}}},
+				"keys": map[string]map[string]string{
+					"vv":                {"topic_id": "topics/vv/index"},
+					"projects.settings": {"topic_id": "topics/projects/settings"},
+					"settings.members":  {"topic_id": "topics/projects/project-access-members"},
+				},
+			}},
+			"topics": map[string]any{
+				"topics/vv/index":                        page("openv " + l),
+				"topics/projects/settings":               page("Project settings"),
+				"topics/projects/project-access-members": page("Project access"),
+			},
 		}
-		_ = json.Unmarshal(raw, &claims)
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"key": r.URL.Query().Get("key"), "via": "key", "topicId": "topics/vv/index",
-			"title": claims.Org, "shortdesc": "", "html": "<p>x</p>", "related": []any{},
-		})
-	}))
-	t.Cleanup(srv.Close)
-	return srv
+		f, err := os.Create(filepath.Join(dir, l+".json.gz"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		zw := gzip.NewWriter(f)
+		_ = json.NewEncoder(zw).Encode(b)
+		_ = zw.Close()
+		_ = f.Close()
+	}
+	s, err := help.Load(dir)
+	if err != nil || s == nil {
+		t.Fatalf("help.Load = %v, %v", s, err)
+	}
+	return s
 }
 
 // helpFixture is featureFixture with the manual-help gate shipped in 0.2.0,
@@ -55,17 +74,17 @@ func helpReq(t *testing.T, userID, query string) *http.Request {
 	return mux.SetURLVars(r, map[string]string{"id": "org-1"})
 }
 
-// TestHelpContextReadsTheWorkspacesDocsLine: a stable business workspace
-// on 0.2.0 reads the 0.2 business docs; a nightly personal workspace reads
-// the docs of the release the server runs, 0.3, for the free plan.
+// TestHelpContextReadsTheWorkspacesDocsLine: a stable workspace on 0.2.0
+// reads the 0.2 manual; a nightly workspace reads the manual of the release
+// the server runs, 0.3.
 func TestHelpContextReadsTheWorkspacesDocsLine(t *testing.T) {
-	docs := fakeDocs(t)
+	docs := helpBundles(t, "0.2", "0.3")
 	for _, tc := range []struct{ plan, stable, want string }{
-		{orgs.PlanBusiness, "0.2.0", "openv-0-2-business"},
-		{orgs.PlanSingle, "", "openv-0-3-free"},
+		{orgs.PlanBusiness, "0.2.0", "openv 0.2"},
+		{orgs.PlanSingle, "", "openv 0.3"},
 	} {
 		h := helpFixture(t, tc.plan, tc.stable)
-		h.HelpService = help.NewService(help.Config{URL: docs.URL, Secret: "s", AdminToken: "a"}, nil)
+		h.HelpService = docs
 		w := httptest.NewRecorder()
 		h.GetHelpContext(w, helpReq(t, "member", "key=vv"))
 		if w.Code != http.StatusOK {
@@ -79,7 +98,7 @@ func TestHelpContextReadsTheWorkspacesDocsLine(t *testing.T) {
 	}
 }
 
-// TestHelpIsOffWithoutADocsSite: no docs site configured answers 404, and
+// TestHelpIsOffWithoutADocsSite: no help bundles in the image answers 404, and
 // a caller outside the workspace is refused before that.
 func TestHelpIsOffWithoutADocsSite(t *testing.T) {
 	h := helpFixture(t, orgs.PlanBusiness, "0.2.0")
@@ -97,7 +116,7 @@ func TestHelpIsOffWithoutADocsSite(t *testing.T) {
 
 func TestHelpContextNeedsKeyOrPath(t *testing.T) {
 	h := helpFixture(t, orgs.PlanBusiness, "0.2.0")
-	h.HelpService = help.NewService(help.Config{URL: fakeDocs(t).URL, Secret: "s"}, nil)
+	h.HelpService = helpBundles(t, "0.3")
 	w := httptest.NewRecorder()
 	h.GetHelpContext(w, helpReq(t, "member", ""))
 	if w.Code != http.StatusBadRequest {
@@ -106,11 +125,11 @@ func TestHelpContextNeedsKeyOrPath(t *testing.T) {
 }
 
 // TestHelpWaitsForTheWorkspacesChannel: a stable workspace whose stable
-// release predates the feature keeps the shipped help, docs site or not.
+// release predates the feature keeps the shipped help, bundles or not.
 func TestHelpWaitsForTheWorkspacesChannel(t *testing.T) {
 	h, _ := featureFixture(t, orgs.PlanBusiness, "0.2.0")
 	release.Registry = append(release.Registry, release.Feature{Key: release.FeatureManualHelp, ShippedIn: "0.3.0"})
-	h.HelpService = help.NewService(help.Config{URL: fakeDocs(t).URL, Secret: "s"}, nil)
+	h.HelpService = helpBundles(t, "0.3")
 	w := httptest.NewRecorder()
 	h.GetHelpContext(w, helpReq(t, "member", "key=vv"))
 	if w.Code != http.StatusNotFound {
@@ -118,40 +137,30 @@ func TestHelpWaitsForTheWorkspacesChannel(t *testing.T) {
 	}
 }
 
-// TestHelpContextForwardsActivityOnceTheChannelHasIt: the focused section,
-// the last button and the tab reach the docs site with the page once the
-// member's channel has help-activity, values that are not context keys are
-// dropped, and a stable workspace whose release predates the feature still
-// gets help for the page alone.
-func TestHelpContextForwardsActivityOnceTheChannelHasIt(t *testing.T) {
-	var query string
-	docs := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		query = r.URL.RawQuery
-		_ = json.NewEncoder(w).Encode(map[string]any{"key": "settings.members", "via": "key", "signal": "pane",
-			"topicId": "topics/projects/project-access-members", "title": "Project access", "html": "<p>x</p>"})
-	}))
-	t.Cleanup(docs.Close)
+// TestHelpContextUsesActivityOnceTheChannelHasIt: the focused section, the
+// last button and the tab choose the topic with the page once the member's
+// channel has help-activity, values that are not context keys are ignored,
+// and a stable workspace whose release predates the feature still gets help
+// for the page alone.
+func TestHelpContextUsesActivityOnceTheChannelHasIt(t *testing.T) {
+	docs := helpBundles(t, "0.2")
 	const ask = "path=/projects/p1/settings&focus=settings.share-links&action=a%20b&pane=settings.members"
-	for _, tc := range []struct {
-		shipped string
-		forward bool
-	}{{"0.2.0", true}, {"0.3.0", false}} {
+	for _, tc := range []struct{ shipped, signal, title string }{
+		{"0.2.0", "pane", "Project access"},
+		{"0.3.0", "view", "Project settings"},
+	} {
 		h := helpFixture(t, orgs.PlanBusiness, "0.2.0")
 		release.Registry = append(release.Registry, release.Feature{Key: release.FeatureHelpActivity, ShippedIn: tc.shipped})
-		h.HelpService = help.NewService(help.Config{URL: docs.URL}, nil)
+		h.HelpService = docs
 		w := httptest.NewRecorder()
 		h.GetHelpContext(w, helpReq(t, "member", ask))
 		if w.Code != http.StatusOK {
 			t.Fatalf("shipped %s: status %d: %s", tc.shipped, w.Code, w.Body.String())
 		}
-		sent := strings.Contains(query, "focus=settings.share-links") && strings.Contains(query, "pane=settings.members")
-		if sent != tc.forward || strings.Contains(query, "action=") {
-			t.Errorf("shipped %s: docs asked %q, want signals forwarded = %v and no action", tc.shipped, query, tc.forward)
-		}
 		var topic help.Topic
 		_ = json.Unmarshal(w.Body.Bytes(), &topic)
-		if topic.Signal != "pane" {
-			t.Errorf("shipped %s: signal = %q, want the docs site's answer, pane", tc.shipped, topic.Signal)
+		if topic.Signal != tc.signal || topic.Title != tc.title {
+			t.Errorf("shipped %s: answered %q by %q, want %q by %q", tc.shipped, topic.Title, topic.Signal, tc.title, tc.signal)
 		}
 	}
 }
