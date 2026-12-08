@@ -9,6 +9,8 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+## 0.38.1 — 2026-12-08
+
 ### Security fixes
 
 - **Updated the app's page router.** OpenV now uses a version of its

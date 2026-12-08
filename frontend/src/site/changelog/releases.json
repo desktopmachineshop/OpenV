@@ -2,6 +2,25 @@
  "_comment": "Generated from RELEASE_NOTES.md by `python3 scripts/release_notes.py site`; do not edit.",
  "releases": [
   {
+   "version": "0.38.1",
+   "date": "2026-12-08",
+   "stableSince": "",
+   "groups": [
+    {
+     "name": "Security fixes",
+     "notes": [
+      "**Updated the app's page router.** OpenV now uses a version of its page-routing library with the fixes for three advisories published this month, which describe a denial of service, prototype pollution and cross-site scripting."
+     ]
+    },
+    {
+     "name": "Maintenance updates",
+     "notes": [
+      "**The help panel's manual comes with OpenV.** The manual pages the help panel opens are now built into OpenV itself instead of being fetched from a separate docs site, so help answers for the release your workspace is on even when nothing else is running, including on self-hosted installs. Search in the panel also finds other forms of a word, so *invite* finds *invitation*. The panel's *Open in the docs* link is gone with the docs site."
+     ]
+    }
+   ]
+  },
+  {
    "version": "0.38.0",
    "date": "2026-12-02",
    "stableSince": "",
