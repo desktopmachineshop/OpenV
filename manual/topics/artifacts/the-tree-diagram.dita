@@ -8,6 +8,10 @@
   </prolog>
   <conbody>
     <p><b>Tree</b> draws the project's hierarchy as an org chart that flows left to right: one box per artifact, with its type, <b>ref</b>, <b>status</b> and title, and elbow connectors from each parent to its children, which are stacked in the next column.</p>
+    <fig>
+      <title>The Tree view: the project's hierarchy drawn left to right, coloured by type.</title>
+      <image href="/manual-images/artifacts/tree.webp" scope="external" placement="break"><alt>The Tree view: the project's hierarchy drawn left to right, coloured by type.</alt></image>
+    </fig>
     <ul>
       <li><b>Folding</b> — the diagram opens with the first two levels showing. The small <b>⊖</b> on a parent's connector folds what is under it, and <b>⊕</b> (with the number of artifacts hidden beside it) unfolds it again. The fold all / unfold all button above the list does the same for every branch.</li>
       <li><b>Colour by Type | Status</b> — colours each box by its artifact type (need, requirement, design item, test case, hazard, …) or by its review status (draft, in review, approved, superseded), with a key beside the switch. The type tag and the status stay written on every box, so the colours are a second cue, never the only one.</li>

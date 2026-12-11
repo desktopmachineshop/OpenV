@@ -25,6 +25,7 @@ it, and `docs/docs-maintenance.md` the rules for keeping it current.
 | `maps/manual.ditamap` | the navigation: one chapter topic per chapter, its sections beneath it (generated) |
 | `topics/<chapter>/index.dita` | a chapter's introduction (generated) |
 | `topics/<chapter>/<section>.dita` | one topic per `##` section of a chapter (generated) |
+| `../frontend/public/manual-images/<chapter>/*.webp` | the screenshots the chapters show, served by the frontend at `/manual-images/` |
 | `redirects.json` | each old `/manual/<slug>` and `/manual/<slug>#<heading>` link and the topic page it becomes (generated) |
 
 ## Invariants
@@ -46,6 +47,20 @@ it, and `docs/docs-maintenance.md` the rules for keeping it current.
 **Change the manual.** Edit the chapter in `frontend/src/manual/chapters`,
 then `python3 scripts/manual/docs.py sync` and
 `scripts/manual/validate.sh`.
+
+**Add a screenshot.** Save it as WebP under
+`frontend/public/manual-images/<chapter>/<name>.webp` (the frontend serves
+it at `/manual-images/...`, so the CSP's `img-src 'self'` allows it), then
+put it on a line of its own in the chapter, after the paragraph or list it
+illustrates, with a blank line on either side:
+`![The caption, one sentence.](/manual-images/<chapter>/<name>.webp)`.
+The caption is the image's alt text and shows beneath it. `docs.py sync`
+makes it a `<fig>`, and refuses an image from anywhere else; the help
+server keeps only images under `/manual-images/` (`internal/domain/help`).
+Take it from a stack seeded with fictional data (the CNC mill sample and
+made-up people at `example.com`), at a 1280×800 viewport, scale factor 1,
+light theme, locale en-GB, and crop to the part of the screen the text
+describes.
 
 **Give a section a context key.** Add it to `CHAPTER_KEYS` or
 `SECTION_KEYS` in `scripts/manual/docs.py`, sync, and (for a page) map the

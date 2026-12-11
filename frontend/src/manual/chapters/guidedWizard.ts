@@ -12,6 +12,8 @@ Open **Guided Definition** from the project menu (the Overview page also
 has a shortcut whose label reflects where you are: *Start*, *Resume*, or
 *Modify guided definition*).
 
+![Guided Definition: the eight steps on the left, the step's form, and the V&V Assistant on the right.](/manual-images/guided-wizard/guided.webp)
+
 - **Start guided definition** — begins a fresh session.
 - If a session is **in progress**, it resumes exactly where you left off.
 - If a definition was already **committed**, you can **Modify guided
@@ -100,6 +102,8 @@ page:
 - The quick actions fit where you are: *Review this* and *How would I verify
   it?* beside a requirement, *Gap analysis* and *Draft tests* for the project
   as a whole.
+
+![The V&V Assistant open over the Requirements page.](/manual-images/guided-wizard/assistant.webp)
 
 Suggestion cards beside the project add a draft artifact, or make the change
 they describe, when you press their button, and only then. Ask for any change

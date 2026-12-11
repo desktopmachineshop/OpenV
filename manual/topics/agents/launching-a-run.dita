@@ -6,5 +6,10 @@
   <prolog>
     <resourceid appname="openv-web" appid="agents.launch"/>
   </prolog>
-  <conbody/>
+  <conbody>
+    <fig>
+      <title>Launching a run: a short prompt is all it needs.</title>
+      <image href="/manual-images/agents/launch.webp" scope="external" placement="break"><alt>Launching a run: a short prompt is all it needs.</alt></image>
+    </fig>
+  </conbody>
 </concept>

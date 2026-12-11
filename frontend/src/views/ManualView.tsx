@@ -29,6 +29,18 @@ const chapterHeadings = (chapter: ManualChapter): { id: string; text: string }[]
       return { id: headingId(text), text };
     });
 
+/** A screenshot, its alt text shown beneath it as the caption. */
+const ManualFigure = ({ src, alt }: { src?: string; alt?: string }) => (
+  <span className="manual-figure">
+    <img src={src} alt={alt ?? ''} loading="lazy" />
+    {alt && (
+      <span className="manual-figure-caption" aria-hidden="true">
+        {alt}
+      </span>
+    )}
+  </span>
+);
+
 interface SearchHit {
   chapter: ManualChapter;
   /** Heading of the matched section ('' = chapter intro). */
@@ -54,6 +66,7 @@ const searchManual = (query: string): SearchHit[] => {
       if (at >= 0) {
         // Build a plain-text snippet around the first match in the body.
         const plain = text
+          .replace(/!\[(.*?)\]\(.*?\)/g, '')
           .replace(/[#*>`|]/g, '')
           .replace(/\[(.*?)\]\(.*?\)/g, '$1')
           .replace(/\s+/g, ' ')
@@ -360,6 +373,7 @@ export const ManualView: React.FC = () => {
                     h1: heading('h1'),
                     h2: heading('h2'),
                     h3: heading('h3'),
+                    img: ManualFigure,
                   }}
                 >
                   {chapter.content}

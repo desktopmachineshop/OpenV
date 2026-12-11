@@ -3,5 +3,10 @@
 <concept id="plan-calendar">
   <title>Plan calendar</title>
   <shortdesc>The days of the week every project's plan in the workspace works, and the days each member is away. An admin sets the working days and anyone's time off; a member records their own time off. See <i>The plan (Gantt)</i> → <i>Working days</i> for what they do to a plan.</shortdesc>
-  <conbody/>
+  <conbody>
+    <fig>
+      <title>Plan calendar: the working days, and time off.</title>
+      <image href="/manual-images/org-settings/plan-calendar.webp" scope="external" placement="break"><alt>Plan calendar: the working days, and time off.</alt></image>
+    </fig>
+  </conbody>
 </concept>

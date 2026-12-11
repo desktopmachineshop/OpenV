@@ -7,6 +7,10 @@
     <resourceid appname="openv-web" appid="evidence"/>
   </prolog>
   <conbody>
+    <fig>
+      <title>Evidence: each capture with its reference, its files and who captured it.</title>
+      <image href="/manual-images/vv/evidence.webp" scope="external" placement="break"><alt>Evidence: each capture with its reference, its files and who captured it.</alt></image>
+    </fig>
     <p>An <b>evidence bundle</b> is one capture session, not one result. Record it once:</p>
     <ul>
       <li><b>What was done</b> — "Noise sweep, 90 minutes, all load conditions".</li>
@@ -15,6 +19,10 @@
       <li><b>Conditions</b> — rig, serial numbers, calibration date, ambient temperature, entered one per line as <codeph>name: value</codeph>.</li>
       <li><b>Files</b> — the dataset itself, in any format. Each file's SHA-256 is recorded at upload so it can be checked against the record later.</li>
     </ul>
+    <fig>
+      <title>Record a capture: what was done and observed, when, who, and the conditions.</title>
+      <image href="/manual-images/vv/record-capture.webp" scope="external" placement="break"><alt>Record a capture: what was done and observed, when, who, and the conditions.</alt></image>
+    </fig>
     <p>Each bundle gets a citable reference like <b>EVD-1</b>, unique in the project and never reused, so a capture named in a report still means the same thing a year later.</p>
     <section id="citing-a-capture">
       <title>Citing a capture</title>

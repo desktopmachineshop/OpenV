@@ -38,6 +38,8 @@ OpenV, and whether that use is speeding up or slowing down. It shows
 comments a workspace holds, and how many changes are made each week. It
 never shows what an artifact says, its title or its reference.
 
+![Platform admin: users, sign-ups and activity across the deployment.](/manual-images/platform-admin/admin.webp)
+
 - **By workspace** groups workspaces by plan, then company workspaces
   before personal ones, busiest first. Each row shows the members who
   signed in in the last 30 days out of all its members, what it holds, a

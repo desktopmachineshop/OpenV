@@ -7,6 +7,10 @@
   </prolog>
   <conbody>
     <p>Files attached to an artifact are <b>figures</b>. Each is numbered from the artifact's own reference — <codeph>REQ-17-FIG-1</codeph> — and that number is never reissued, so it stays a safe citation even after the figure it named is deleted. The stored file takes the figure's name too, so downloading one saves <codeph>REQ-17-FIG-1.png</codeph> rather than whatever the camera called it.</p>
+    <fig>
+      <title>A design item's figure, numbered DES-1-FIG-1 from the artifact's own reference.</title>
+      <image href="/manual-images/artifacts/figure.webp" scope="external" placement="break"><alt>A design item's figure, numbered DES-1-FIG-1 from the artifact's own reference.</alt></image>
+    </fig>
     <section id="what-can-be-attached">
       <title>What can be attached</title>
       <ul>

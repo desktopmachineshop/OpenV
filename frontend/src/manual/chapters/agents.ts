@@ -13,6 +13,8 @@ leads, which group each specialist is in, and who reports to whom. It is a
 picture of how the work is divided; no agent starts another, and each run is
 a run of one agent.
 
+![The Agents page: the V&V Assistant leads, and the specialists report to it.](/manual-images/agents/agents.webp)
+
 - **The top card** is the lead: an agent in no group that reports to no one.
   Below the top cards, a line totals everything on the page.
 - **One column per group**, each with a coloured marker and a summary line
@@ -114,6 +116,8 @@ agent fetches requirement content itself through its OpenV tools, so name the
 work rather than pasting requirement text. You're taken to the **Runs** page
 to watch progress.
 
+![Launching a run: a short prompt is all it needs.](/manual-images/agents/launch.webp)
+
 ## The agent editor
 
 **New agent** or clicking an existing agent opens the editor. Fields:
@@ -131,6 +135,8 @@ to watch progress.
 | Timeout (seconds) | Wall-clock limit per run |
 | Allowed tools | Comma-separated tool allowlist — **required**, see below |
 | System prompt | The agent's instructions (markdown) |
+
+![The agent editor: provider, model, effort, write mode and allowed tools.](/manual-images/agents/agent-editor.webp)
 
 Existing agents also have a **Raw markdown** tab showing the underlying
 definition file (frontmatter + system prompt) for direct editing.

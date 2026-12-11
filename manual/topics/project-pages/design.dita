@@ -11,6 +11,10 @@
     <resourceid appname="openv-web" appid="design.trace"/>
   </prolog>
   <conbody>
+    <fig>
+      <title>Design items: Requirements with the Type: Design item filter.</title>
+      <image href="/manual-images/project-pages/design.webp" scope="external" placement="break"><alt>Design items: Requirements with the Type: Design item filter.</alt></image>
+    </fig>
     <p>Select an item to read it in the detail panel: its text straight under its title, its attributes, the requirements it <b>satisfies</b> (and anything else it links to, such as the hazards it mitigates), and <b>Verified through</b>: the test cases that verify those requirements, each with its last result. Test cases verify requirements rather than design items, so this is the evidence that reaches the item through them.</p>
     <p>To see what a change would touch, run <b>Impact</b> from a requirement the item satisfies: it flows down to the item and what it links to.</p>
   </conbody>

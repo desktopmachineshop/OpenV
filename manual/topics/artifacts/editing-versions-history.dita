@@ -7,6 +7,10 @@
     <resourceid appname="openv-web" appid="requirements.versions"/>
   </prolog>
   <conbody>
+    <fig>
+      <title>The editor: the artifact's parent, type, priority, owner and releases.</title>
+      <image href="/manual-images/artifacts/editor.webp" scope="external" placement="break"><alt>The editor: the artifact's parent, type, priority, owner and releases.</alt></image>
+    </fig>
     <ul>
       <li>The editor's choice fields — <b>Parent Artifact</b>, <b>Type</b>, <b>Priority</b>, <b>Owner</b>, <b>How is this verified?</b>, <b>Releases</b> and the project's own list attributes — open a list of <b>every option</b>, with the current one ticked, whatever the field already holds. Move with <b>↑ ↓</b>, choose with <b>Enter</b>, close with <b>Esc</b>, or type a letter to jump to it. A list of more than eight options has a <b>search box</b>: <b>Parent Artifact</b> finds an artifact by its title or its ref (<i>REQ-12</i>) and shows the document's structure, indented under its headings. <b>Type</b> shows each type's colour and what it is for. <b>Owner</b> lists the project's <b>parties</b> and then its <b>members</b>; typing narrows the list, and <b>Use "…"</b> sets a name that is on neither, which an owner may be. <b>×</b> clears it.</li>
       <li>A requirement has a <b>Priority</b>: <b>Must</b>, <b>Should</b> or <b>Could</b>, the value the table, the detail panel and <b>Group by Priority</b> show. A project that defines its own attribute called <i>priority</i> keeps that field instead.</li>

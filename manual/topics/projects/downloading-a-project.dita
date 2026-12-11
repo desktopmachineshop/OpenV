@@ -7,6 +7,10 @@
     <resourceid appname="openv-web" appid="projects.download"/>
   </prolog>
   <conbody>
+    <fig>
+      <title>The download wizard's first step: choose the format, then what goes in it.</title>
+      <image href="/manual-images/projects/download.webp" scope="external" placement="break"><alt>The download wizard's first step: choose the format, then what goes in it.</alt></image>
+    </fig>
     <p><b>1. Format</b> — what shape you need it in:</p>
     <simpletable>
       <sthead><stentry>Format</stentry><stentry>What it is</stentry></sthead>

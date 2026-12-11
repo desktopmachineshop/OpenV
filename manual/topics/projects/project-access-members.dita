@@ -20,5 +20,9 @@
       <li>Each member has a <b>role</b> — <b>viewer</b>, <b>reviewer</b>, <b>editor</b>, or <b>owner</b> (the add form defaults to editor; whoever creates a project becomes its owner) — you can change it from the members table, and members can be removed. A <b>reviewer</b> reads everything a viewer reads and adds notes, comments and mentions, but cannot change the text, the links, a status or a setting.</li>
       <li><b>Team access</b> grants a whole workspace team access to the project at once, with a role per grant. Teams themselves are defined in Workspace settings — see <i>Workspace settings &amp; teams</i>. Everyone in the team is notified when it is given the project, or a new role on it, and when its access is removed.</li>
     </ul>
+    <fig>
+      <title>Settings → Access: the project's members and their roles, with Add member under them.</title>
+      <image href="/manual-images/projects/access.webp" scope="external" placement="break"><alt>Settings → Access: the project's members and their roles, with Add member under them.</alt></image>
+    </fig>
   </conbody>
 </concept>

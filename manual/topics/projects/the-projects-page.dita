@@ -4,6 +4,10 @@
   <title>The Projects page</title>
   <shortdesc>When you sign in, OpenV opens <b>Home</b>: the Projects page of the active workspace, which brings everything in it together. <b>Home</b> is at the top of the rail on every page.</shortdesc>
   <conbody>
+    <fig>
+      <title>Home: what needs you, the workspace's activity, and its projects with their parents and children.</title>
+      <image href="/manual-images/projects/projects-page.webp" scope="external" placement="break"><alt>Home: what needs you, the workspace's activity, and its projects with their parents and children.</alt></image>
+    </fig>
     <ul>
       <li>Along the top are the workspace's figures: how many artifacts its projects hold, the share of their requirements that are <b>traced</b> (a test case verifies them) and <b>verified</b>, and how many test cases fail.</li>
       <li><b>Needs you</b> lists what waits on you across every project, each line naming its project: artifacts in review to approve, suspect links to confirm, test runs in progress, failing test cases and comments you have not read (never your own). Click a line to open the artifact it names (for a link, the artifact the link starts from). The button on the right says what it does: <b>Review</b> and <b>Open</b> open the artifact, <b>Continue</b> the test run. A suspect link has two buttons instead: <b>✓</b> confirms that the link still holds, and <b>✗</b> removes the link once you confirm it. Either way the line leaves the list there and then. A comment has <b>Mark read</b>, which takes every unread comment on that artifact off the list without opening it, and <b>Mark all read</b>, in the panel's header, clears every comment at once. Each leaves a line saying what was marked, with <b>Undo</b> to put it back. <b>Review all</b>, in the panel's header, opens the review queue of the project with the most waiting.</li>

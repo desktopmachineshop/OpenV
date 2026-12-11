@@ -7,6 +7,10 @@
     <resourceid appname="openv-web" appid="vv.runs"/>
   </prolog>
   <conbody>
+    <fig>
+      <title>A test run: each test case with what it verifies, the version tested, its result and notes.</title>
+      <image href="/manual-images/vv/test-run.webp" scope="external" placement="break"><alt>A test run: each test case with what it verifies, the version tested, its result and notes.</alt></image>
+    </fig>
     <ol>
       <li>Click <b>New test run</b> — name it (e.g. "Design verification — rev B"), add a description, and optionally pin it to a <b>baseline</b>. A project owner can still delete that baseline later: the run keeps the reference as part of its record, and the run's card shows <b>Baseline deleted</b> for it.</li>
       <li>Every run is a card under <b>Test runs</b>, with its status chip, a bar of its pass, fail and blocked results against the project's test cases, and how many are still to go. A run in progress also appears beside the sections as the <b>active test run</b>, with <b>Continue run</b>; its card has <b>Complete</b> and <b>Abort</b>.</li>

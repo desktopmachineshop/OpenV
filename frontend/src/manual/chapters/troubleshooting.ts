@@ -8,6 +8,8 @@ No runner is online to claim them. The Runs page shows a banner with an
 **Open Agent Connector** button — open (or install and pair) the connector, or
 ask an admin to provision the hosted runner. See *Runs & runners*.
 
+![With no runner online, the Runs page offers to open or download the Agent Connector.](/manual-images/troubleshooting/no-runner.webp)
+
 ## "Some queued runs need repository access"
 
 Only the hosted runner is online, and hosted runners never clone repositories.

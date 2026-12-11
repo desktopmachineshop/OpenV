@@ -33,6 +33,8 @@ the middle of the window: its description, linked artifacts, to-dos and
 activity on the left, and everything the plan holds on it on the right. A
 milestone's open button shows the milestone beside the chart.
 
+![The Gantt: the outline on the left, the tasks' bars on the timeline, and today in red.](/manual-images/gantt/gantt.webp)
+
 On the timeline, each task is a bar from its start to its due date:
 
 - The bar **fills** from the left as the task progresses.
@@ -127,6 +129,8 @@ is its sub-tasks' effort added up. Its panel shows these, with no fields to
 set, and its bar does not drag: schedule the sub-tasks to move it. Dates a
 task had before it was given sub-tasks are no longer used. Its float is the least of its sub-tasks': it has no room when one of them has none. It cannot be linked to another task, since it is one of its sub-tasks that the other task waits for: link that sub-task. A relationship it was given before stays until you remove it.
 
+![A task with sub-tasks selected: its panel shows the dates its sub-tasks give it.](/manual-images/gantt/task-panel.webp)
+
 Fold a task with the arrow in the outline and its bar stands for everything
 under it:
 
@@ -209,13 +213,11 @@ slip until the plan's last day, or until it would push a task it drives:
 - a **finish to finish** relationship lets its end slip until the other
   task's end.
 
-The path starts at the tasks with no float and runs back from each task on
-it to the task that drives it most tightly. It is shown whole even where
-the dates leave room between two of its tasks: a task on the path, and not
-yet done, is **critical** whether or not it has float. With **Critical
-path** on, which it is when the page opens, critical tasks have an amber
-outline and an amber dot in the outline, and the arrows between them are
-amber and heavier.
+The path starts at the tasks with no float and runs back from each task on it to the task that
+drives it most tightly. It is shown whole even where the dates leave room between two of its tasks:
+a task on the path, and not yet done, is **critical** whether or not it has float. With **Critical
+path** on, which it is when the page opens, critical tasks have an amber outline and an amber dot in
+the outline, and the arrows between them are amber and heavier.
 
 Float is drawn on the chart as well. After the bar of a task that drives
 another, a thin dashed line runs to the last day its end can slip to before it
@@ -247,13 +249,11 @@ types project plans use:
 | **Finish to finish** (FF) | The task finishes no earlier than the other finishes | Joins the two ends |
 | **Start to finish** (SF) | The task finishes no earlier than the other starts | From the other's start to the task's end |
 
-A relationship belongs to both of its tasks, and each one's panel lists it
-under **Relationships**, named from that task's side: by this task's end,
-then the other task's end. Open *Write the requirements* and its
-relationship to *Design* reads **Finish to start: that starts after this
-finishes**; open *Design* and the same relationship reads **Start to
-finish: this starts after that finishes**. You can add, change or remove
-it from either one:
+A relationship belongs to both of its tasks, and each one's panel lists it under **Relationships**,
+named from that task's side: by this task's end, then the other task's end. Open *Write the
+requirements* and its relationship to *Design* reads **Finish to start: that starts after this
+finishes**; open *Design* and the same relationship reads **Start to finish: this starts after that
+finishes**. You can add, change or remove it from either one:
 
 | From this task | Type | Which drives |
 | --- | --- | --- |
@@ -266,12 +266,10 @@ it from either one:
 | Finish to finish: this finishes after that finishes | FF | The other task |
 | Finish to start: this finishes after that starts | SF | The other task |
 
-To add one, choose how this task relates to the other, then the other task.
-A task can have several relationships, so two tasks can together decide
-when a third starts: *Build the prototype* can wait for *Wheel guard
-design* and for *Electronics* to finish. Two tasks have one relationship
-between them: setting another replaces it. Change a relationship in its
-row, or remove it with the cross.
+To add one, choose how this task relates to the other, then the other task. A task can have several
+relationships, so two tasks can together decide when a third starts: *Build the prototype* can wait
+for *Wheel guard design* and for *Electronics* to finish. Two tasks have one relationship between
+them: setting another replaces it. Change a relationship in its row, or remove it with the cross.
 
 ### Offsets
 
@@ -292,12 +290,10 @@ float and the critical path count the offset as time the task cannot use.
 
 ### Recalculating the plan
 
-In a manual plan, OpenV never moves a task on its own. **Recalculate**,
-above the chart, moves them when you ask: every task that another task
-drives, or that a constraint holds to a date, goes to the dates those ask
-for. Tick **Only move tasks later** to treat relationships as minimums: a
-task that already starts on or after the day asked is left where it is,
-and nothing is pulled earlier.
+In a manual plan, OpenV never moves a task on its own. **Recalculate**, above the chart, moves them
+when you ask: every task that another task drives, or that a constraint holds to a date, goes to the
+dates those ask for. Tick **Only move tasks later** to treat relationships as minimums: a task that
+already starts on or after the day asked is left where it is, and nothing is pulled earlier.
 
 | Relationship | The driven task |
 | --- | --- |
@@ -508,13 +504,11 @@ counts toward the milestone unless it is given a milestone of its own. The
 milestone counts the tasks that have no sub-tasks, so a task and its
 sub-tasks are not counted twice.
 
-A milestone with tasks measures **Milestone tasks done**, the share of
-those tasks in Done, as one of its criteria, with a target of 100%. You do
-not have to add it: it is there as soon as the milestone has a task, so
-finishing the tasks is part of the milestone's percentage alongside its
-other criteria. To ask for less than all of them, add the criterion
-yourself and set its target. A milestone whose only criterion is its tasks
-is met when they are all done.
+A milestone with tasks measures **Milestone tasks done**, the share of those tasks in Done, as one
+of its criteria, with a target of 100%. You do not have to add it: it is there as soon as the
+milestone has a task, so finishing the tasks is part of the milestone's percentage alongside its
+other criteria. To ask for less than all of them, add the criterion yourself and set its target. A
+milestone whose only criterion is its tasks is met when they are all done.
 
 **Plan tasks done** is a different measure: it counts every task of the
 plan due by the milestone's date, assigned or not.
@@ -579,6 +573,8 @@ Select a task in any of them to open its panel.
 ## All projects, and links between them
 
 **All projects** shows the plan of every project of the workspace that you can read, each on a line with its tasks, its milestones and its progress. **Level**, beside the Project heading, sets how far down the tasks go: Level 1, which it opens on until you choose another (your browser remembers the choice), is each project's top-level tasks, each level further adds the sub-tasks beneath their parents, whose bars stay as they do on the Gantt, and **All levels** goes all the way down. Milestones show at every level. The bars are the Gantt's own: green when done, red when late, filled as far as the work has gone, and a parent in grey. Each project's critical path is the top row of its line. The lines share one time scale and scroll sideways together, while the projects' names stay in place. A project's name opens its Gantt. A project that belongs under another is listed beneath it, indented, and the arrow beside a parent's name folds its projects away. The same chart has a page of its own that belongs to no project: **Plan**, in the workspace's menu, with its own **Critical path**, **Today** and time scale. Beside it under Plan, **My tasks** lists the tasks you work on across every project (the ones assigned to you on a board and the ones you are a resource of), the late ones first; a task's name opens its project's Gantt. On the workspace's **Plan** page, the **View** menu also draws every project at once with the views a project's Gantt has: **Gantt** (a row per project, its tasks beneath it), **Network**, **Calendar** and **Resource usage**, which adds up each person's work across the projects. These views only read: a task's open mark leads to its own project's Gantt, where it is changed.
+
+![All projects: each project's plan on a line of its own, and the links between projects under them.](/manual-images/gantt/all-projects.webp)
 
 A task can wait on a task of another project of the same workspace. In the task's panel, under **Other projects**, choose **Wait on a task of another project**, then the project, the task, the relationship and an offset. The task then follows the other one when the plan is recalculated, or at once on an automatic plan. The other project's task is never moved from here, and it is not a row of this plan: it is named on the task it is linked to, in both projects, where two joined rings beside the task's name mark the link (red when the dates break it; ⇄ before the name on the Timeline and All projects), and under **Links between projects** in All projects. A link whose dates are broken is marked.
 

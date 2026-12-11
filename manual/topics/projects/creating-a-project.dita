@@ -13,6 +13,10 @@
       <li><b>Examples</b> — start from a bundled example project (when the server ships any), useful for exploring the product with realistic data.</li>
       <li><b>🎲 Random product (for testing)</b> — start from a made-up product, when what you want is something to try OpenV on rather than your real work.</li>
     </ul>
+    <fig>
+      <title>The New Project form: a parent, a starting point, a name and a description.</title>
+      <image href="/manual-images/projects/new-project.webp" scope="external" placement="break"><alt>The New Project form: a parent, a starting point, a name and a description.</alt></image>
+    </fig>
     <p>Choosing a template or example pre-fills the name and description; you can change both before creating.</p>
     <section id="random-products-and-the-community-pool">
       <title>Random products and the community pool</title>

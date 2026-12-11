@@ -11,6 +11,8 @@ When you sign in, OpenV opens **Home**: the Projects page of the active
 workspace, which brings everything in it together. **Home** is at the top
 of the rail on every page.
 
+![Home: what needs you, the workspace's activity, and its projects with their parents and children.](/manual-images/projects/projects-page.webp)
+
 - Along the top are the workspace's figures: how many artifacts its projects
   hold, the share of their requirements that are **traced** (a test case
   verifies them) and **verified**, and how many test cases fail.
@@ -84,6 +86,8 @@ Click **+ New Project**. **Parent project** places the new project in the hierar
 - **🎲 Random product (for testing)** — start from a made-up product, when
   what you want is something to try OpenV on rather than your real work.
 
+![The New Project form: a parent, a starting point, a name and a description.](/manual-images/projects/new-project.webp)
+
 Choosing a template or example pre-fills the name and description; you can
 change both before creating.
 
@@ -131,6 +135,8 @@ list pending review.
 There is one way out of a project, and it is the **↓ Download** button — on the
 project card here, and in the Requirements toolbar inside the project. It opens
 a two-step wizard.
+
+![The download wizard's first step: choose the format, then what goes in it.](/manual-images/projects/download.webp)
 
 **1. Format** — what shape you need it in:
 
@@ -263,6 +269,8 @@ Project membership is managed in **Settings → Access** inside the project:
   see *Workspace settings & teams*. Everyone in the team is notified when it
   is given the project, or a new role on it, and when its access is removed.
 
+![Settings → Access: the project's members and their roles, with Add member under them.](/manual-images/projects/access.webp)
+
 ## Share links
 
 Under **Settings → Access → Share links** an owner mints links for people
@@ -274,6 +282,8 @@ who are not members:
 - A **reviewer** link asks the holder to sign in (or create an account) and
   then makes them a **reviewer** of the project. A member who already holds
   a stronger role keeps it.
+
+![Share links: choose public or reviewer, label the link, and revoke it when it is no longer needed.](/manual-images/projects/share-links.webp)
 
 Give each link a label saying who it is for and, if you like, an expiry.
 The link is shown **once**, when it is created — copy it then. **Revoke** a

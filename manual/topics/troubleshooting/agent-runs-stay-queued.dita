@@ -3,5 +3,10 @@
 <concept id="agent-runs-stay-queued">
   <title>Agent runs stay "queued"</title>
   <shortdesc>No runner is online to claim them. The Runs page shows a banner with an <b>Open Agent Connector</b> button — open (or install and pair) the connector, or ask an admin to provision the hosted runner. See <i>Runs &amp; runners</i>.</shortdesc>
-  <conbody/>
+  <conbody>
+    <fig>
+      <title>With no runner online, the Runs page offers to open or download the Agent Connector.</title>
+      <image href="/manual-images/troubleshooting/no-runner.webp" scope="external" placement="break"><alt>With no runner online, the Runs page offers to open or download the Agent Connector.</alt></image>
+    </fig>
+  </conbody>
 </concept>

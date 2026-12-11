@@ -22,6 +22,8 @@ corner replaces it and **Remove** takes it away; the figures then go back
 to the top of their column. Anyone who can see the project sees its cover;
 changing it takes an editor.
 
+![A project's Overview: the cover photo, the four figures, Part of, and Needs you.](/manual-images/product-overview/overview.webp)
+
 You can also have a cover made for you. Ask the **V&V Assistant** for one
 ("draw a cover for this project") and it draws a picture of the product or
 its setting into a **Cover photo** card, which shows the picture; **Set as
@@ -66,6 +68,8 @@ depending on where the project is):
 - **Vision** — what the world looks like once this product succeeds.
 - **Problem statement** — what problem, for whom, and why now.
 - **Target users** — the primary users and buyers.
+
+![The product definition with Start guided definition and Edit, and the success metrics under it.](/manual-images/product-overview/definition.webp)
 
 Step 1 of the guided wizard reads and writes the same fields, so the wizard
 and the overview always agree.

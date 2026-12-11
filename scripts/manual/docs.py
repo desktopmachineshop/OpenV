@@ -234,6 +234,12 @@ def inline(text):
 
 LIST_ITEM = re.compile(r'^(\s*)([-*]|\d+\.)\s+(.*)$')
 
+# A screenshot on a line of its own: ![Caption](/manual-images/<chapter>/<name>.webp).
+# The images are the frontend's static files (frontend/public/manual-images),
+# so the topic points at them by path, as the app's own manual does, and the
+# help server keeps only images under that path (internal/domain/help).
+FIGURE = re.compile(r'^!\[([^\]]+)\]\((/manual-images/[a-z0-9/_-]+\.(?:webp|png))\)\s*$')
+
 
 def blocks(lines, indent='    '):
     """Markdown block lines -> DITA body elements, one per line."""
@@ -241,6 +247,16 @@ def blocks(lines, indent='    '):
     while i < len(lines):
         line = lines[i]
         if not line.strip():
+            i += 1
+        elif line.startswith('!['):
+            m = FIGURE.match(line)
+            if not m:
+                raise DocsError(f'a figure is ![Caption](/manual-images/<chapter>/<name>.webp) on its own line: {line}')
+            caption, src = m.groups()
+            out.append(f'{indent}<fig>')
+            out.append(f'{indent}  <title>{inline(caption)}</title>')
+            out.append(f'{indent}  <image href="{html.escape(src)}" scope="external" placement="break"><alt>{html.escape(re.sub(r'[*`]', '', caption), quote=False)}</alt></image>')
+            out.append(f'{indent}</fig>')
             i += 1
         elif line.startswith('### '):
             j = i + 1
@@ -286,7 +302,7 @@ def blocks(lines, indent='    '):
             while (
                 i < len(lines)
                 and lines[i].strip()
-                and not lines[i].startswith(('|', '>', '### '))
+                and not lines[i].startswith(('|', '>', '### ', '!['))
                 and not LIST_ITEM.match(lines[i])
             ):
                 para.append(lines[i].strip())
@@ -332,7 +348,7 @@ def topic(tid, title, lines, keys):
     paras = '\n'.join(lines).strip().split('\n\n', 1)
     first = paras[0].replace('\n', ' ').strip()
     short, rest = None, lines
-    if first and not first.startswith(('|', '>', '#', '-', '*')) and not re.match(r'\d+\. ', first) and len(first) <= 320:
+    if first and not first.startswith(('|', '>', '#', '-', '*', '![')) and not re.match(r'\d+\. ', first) and len(first) <= 320:
         short = first
         rest = (paras[1] if len(paras) > 1 else '').split('\n')
     xml = [

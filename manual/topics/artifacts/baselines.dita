@@ -13,6 +13,10 @@
       <li>🗑 deletes the selected baseline (project owners only; the live project can't be deleted here). The deletion is recorded in the activity log.</li>
       <li><b>↓ Download</b> — opens the download wizard for the live project or the selected baseline: PDF, Word, JSON, CSV, Excel or ReqIF, narrowed to the sections, types and attachments you pick. See the Projects chapter.</li>
     </ul>
+    <fig>
+      <title>The Requirements toolbar's baseline menu: choose a baseline, Compare, Capture Baseline and Download.</title>
+      <image href="/manual-images/artifacts/baseline-menu.webp" scope="external" placement="break"><alt>The Requirements toolbar's baseline menu: choose a baseline, Compare, Capture Baseline and Download.</alt></image>
+    </fig>
     <p>Baselines also drive comparisons in the <b>V&amp;V</b> dashboard and the <b>Matrix</b> view, both of which have their own baseline selector.</p>
   </conbody>
 </concept>

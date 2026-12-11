@@ -14,5 +14,9 @@
       <li><b>Move up</b> and <b>Move down</b> in the same menu swap an artifact with the one beside it; on the keyboard, focus a row in the tree and press <b>Alt+↑</b> or <b>Alt+↓</b>. The arrow keys move between rows, <b>→</b> and <b>←</b> open and shut a branch, and <b>Enter</b> opens the artifact.</li>
       <li><b>Fold all / unfold all</b> above the table folds every branch at once, or opens them all.</li>
     </ul>
+    <fig>
+      <title>Right-click an artifact to create before, after or under it, or to move it.</title>
+      <image href="/manual-images/artifacts/context-menu.webp" scope="external" placement="break"><alt>Right-click an artifact to create before, after or under it, or to move it.</alt></image>
+    </fig>
   </conbody>
 </concept>

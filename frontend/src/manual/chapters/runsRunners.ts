@@ -14,6 +14,8 @@ duration, token usage, and cost. Statuses:
 queued · running · awaiting_approval · succeeded · failed · timed_out ·
 cancelled
 
+![Runs: the pending approvals open at the top, then each run with its status, tokens and cost.](/manual-images/runs-runners/runs.webp)
+
 - Click a run to open the **detail panel**: the prompt, live progress/log,
   results, and links to related runs (e.g. a retry of a failed run).
 - The **Status** chips above the list filter it: **All runs**, or one status.

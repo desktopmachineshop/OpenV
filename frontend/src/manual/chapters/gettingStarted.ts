@@ -15,6 +15,8 @@ openv.app: two minutes, with captions and a transcript.
 
 Open the app in your browser and you land on the sign-in screen.
 
+![The sign-in screen: sign in with your email and password, or create a new account.](/manual-images/getting-started/sign-in.webp)
+
 - **Sign in** with your email and password.
 - **Create a new account** switches the form to registration: enter your name,
   email, and a password (minimum 8 characters).
@@ -152,6 +154,8 @@ Click the workspace name to open the dropdown. It lists all your workspaces
   (see the *Workspace settings & teams* chapter).
 - **+ Create a company workspace**
 
+![The workspace switcher: your workspaces, with a check against the one you are in.](/manual-images/getting-started/workspace-switcher.webp)
+
 Switching workspaces returns you to the Projects page and shows that
 workspace's projects. Your choice is remembered between visits.
 
@@ -171,6 +175,8 @@ this setting arrives with the workspace's next stable release.
 The **bell** in the top bar is your inbox. It badges unread items and updates
 live, so a failed run or a proposal waiting on you appears without a reload.
 Clicking an item marks it read and takes you to its subject.
+
+![The bell open: the newest notifications first, under Inbox, Flagged and Cleared.](/manual-images/getting-started/notifications.webp)
 
 Four kinds of event are treated as **high-signal** and can follow you out of
 the app: a run you launched failing, an agent proposal awaiting your
@@ -219,6 +225,8 @@ The frame is the same inside a project and on the workspace's own pages
 (Projects, workspace settings, workspace runs, What's new and platform
 admin); only the rail's buttons change.
 
+![Inside a project: the rail down the left with the Define group open beside it, and the top bar across the top.](/manual-images/getting-started/navigation.webp)
+
 - **The top bar** reads left to right: the **workspace switcher**, the
   **project switcher**, the search across every project, **Help**, the
   notification bell and the account menu.
@@ -253,6 +261,8 @@ admin); only the rail's buttons change.
   workspace's Home: what needs you across every project, the workspace's
   activity, and its projects to choose from.
 
+![The project switcher: the workspace's projects, All projects and + New project.](/manual-images/getting-started/project-switcher.webp)
+
 On a phone there is no rail. On a workspace page the top bar holds the
 workspace switcher above the project switcher, with help, the bell and your
 account beside them. Inside a project the top bar names the project, and a
@@ -268,6 +278,8 @@ menu. The same bar stays under a workspace page: **Home** is the workspace's
 Home, a group's tab opens the project you last opened at the page you last
 read in that group (it is greyed until you have opened a project), and
 **More** lists the workspace's own pages.
+
+![On a phone: the project in the top bar, and Home, Plan, Define, Verify and More along the bottom.](/manual-images/getting-started/phone.webp)
 
 A form that opens as a dialog on a computer (recording evidence, launching
 a run, the download wizard) takes the whole screen on a phone: its title
@@ -300,6 +312,8 @@ the page of this manual for the screen you are on, written for the release
 your workspace is on, so what it describes matches what you see. Links
 between pages open in the panel, **Back** returns, and the search box at
 the top searches the whole manual.
+
+![The help panel open on the board: the manual's page for the board's columns, with its screenshot.](/manual-images/getting-started/help-panel.webp)
 
 Help also follows what you are doing on the page. It opens on the part of
 the manual for the form, field or dialog you are working in, the button you

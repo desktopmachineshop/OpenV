@@ -28,6 +28,8 @@ but *uncovered* or *method-missing*), **Verified (pass)**, **Failing**,
 **Suspect links** still waiting to be confirmed (live project only) and
 **No test case**.
 
+![The V&V page: the figures, coverage by section, the test runs and the top gaps.](/manual-images/vv/dashboard.webp)
+
 **Coverage by section** groups the requirements by the document headings
 they sit under. Each row gives the section's requirement count, how much of
 it is traced, a bar of its rollups — pass, fail, blocked and not-run, with
@@ -83,6 +85,8 @@ a shareable document.
 A **test run** is one execution campaign: run your test cases and record the
 results.
 
+![A test run: each test case with what it verifies, the version tested, its result and notes.](/manual-images/vv/test-run.webp)
+
 1. Click **New test run** — name it (e.g. "Design verification — rev B"), add
    a description, and optionally pin it to a **baseline**. A project owner can
    still delete that baseline later: the run keeps the reference as part of
@@ -132,6 +136,8 @@ An automated test is its own evidence: the run either passed or it did not. A
 inspects the thing, and what they bring back is the only reason to believe the
 result. The **Evidence** view is where that lives.
 
+![Evidence: each capture with its reference, its files and who captured it.](/manual-images/vv/evidence.webp)
+
 An **evidence bundle** is one capture session, not one result. Record it once:
 
 - **What was done** — "Noise sweep, 90 minutes, all load conditions".
@@ -143,6 +149,8 @@ An **evidence bundle** is one capture session, not one result. Record it once:
   entered one per line as \`name: value\`.
 - **Files** — the dataset itself, in any format. Each file's SHA-256 is
   recorded at upload so it can be checked against the record later.
+
+![Record a capture: what was done and observed, when, who, and the conditions.](/manual-images/vv/record-capture.webp)
 
 Each bundle gets a citable reference like **EVD-1**, unique in the project and
 never reused, so a capture named in a report still means the same thing a year

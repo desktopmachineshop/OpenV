@@ -9,6 +9,13 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+### Maintenance updates
+
+- **Screenshots in the manual and the help panel.** Each page of the user
+  manual now shows the screen it describes, with a caption under each
+  picture, both in the manual and in the help panel the **?** button
+  opens.
+
 ## 0.38.1 — 2026-12-08
 
 Stable channel release since 2026-12-08.

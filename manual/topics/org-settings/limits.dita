@@ -4,6 +4,10 @@
   <title>Limits</title>
   <conbody>
     <p><b>Settings → Limits</b> shows everything this workspace is allowed to do, with how much of each is used. It is there so you find out before you are stopped, rather than at the moment something refuses you.</p>
+    <fig>
+      <title>Limits: what the workspace may do, and how much of each it uses.</title>
+      <image href="/manual-images/org-settings/limits.webp" scope="external" placement="break"><alt>Limits: what the workspace may do, and how much of each it uses.</alt></image>
+    </fig>
     <simpletable>
       <sthead><stentry>Limit</stentry><stentry>What it counts</stentry></sthead>
       <strow><stentry>Workspace members</stentry><stentry>People in the workspace. <b>Invitations you have sent but nobody has accepted count towards it</b>, so a seat is reserved from the moment you invite somebody. A <b>personal workspace always seats exactly one person</b> — you — and no plan changes that.</stentry></strow>

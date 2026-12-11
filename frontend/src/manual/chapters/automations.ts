@@ -17,6 +17,8 @@ it was made on, or the **whole workspace**:
   off, and on the workspace's own membership and invitation events, whose
   runs belong to no project. A scheduled or manual one runs with no project.
 
+![Automations: a triggered and a scheduled automation, each with Run now.](/manual-images/automations/automations.webp)
+
 Only a **workspace admin** makes, edits, runs or deletes a whole-workspace
 automation: the form's **Covers** choice (*This project* or *Whole
 workspace*) is theirs alone, and they can move an existing automation between
@@ -79,6 +81,8 @@ automations from running away:
 4. Pick the kind and its schedule/event settings.
 5. Write the **prompt template** — the prompt each run starts with. Keep it
    lean; the agent fetches artifact content itself at run time.
+
+![The New automation form.](/manual-images/automations/new-automation.webp)
 
 Automations are created **enabled**; toggle them on/off from the table at any
 time. The table also shows each automation's last run and (for scheduled ones)

@@ -20,6 +20,10 @@
         <li><b>Workspace settings</b> — opens the settings page for the active workspace (see the <i>Workspace settings &amp; teams</i> chapter).</li>
         <li><b>+ Create a company workspace</b></li>
       </ul>
+      <fig>
+        <title>The workspace switcher: your workspaces, with a check against the one you are in.</title>
+        <image href="/manual-images/getting-started/workspace-switcher.webp" scope="external" placement="break"><alt>The workspace switcher: your workspaces, with a check against the one you are in.</alt></image>
+      </fig>
       <p>Switching workspaces returns you to the Projects page and shows that workspace's projects. Your choice is remembered between visits.</p>
     </section>
     <section id="where-you-start">

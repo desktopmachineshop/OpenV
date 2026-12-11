@@ -4,6 +4,10 @@
   <title>Signing in</title>
   <shortdesc>Open the app in your browser and you land on the sign-in screen.</shortdesc>
   <conbody>
+    <fig>
+      <title>The sign-in screen: sign in with your email and password, or create a new account.</title>
+      <image href="/manual-images/getting-started/sign-in.webp" scope="external" placement="break"><alt>The sign-in screen: sign in with your email and password, or create a new account.</alt></image>
+    </fig>
     <ul>
       <li><b>Sign in</b> with your email and password.</li>
       <li><b>Create a new account</b> switches the form to registration: enter your name, email, and a password (minimum 8 characters).</li>

@@ -13,5 +13,9 @@
       <li><b>Connect</b> — start a workspace-targeted CLI sign-in that any of the workspace's shared workers can pick up. (Personal sign-ins live in your user settings instead — see <i>Runs &amp; runners</i>.)</li>
       <li>Enable/disable providers for runs.</li>
     </ul>
+    <fig>
+      <title>AI Providers: for each provider, its auth mode and default model.</title>
+      <image href="/manual-images/org-settings/providers.webp" scope="external" placement="break"><alt>AI Providers: for each provider, its auth mode and default model.</alt></image>
+    </fig>
   </conbody>
 </concept>
