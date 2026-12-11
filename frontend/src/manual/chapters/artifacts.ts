@@ -42,15 +42,18 @@ One bar runs across the top: the search and its filters, the **Table / Tree** sw
 **Baseline** while you view one), which opens the baseline picker with **Compare**, **Capture Baseline**, **Delete baseline**,
 **Draft test cases** and **↓ Download**, and one blue button, **+ New Artifact**, at its end.
 
+![The Requirements toolbar: ① Table / Tree, ② Working copy, which opens the baseline picker, and ③ + New Artifact.](/manual-images/artifacts/toolbar.webp)
+
 The **?** button in the top bar (or **?** on the keyboard) opens the help panel for
 this page, with the artifact and link types.
 
 ## Table and tree
 
-The **Table / Tree** switch above the list changes how the project is drawn; the choice stays in the
-page's address (\`?view=\`), so a link or a reload keeps it. To show one type at a time in either,
-open the search bar's caret and tick a value under **Filters → Type**, which counts each type beside
-it. (Without the chip search bar, the **type tabs** — *All*,
+The **Table / Tree** switch above the list changes how the project is drawn;
+the choice stays in the page's address (\`?view=\`), so a link or a reload
+keeps it. To show one type at a time in either, open the search bar's
+caret and tick a value under **Filters → Type**, which counts each type
+beside it. (Without the chip search bar, the **type tabs** — *All*,
 *Requirement*, *Test Case*, … — do the same.)
 
 - **Table** — the document's hierarchy, one dense row per artifact, every
@@ -125,7 +128,7 @@ requirement), then one line of facts: its type, owner, verification method, the 
 (when it sets its own and the project plans target releases, such as *MVP onwards*), version and when it last changed.
 **Details** opens them as a table with its UID. Then comes the review step it can take next (**Submit for review**, **Approve**, …).
 
-![An artifact selected: its ref, status, quality and priority, its text, and its trace.](/manual-images/artifacts/detail-panel.webp)
+![The detail panel: ① Edit, ② the ⋯ menu with History and Archive, ③ Details, and ④ the review step it can take next.](/manual-images/artifacts/detail-panel.webp)
 
 - **Trace** lists every artifact this one is linked to, ↑ above and ↓ below,
   with the link's type; a **suspect** link is marked in yellow. Click one to
@@ -170,42 +173,51 @@ is the blue button beside it. While an artifact is open, the app's own bottom ba
 - **Fold all / unfold all** above the table folds every branch at once, or
   opens them all.
 
+![① An artifact's ⋯ button opens the same menu as a right-click, with ② Create new child.](/manual-images/artifacts/row-menu.webp)
+
 ![Right-click an artifact to create before, after or under it, or to move it.](/manual-images/artifacts/context-menu.webp)
 
 ## Moving through the document
 
-The artifact you are reading carries **‹** and **›** and its place in the project — *12 of 148*.
-They step through it in the order the tree shows: a heading, then what is under it, then the next
-heading. They follow whatever your search and filters have left in view, so narrowing the tree to
-one type or one owner turns ‹ / › into a reader for just those.
+The artifact you are reading carries **‹** and **›** and its place in the
+project — *12 of 148*. They step through it in the order the tree shows: a
+heading, then what is under it, then the next heading. They follow whatever your
+search and filters have left in view, so narrowing the tree to one type or one
+owner turns ‹ / › into a reader for just those.
 
-On a keyboard, **J** goes to the next artifact and **K** to the previous one. They work from
-anywhere on the page except inside a field, an open editor or a dialog — so typing a *j* into the
-search box stays a *j*. (They are the physical J and K keys on a standard layout; on a layout that
-puts those letters elsewhere, use the ‹ / › buttons.)
+On a keyboard, **J** goes to the next artifact and **K** to the previous one.
+They work from anywhere on the page except inside a field, an open editor or a
+dialog — so typing a *j* into the search box stays a *j*. (They are the physical
+J and K keys on a standard layout; on a layout that puts those letters elsewhere,
+use the ‹ / › buttons.)
 
-On a phone or tablet, swipe the document sideways: **left** for the next artifact, **right** for the
-one before. Scrolling up and down is never interrupted, and a table or code block wide enough to
-scroll keeps its own sideways swipe. **‹ Requirements** at the top goes back to the list, in
-whichever view you chose.
+On a phone or tablet, swipe the document sideways: **left** for the next
+artifact, **right** for the one before. Scrolling up and down is never
+interrupted, and a table or code block wide enough to scroll keeps its own
+sideways swipe. **‹ Requirements** at the top goes back to the list,
+in whichever view you chose.
 
 Wherever a step lands, the tree opens the sections above it so you can see where
 you are — and only those, so a section you collapsed on purpose stays shut.
 
 ## Referencing figures and linked artifacts
 
-Type **\`#\`** in an artifact's description to cite something: its own figures (\`REQ-17-FIG-1\`)
-and the artifacts it is already linked to. Filter by typing, choose with the arrow keys or the
-mouse, and the reference is inserted as \`#REQ-17-FIG-1\`.
+Type **\`#\`** in an artifact's description to cite something: its own figures
+(\`REQ-17-FIG-1\`) and the artifacts it is already linked to. Filter by typing,
+choose with the arrow keys or the mouse, and the reference is inserted as
+\`#REQ-17-FIG-1\`.
 
-Type **\`##\`** to reach the **whole project**: every figure, and every other artifact, whether or
-not this one is linked to it. The menu lists this artifact's own figures first, then everyone else's
-with the artifact each belongs to, then the project's artifacts. The citation is written
-\`##REQ-99-FIG-2\` so a reader can see at a glance that it reaches outside what they are reading.
+Type **\`##\`** to reach the **whole project**: every figure, and every other
+artifact, whether or not this one is linked to it. The menu lists this
+artifact's own figures first, then everyone else's with the artifact each
+belongs to, then the project's artifacts. The citation is written
+\`##REQ-99-FIG-2\` so a reader can see at a glance that it reaches outside what
+they are reading.
 
-Outside edit mode a reference is a link: clicking an artifact reference selects that artifact, and
-clicking a figure reference opens the figure itself — the drawing, the datasheet, the model —
-wherever in the project it lives, so following a citation never loses your place.
+Outside edit mode a reference is a link: clicking an artifact reference selects
+that artifact, and clicking a figure reference opens the figure itself — the
+drawing, the datasheet, the model — wherever in the project it lives, so
+following a citation never loses your place.
 
 **The two markers mean different things, and that is the point.** A single
 \`#\` offers only what this artifact is already connected to, so a citation
@@ -246,9 +258,10 @@ pushing anything off the bottom.
 
 ## Search & filters
 
-Two boxes search, and they do different jobs. The one in the **top bar** finds an artifact in any
-project you can see and opens it; it never filters the page you are on. The one above the **list**
-filters the project you are in.
+Two boxes search, and they do different jobs. The one in the **top bar**
+finds an artifact in any project you can see and opens it; it never filters
+the page you are on. The one above the **list** filters the project you are
+in.
 
 ### Finding and opening an artifact
 
@@ -302,12 +315,14 @@ arrow keys and **Enter**, or click it, and it becomes a chip.
   they follow you to every device. Choosing one puts it in the bar as a
   single chip; **×** beside one of your own deletes it.
 
-Different filters all apply together: **Status In review** and **Owner Dave** shows Dave's artifacts
-in review. The arrow keys move through the panel and **Escape** closes it. On a phone the chips
-scroll sideways and the panel opens as a sheet from the bottom of the screen.
+Different filters all apply together: **Status In review** and **Owner
+Dave** shows Dave's artifacts in review. The arrow keys move through the
+panel and **Escape** closes it. On a phone the chips scroll sideways and the
+panel opens as a sheet from the bottom of the screen.
 
-The chips are part of the page's address, so a filtered list can be bookmarked or shared: whoever
-opens the link sees the same chips, a saved search included.
+The chips are part of the page's address, so a filtered list can be
+bookmarked or shared: whoever opens the link sees the same chips, a saved
+search included.
 
 ### The list's bar
 
@@ -358,11 +373,12 @@ Select an artifact to see its details; **Edit** opens the editor.
 
 ## Review status
 
-Every artifact carries a review status: **draft**, **in review**, **approved** or **superseded**.
-Draft goes to in review when somebody submits it, in review goes back to draft or on to approved,
-and approved artifacts are eventually superseded. Editing an **approved** artifact's type, title or
-body puts the new version back into draft — the approval was of the words that changed, and the
-approved version itself stays in the artifact's history untouched.
+Every artifact carries a review status: **draft**, **in review**, **approved**
+or **superseded**. Draft goes to in review when somebody submits it, in review
+goes back to draft or on to approved, and approved artifacts are eventually
+superseded. Editing an **approved** artifact's type, title or body puts the
+new version back into draft — the approval was of the words that changed, and
+the approved version itself stays in the artifact's history untouched.
 
 ### Sending the whole project for review
 
@@ -373,7 +389,8 @@ whole document — headings and descriptions included, because a heading in the
 wrong place or a description that contradicts the requirements under it is
 exactly what a review is for.
 
-Run it again whenever a review cycle comes round. The second run is where the work is saved:
+Run it again whenever a review cycle comes round. The second run is where the
+work is saved:
 
 - an approved requirement nobody has touched **stays approved**, so nobody is
   asked to sign off the same words twice;
@@ -381,12 +398,14 @@ Run it again whenever a review cycle comes round. The second run is where the wo
   pulls it into review again;
 - anything still waiting on a reviewer is left where it is.
 
-What comes back says how many artifacts were sent and how many stayed approved, so a quiet cycle is
-visibly quiet rather than indistinguishable from a button that did nothing.
+What comes back says how many artifacts were sent and how many stayed
+approved, so a quiet cycle is visibly quiet rather than indistinguishable from
+a button that did nothing.
 
 ### Working the queue
 
-The Review Queue is a board of four columns, so the state of the review reads at a glance:
+The Review Queue is a board of four columns, so the state of the review reads
+at a glance:
 
 - **In review** — what is waiting for a decision.
 - **Suspect links** — links flagged because an artifact at one end changed;
@@ -394,17 +413,19 @@ The Review Queue is a board of four columns, so the state of the review reads at
 - **Changes requested** — what you sent back from the board, with your reason.
 - **Approved** — what you approved from the board.
 
-![The Review Queue: in review, suspect links, changes requested and approved.](/manual-images/artifacts/review-queue.webp)
+![The Review Queue: ① Send project for review, then ② Approve or ③ Send back on each card.](/manual-images/artifacts/review-queue.webp)
 
-The last two are a record of your visit: a decision moves its card across instead of making it
-vanish, and they start empty again when the page is reloaded. Above the board, **All**, **Suspect
-links** and **In review** narrow it to those columns. On a phone the columns become a row of tabs at
-the top, each with its count, and the board shows one column at a time.
+The last two are a record of your visit: a decision moves its card across
+instead of making it vanish, and they start empty again when the page is
+reloaded. Above the board, **All**, **Suspect links** and **In review** narrow
+it to those columns. On a phone the columns become a row of tabs at the top,
+each with its count, and the board shows one column at a time.
 
-Each card in **In review** carries what you need to judge without opening anything: the reference
-and type, how long ago it last changed, the title, the start of the description, and small previews
-of the artifact's figures — pictures as thumbnails, PDFs and CAD files as chips naming them. Any of
-them opens the full file; the title and **Open** open the artifact.
+Each card in **In review** carries what you need to judge without opening
+anything: the reference and type, how long ago it last changed, the title, the
+start of the description, and small previews of the artifact's figures —
+pictures as thumbnails, PDFs and CAD files as chips naming them. Any of them
+opens the full file; the title and **Open** open the artifact.
 
 Two more buttons sit on every card:
 
@@ -420,19 +441,22 @@ Two more buttons sit on every card:
 
 ### Deciding several at once
 
-Tick the box on any card, or **All** at the top of the column to take every card in it, and the
-column offers two buttons that act on everything selected: **Approve selected** asks once and signs
-them all off, **Send back selected** asks for one reason and posts it on every one of them. Suspect
+Tick the box on any card, or **All** at the top of the column to take every
+card in it, and the column offers two buttons that act on everything
+selected: **Approve selected** asks once and signs them all off, **Send back
+selected** asks for one reason and posts it on every one of them. Suspect
 links work the same way, with **Confirm selected**.
 
-Anything that could not be decided — a refused permission, an artifact somebody else moved while you
-were reading — is counted and reported, and stays in its column. The rest still go through.
+Anything that could not be decided — a refused permission, an artifact
+somebody else moved while you were reading — is counted and reported, and
+stays in its column. The rest still go through.
 
 ## Figures
 
-Files attached to an artifact are **figures**. Each is numbered from the artifact's own reference —
-\`REQ-17-FIG-1\` — and that number is never reissued, so it stays a safe citation even after the
-figure it named is deleted. The stored file takes the figure's name too, so downloading one saves
+Files attached to an artifact are **figures**. Each is numbered from the
+artifact's own reference — \`REQ-17-FIG-1\` — and that number is never reissued,
+so it stays a safe citation even after the figure it named is deleted. The
+stored file takes the figure's name too, so downloading one saves
 \`REQ-17-FIG-1.png\` rather than whatever the camera called it.
 
 ![A design item's figure, numbered DES-1-FIG-1 from the artifact's own reference.](/manual-images/artifacts/figure.webp)
@@ -444,10 +468,11 @@ figure it named is deleted. The stored file takes the figure's name too, so down
 - **CAD** — STEP, IGES, STL, 3MF, OBJ, PLY, glTF, DXF, DWG, and the common
   native formats (SolidWorks, Inventor, CATIA, Fusion, Parasolid, Rhino).
 
-How big one figure may be follows your workspace's plan — the **Limits** tab in workspace settings
-gives the number, under *Largest figure*. It is measured in hundreds of megabytes, because a CAD
-assembly is a figure like any other. Attach the file your team actually works from, so the
-requirement points at the real thing rather than a picture of it.
+How big one figure may be follows your workspace's plan — the **Limits** tab
+in workspace settings gives the number, under *Largest figure*. It is measured
+in hundreds of megabytes, because a CAD assembly is a figure like any other.
+Attach the file your team actually works from, so the requirement points at
+the real thing rather than a picture of it.
 
 ### Looking at one
 
@@ -473,9 +498,10 @@ reference, the artifact takes a new version, and the notes record the change.
 A figure may change format between versions — a sketch replaced by the real
 drawing, a screenshot replaced by the STEP file — and keeps its number.
 
-From that history you can **Restore** any earlier version. The figure goes back to the image *and*
-the name it had then — a restore that brought back the drawing but left a later rename in place
-would show one figure under another's name.
+From that history you can **Restore** any earlier version. The figure goes
+back to the image *and* the name it had then — a restore that brought back
+the drawing but left a later rename in place would show one figure under
+another's name.
 
 Restoring works the way it does for an artifact: it is recorded as a **new
 version** with the old content, and nothing is deleted. So the history after
@@ -485,14 +511,17 @@ matters when a requirement was reviewed, or a baseline captured, against
 what the figure used to show: rewinding and discarding would destroy the
 record of what the reviewer actually saw.
 
-Restoring is an editor's action, and the version already showing cannot be restored over itself.
+Restoring is an editor's action, and the version already showing cannot be
+restored over itself.
 
-A figure also has a **name**, shown under its reference and printed under the picture in PDF and
-Word documents. Until you give it one, the name is the filename it was uploaded with — which for a
-screenshot is usually a timestamp. Use **✎** on a figure to rename it: the new name is a figure
-version like a new image is, with who set it and when, so the history shows every name the figure
-has had, and the artifact takes a new version with a note recording the change. Clearing the name
-goes back to the uploaded filename.
+A figure also has a **name**, shown under its reference and printed under
+the picture in PDF and Word documents. Until you give it one, the name is
+the filename it was uploaded with — which for a screenshot is usually a
+timestamp. Use **✎** on a figure to rename it: the new name is a figure
+version like a new image is, with who set it and when, so the history shows
+every name the figure has had, and the artifact takes a new version with a
+note recording the change. Clearing the name goes back to the uploaded
+filename.
 
 ### In generated documents
 
@@ -545,9 +574,12 @@ count as read once you see them here: as soon as the **History** comes into
 view, or straight away when you came from a **Needs you** line. A comment
 written since you last read the artifact's comments shows **New**.
 
-To keep a comment in **Needs you** for later, click **Mark unread** on it. That comment, and every
-comment written after it on the same artifact, show **Unread** and stay in **Needs you** until you
-open them again or mark them read there. Your own comments are never unread to you.
+To keep a comment in **Needs you** for later, click **Mark unread** on it.
+That comment, and every comment written after it on the same artifact,
+show **Unread** and stay in **Needs you** until you open them again or mark
+them read there. Your own comments are never unread to you.
+
+![① Mark unread keeps a comment in Needs you for later.](/manual-images/artifacts/mark-unread.webp)
 
 ### Tagging inside a comment
 
@@ -566,15 +598,17 @@ convention the descriptions use.
 - **\`#\`** and **\`##\`** cite a figure or an artifact, exactly as they do in
   a description, and the citation is a link a reader can follow.
 
-Raising a to-do **after** a comment is posted still works and has not changed: the **Add to-do**
-control on a comment that names somebody lets you set the text, the person and a due date. \`@@\` is
-the shortcut, not a replacement — it takes the note's first paragraph as the to-do and no due date.
+Raising a to-do **after** a comment is posted still works and has not changed:
+the **Add to-do** control on a comment that names somebody lets you set the
+text, the person and a due date. \`@@\` is the shortcut, not a replacement —
+it takes the note's first paragraph as the to-do and no due date.
 
 ## Baselines
 
-A **baseline** is an immutable snapshot of the whole project at a point in time: its artifacts and
-links, the attribute definitions in effect, and each attachment's name, type and size (the files
-themselves are not copied). The top bar of the Requirements view controls them:
+A **baseline** is an immutable snapshot of the whole project at a point in
+time: its artifacts and links, the attribute definitions in effect, and each
+attachment's name, type and size (the files themselves are not copied). The
+top bar of the Requirements view controls them:
 
 - **Capture Baseline** — name and save a snapshot of the live project.
 - The **baseline dropdown** switches between "Live Project" and any baseline.

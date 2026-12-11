@@ -5,8 +5,8 @@
   <shortdesc>The <b>bell</b> in the top bar is your inbox. It badges unread items and updates live, so a failed run or a proposal waiting on you appears without a reload. Clicking an item marks it read and takes you to its subject.</shortdesc>
   <conbody>
     <fig>
-      <title>The bell open: the newest notifications first, under Inbox, Flagged and Cleared.</title>
-      <image href="/manual-images/getting-started/notifications.webp" scope="external" placement="break"><alt>The bell open: the newest notifications first, under Inbox, Flagged and Cleared.</alt></image>
+      <title>① The bell opens your notifications, newest first, under Inbox, Flagged and Cleared.</title>
+      <image href="/manual-images/getting-started/notifications.webp" scope="external" placement="break"><alt>① The bell opens your notifications, newest first, under Inbox, Flagged and Cleared.</alt></image>
     </fig>
     <p>Four kinds of event are treated as <b>high-signal</b> and can follow you out of the app: a run you launched failing, an agent proposal awaiting your approval, an artifact entering the review queue, and your workspace crossing 80 % or 100 % of its monthly budget. Comment @mentions and finished interviews stay in the bell only — they are too frequent to be worth interrupting you for.</p>
     <p>Open <b>your settings</b> from the account menu (your picture at the right end of the top bar) → <b>Notifications</b> to choose how the high-signal four reach you:</p>

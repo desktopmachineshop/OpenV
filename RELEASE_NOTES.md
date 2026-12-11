@@ -14,7 +14,8 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 - **Screenshots in the manual and the help panel.** Each page of the user
   manual now shows the screen it describes, with a caption under each
   picture, both in the manual and in the help panel the **?** button
-  opens.
+  opens. Where it asks you to press a button, the picture marks that
+  button with a number, and a close-up shows the smaller ones.
 
 ## 0.38.1 — 2026-12-08
 

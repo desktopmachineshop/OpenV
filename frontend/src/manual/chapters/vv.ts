@@ -28,7 +28,7 @@ but *uncovered* or *method-missing*), **Verified (pass)**, **Failing**,
 **Suspect links** still waiting to be confirmed (live project only) and
 **No test case**.
 
-![The V&V page: the figures, coverage by section, the test runs and the top gaps.](/manual-images/vv/dashboard.webp)
+![The V&V dashboard: ① New test run, ② Export report (PDF), and ③ Show all requirements.](/manual-images/vv/dashboard.webp)
 
 **Coverage by section** groups the requirements by the document headings
 they sit under. Each row gives the section's requirement count, how much of
@@ -112,6 +112,8 @@ results.
 5. **Complete run** when finished (or **Abort run**). Completed and aborted
    runs become **read-only**.
 
+![① New test run, at the top of the V&V page.](/manual-images/vv/new-test-run.webp)
+
 ### Recording on a phone
 
 On a phone the run lists its test cases, each with its reference, what it
@@ -136,7 +138,7 @@ An automated test is its own evidence: the run either passed or it did not. A
 inspects the thing, and what they bring back is the only reason to believe the
 result. The **Evidence** view is where that lives.
 
-![Evidence: each capture with its reference, its files and who captured it.](/manual-images/vv/evidence.webp)
+![Evidence: ① Record a capture, then each capture with what it covers.](/manual-images/vv/evidence.webp)
 
 An **evidence bundle** is one capture session, not one result. Record it once:
 
@@ -162,6 +164,8 @@ One long run on a rig usually answers **several** test cases at once — a
 single noise sweep is the evidence for the idle, half-load and full-load
 conditions alike. So a bundle is recorded once and **cited** from each result:
 open the run, click the **Evidence** cell on a row, and pick the capture.
+
+![① A result's Evidence cell: click it to pick the capture that backs the result.](/manual-images/vv/evidence-cell.webp)
 
 Rows whose test case is physical or manual say *evidence needed* until
 something is cited, so a result that nothing backs is visible at a glance.

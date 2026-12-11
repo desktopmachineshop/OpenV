@@ -103,6 +103,8 @@ page:
   it?* beside a requirement, *Gap analysis* and *Draft tests* for the project
   as a whole.
 
+![① ✦ Assistant opens the V&V Assistant; ② the arrow beside it tucks the button into the edge of the window.](/manual-images/guided-wizard/assistant-button.webp)
+
 ![The V&V Assistant open over the Requirements page.](/manual-images/guided-wizard/assistant.webp)
 
 Suggestion cards beside the project add a draft artifact, or make the change

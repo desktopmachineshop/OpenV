@@ -58,7 +58,7 @@ releases:
 | Ready | Requirements that are both approved and verified |
 | Failing | Requirements whose rollup is *fail*, shown when there are any |
 
-![Releases: the list of releases, then the selected one with its counts and burn-up.](/manual-images/releases/releases.webp)
+![Target releases: ① Add release, and ② the arrows that move a release earlier or later.](/manual-images/releases/releases.webp)
 
 The figures stand beside the release's name, above its burn-up and its
 requirements. The rollup is the one the **V&V** page shows, including

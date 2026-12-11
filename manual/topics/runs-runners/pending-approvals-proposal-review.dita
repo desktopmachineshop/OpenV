@@ -16,5 +16,9 @@
       <li><b>from its run</b>, which opens the run that made the proposal beside the list.</li>
     </ul>
     <p><b>Approve</b> takes one press. <b>Reject</b> first asks why: a note field opens, and pressing <b>Reject</b> again rejects with whatever you wrote, or nothing. <b>Add a note</b> opens the same field for an approval. To decide several together, press <b>Select several</b>: each card gets a tick, and a bar offers <b>Select all</b>, one note and <b>Approve Selected</b> or <b>Reject Selected</b>.</p>
+    <fig>
+      <title>① Select several puts a tick on each pending approval, to decide several together.</title>
+      <image href="/manual-images/runs-runners/select-several.webp" scope="external" placement="break"><alt>① Select several puts a tick on each pending approval, to decide several together.</alt></image>
+    </fig>
   </conbody>
 </concept>

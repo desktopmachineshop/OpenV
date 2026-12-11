@@ -17,7 +17,7 @@ it was made on, or the **whole workspace**:
   off, and on the workspace's own membership and invitation events, whose
   runs belong to no project. A scheduled or manual one runs with no project.
 
-![Automations: a triggered and a scheduled automation, each with Run now.](/manual-images/automations/automations.webp)
+![Automations: ① New automation, and ② Run now on each automation.](/manual-images/automations/automations.webp)
 
 Only a **workspace admin** makes, edits, runs or deletes a whole-workspace
 automation: the form's **Covers** choice (*This project* or *Whole

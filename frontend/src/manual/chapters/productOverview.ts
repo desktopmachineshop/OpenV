@@ -91,6 +91,8 @@ Two cards summarizing the project's *persona* and *user-need* artifacts —
 usually created by the guided wizard (which links each need to its persona).
 Click **View in Requirements** to see and edit them as artifacts.
 
+![① View in Requirements, under the personas and under the user needs.](/manual-images/product-overview/view-in-requirements.webp)
+
 ## User interviews
 
 Create and manage AI-led stakeholder interviews from here — see the

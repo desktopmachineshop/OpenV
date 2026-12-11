@@ -47,7 +47,7 @@ or the system; what they did, coloured like its dot on Home; and the thing
 they did it to, by its reference and title, as a link that opens it.
 **Type** narrows the log to one kind of event.
 
-![Activity: the project's history, newest first.](/manual-images/project-pages/activity.webp)
+![Activity: ① the ▸ at the end of an event shows its detail.](/manual-images/project-pages/activity.webp)
 
 Click **▸** at the end of an event for its detail:
 

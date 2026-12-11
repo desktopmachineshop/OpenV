@@ -29,6 +29,10 @@
       <li>Record results as you execute. Each change saves immediately.</li>
       <li><b>Complete run</b> when finished (or <b>Abort run</b>). Completed and aborted runs become <b>read-only</b>.</li>
     </ol>
+    <fig>
+      <title>① New test run, at the top of the V&amp;V page.</title>
+      <image href="/manual-images/vv/new-test-run.webp" scope="external" placement="break"><alt>① New test run, at the top of the V&amp;V page.</alt></image>
+    </fig>
     <section id="recording-on-a-phone">
       <title>Recording on a phone</title>
       <p>On a phone the run lists its test cases, each with its reference, what it verifies, its method and its result. <b>Record results</b> (or tapping a test case) opens the recorder, one test case at a time: the test case's procedure, four large <b>Pass</b>, <b>Fail</b>, <b>Blocked</b> and <b>Not run</b> buttons, <b>Notes and measured values</b>, and <b>Attach evidence</b>. <b>Record and next</b> saves the result and moves on; the arrow goes back one. A test case you leave untouched is skipped, not recorded. On a completed or aborted run the recorder steps through the results without changing them.</p>

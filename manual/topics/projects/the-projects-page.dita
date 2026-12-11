@@ -22,6 +22,10 @@
       <strow><stentry><b>Save as template</b></stentry><stentry>snapshot this project as a reusable template</stentry></strow>
       <strow><stentry><b>Delete project</b></stentry><stentry>removes the project and all its artifacts</stentry></strow>
     </simpletable>
+    <fig>
+      <title>① The ⋯ button at the end of a project's row opens its actions; ② Download opens the download wizard.</title>
+      <image href="/manual-images/projects/row-actions.webp" scope="external" placement="break"><alt>① The ⋯ button at the end of a project's row opens its actions; ② Download opens the download wizard.</alt></image>
+    </fig>
     <p>A workspace with no activity yet shows no Activity panel: <b>Needs you</b> takes the width until there is something to report.</p>
     <p>Click anywhere else on the row to open the project.</p>
     <p>On a computer or tablet, Home fits the window: the page itself does not scroll. <b>Needs you</b>, <b>Activity</b> and <b>Projects</b> share the height below the figures, and each scrolls on its own when it has more than fits, so <b>Needs you</b> lists everything waiting rather than the first few. A very short window, or a form open below the list, scrolls the page as before.</p>

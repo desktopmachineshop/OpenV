@@ -195,7 +195,7 @@ Everything that executes agent work:
   The plaintext key is shown **once**, right after creation — store it
   safely. Keys can be revoked at any time.
 
-![Runners: the hosted runner, your personal runner, and the workspace keys.](/manual-images/org-settings/runners.webp)
+![Runners: ① Set up Agent Connector and ② Create key manually for your own runner, and ③ + Create key for a workspace key.](/manual-images/org-settings/runners.webp)
 
 A script, or an AI client that runs the \`openv-mcp\` server with a key, can
 also **create projects** with one, and file a project under a parent. A

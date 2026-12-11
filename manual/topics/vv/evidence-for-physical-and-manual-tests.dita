@@ -8,8 +8,8 @@
   </prolog>
   <conbody>
     <fig>
-      <title>Evidence: each capture with its reference, its files and who captured it.</title>
-      <image href="/manual-images/vv/evidence.webp" scope="external" placement="break"><alt>Evidence: each capture with its reference, its files and who captured it.</alt></image>
+      <title>Evidence: ① Record a capture, then each capture with what it covers.</title>
+      <image href="/manual-images/vv/evidence.webp" scope="external" placement="break"><alt>Evidence: ① Record a capture, then each capture with what it covers.</alt></image>
     </fig>
     <p>An <b>evidence bundle</b> is one capture session, not one result. Record it once:</p>
     <ul>
@@ -27,6 +27,10 @@
     <section id="citing-a-capture">
       <title>Citing a capture</title>
       <p>One long run on a rig usually answers <b>several</b> test cases at once — a single noise sweep is the evidence for the idle, half-load and full-load conditions alike. So a bundle is recorded once and <b>cited</b> from each result: open the run, click the <b>Evidence</b> cell on a row, and pick the capture.</p>
+      <fig>
+        <title>① A result's Evidence cell: click it to pick the capture that backs the result.</title>
+        <image href="/manual-images/vv/evidence-cell.webp" scope="external" placement="break"><alt>① A result's Evidence cell: click it to pick the capture that backs the result.</alt></image>
+      </fig>
       <p>Rows whose test case is physical or manual say <i>evidence needed</i> until something is cited, so a result that nothing backs is visible at a glance.</p>
       <p>Removing a citation says this result no longer rests on that capture. It does <b>not</b> delete the capture, which other results may still cite. Deleting the bundle itself is the destructive path, and the confirmation names the results that will lose their evidence.</p>
     </section>

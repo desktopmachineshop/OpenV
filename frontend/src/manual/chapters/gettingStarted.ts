@@ -154,7 +154,7 @@ Click the workspace name to open the dropdown. It lists all your workspaces
   (see the *Workspace settings & teams* chapter).
 - **+ Create a company workspace**
 
-![The workspace switcher: your workspaces, with a check against the one you are in.](/manual-images/getting-started/workspace-switcher.webp)
+![① Click the workspace's name for your workspaces, with a check against the one you are in.](/manual-images/getting-started/workspace-switcher.webp)
 
 Switching workspaces returns you to the Projects page and shows that
 workspace's projects. Your choice is remembered between visits.
@@ -176,7 +176,7 @@ The **bell** in the top bar is your inbox. It badges unread items and updates
 live, so a failed run or a proposal waiting on you appears without a reload.
 Clicking an item marks it read and takes you to its subject.
 
-![The bell open: the newest notifications first, under Inbox, Flagged and Cleared.](/manual-images/getting-started/notifications.webp)
+![① The bell opens your notifications, newest first, under Inbox, Flagged and Cleared.](/manual-images/getting-started/notifications.webp)
 
 Four kinds of event are treated as **high-signal** and can follow you out of
 the app: a run you launched failing, an agent proposal awaiting your
@@ -225,7 +225,11 @@ The frame is the same inside a project and on the workspace's own pages
 (Projects, workspace settings, workspace runs, What's new and platform
 admin); only the rail's buttons change.
 
-![Inside a project: the rail down the left with the Define group open beside it, and the top bar across the top.](/manual-images/getting-started/navigation.webp)
+![Inside a project: click a group in the rail (①) to open its pages beside it, then click the page.](/manual-images/getting-started/navigation.webp)
+
+![The top bar, left: ① the workspace switcher and ② the project switcher.](/manual-images/getting-started/top-bar-left.webp)
+
+![The top bar, right: ③ the search across every project, ④ Help, ⑤ the notification bell and ⑥ the account menu.](/manual-images/getting-started/top-bar-right.webp)
 
 - **The top bar** reads left to right: the **workspace switcher**, the
   **project switcher**, the search across every project, **Help**, the
@@ -261,7 +265,7 @@ admin); only the rail's buttons change.
   workspace's Home: what needs you across every project, the workspace's
   activity, and its projects to choose from.
 
-![The project switcher: the workspace's projects, All projects and + New project.](/manual-images/getting-started/project-switcher.webp)
+![① Click the project's name for the workspace's projects, All projects and + New project.](/manual-images/getting-started/project-switcher.webp)
 
 On a phone there is no rail. On a workspace page the top bar holds the
 workspace switcher above the project switcher, with help, the bell and your
@@ -312,6 +316,8 @@ the page of this manual for the screen you are on, written for the release
 your workspace is on, so what it describes matches what you see. Links
 between pages open in the panel, **Back** returns, and the search box at
 the top searches the whole manual.
+
+![① The ? button in the top bar opens the help panel.](/manual-images/getting-started/help-button.webp)
 
 ![The help panel open on the board: the manual's page for the board's columns, with its screenshot.](/manual-images/getting-started/help-panel.webp)
 

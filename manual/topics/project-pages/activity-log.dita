@@ -5,8 +5,8 @@
   <conbody>
     <p><b>Activity</b>, beside <b>Settings</b> in the project's rail, is the project's whole history, newest first, under a header for each day (<b>Today</b>, <b>Yesterday</b>, then the date). Each event reads as a sentence in the words Home uses: who did it, with their picture or a mark for an agent, a runner or the system; what they did, coloured like its dot on Home; and the thing they did it to, by its reference and title, as a link that opens it. <b>Type</b> narrows the log to one kind of event.</p>
     <fig>
-      <title>Activity: the project's history, newest first.</title>
-      <image href="/manual-images/project-pages/activity.webp" scope="external" placement="break"><alt>Activity: the project's history, newest first.</alt></image>
+      <title>Activity: ① the ▸ at the end of an event shows its detail.</title>
+      <image href="/manual-images/project-pages/activity.webp" scope="external" placement="break"><alt>Activity: ① the ▸ at the end of an event shows its detail.</alt></image>
     </fig>
     <p>Click <b>▸</b> at the end of an event for its detail:</p>
     <ul>

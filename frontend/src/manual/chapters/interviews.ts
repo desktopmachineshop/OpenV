@@ -32,7 +32,7 @@ URL. The link opens a public, mobile-friendly chat page:
 2. They chat with the interviewer agent — replies stream in live.
 3. When they're done, the session is complete.
 
-![An open interview with Copy invite link and Email invite.](/manual-images/interviews/interviews.webp)
+![Interviews: ① + New interview, and on an open interview ② Copy invite link and ③ Email invite.](/manual-images/interviews/interviews.webp)
 
 ### Emailing an invite
 

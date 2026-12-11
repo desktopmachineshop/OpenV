@@ -25,6 +25,10 @@
         <li>The quick actions fit where you are: <i>Review this</i> and <i>How would I verify it?</i> beside a requirement, <i>Gap analysis</i> and <i>Draft tests</i> for the project as a whole.</li>
       </ul>
       <fig>
+        <title>① ✦ Assistant opens the V&amp;V Assistant; ② the arrow beside it tucks the button into the edge of the window.</title>
+        <image href="/manual-images/guided-wizard/assistant-button.webp" scope="external" placement="break"><alt>① ✦ Assistant opens the V&amp;V Assistant; ② the arrow beside it tucks the button into the edge of the window.</alt></image>
+      </fig>
+      <fig>
         <title>The V&amp;V Assistant open over the Requirements page.</title>
         <image href="/manual-images/guided-wizard/assistant.webp" scope="external" placement="break"><alt>The V&amp;V Assistant open over the Requirements page.</alt></image>
       </fig>

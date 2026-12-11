@@ -9,8 +9,8 @@
   </prolog>
   <conbody>
     <fig>
-      <title>The Agents page: the V&amp;V Assistant leads, and the specialists report to it.</title>
-      <image href="/manual-images/agents/agents.webp" scope="external" placement="break"><alt>The Agents page: the V&amp;V Assistant leads, and the specialists report to it.</alt></image>
+      <title>The Agents page: ① Mission and tools, ② ▶ Launch and ③ Edit agent on each agent, and ④ New agent.</title>
+      <image href="/manual-images/agents/agents.webp" scope="external" placement="break"><alt>The Agents page: ① Mission and tools, ② ▶ Launch and ③ Edit agent on each agent, and ④ New agent.</alt></image>
     </fig>
     <ul>
       <li><b>The top card</b> is the lead: an agent in no group that reports to no one. Below the top cards, a line totals everything on the page.</li>

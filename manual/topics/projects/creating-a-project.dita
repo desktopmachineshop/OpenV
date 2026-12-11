@@ -14,6 +14,10 @@
       <li><b>🎲 Random product (for testing)</b> — start from a made-up product, when what you want is something to try OpenV on rather than your real work.</li>
     </ul>
     <fig>
+      <title>① + New Project and ② ↑ Import Project, under the projects on Home.</title>
+      <image href="/manual-images/projects/new-project-button.webp" scope="external" placement="break"><alt>① + New Project and ② ↑ Import Project, under the projects on Home.</alt></image>
+    </fig>
+    <fig>
       <title>The New Project form: a parent, a starting point, a name and a description.</title>
       <image href="/manual-images/projects/new-project.webp" scope="external" placement="break"><alt>The New Project form: a parent, a starting point, a name and a description.</alt></image>
     </fig>

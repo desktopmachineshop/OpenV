@@ -33,7 +33,7 @@ the middle of the window: its description, linked artifacts, to-dos and
 activity on the left, and everything the plan holds on it on the right. A
 milestone's open button shows the milestone beside the chart.
 
-![The Gantt: the outline on the left, the tasks' bars on the timeline, and today in red.](/manual-images/gantt/gantt.webp)
+![The Gantt: ① Add task, ② Add milestone, ③ Export, ④ the View picker, ⑤ Critical path and ⑥ Plan tools.](/manual-images/gantt/gantt.webp)
 
 On the timeline, each task is a bar from its start to its due date:
 
@@ -147,6 +147,8 @@ under it:
 
 The bar under the chart's header changes how the tasks are listed. It changes nothing in the plan itself.
 
+![The bar under the chart's header: ① Find a task, ② the filter, ③ Sort, ④ Group and ⑤ Columns.](/manual-images/gantt/list-bar.webp)
+
 - **Find a task** lists the tasks whose name contains what you type.
 - The **filter** lists only tasks that are not done, late, critical, behind the status date, not scheduled or over-allocated. In the outline, a task that matches keeps the tasks it sits under. **Dated only**, the checkbox beside it, leaves out the tasks with no dates, which have nothing to draw; it works with any filter and is remembered in your browser.
 - **Sort** lists the tasks by start, finish, name, float or progress instead of the outline, and **Group** gathers them under who does them, their milestone or their board column. A sorted or grouped list is flat: it shows the tasks that have no sub-tasks.
@@ -213,11 +215,13 @@ slip until the plan's last day, or until it would push a task it drives:
 - a **finish to finish** relationship lets its end slip until the other
   task's end.
 
-The path starts at the tasks with no float and runs back from each task on it to the task that
-drives it most tightly. It is shown whole even where the dates leave room between two of its tasks:
-a task on the path, and not yet done, is **critical** whether or not it has float. With **Critical
-path** on, which it is when the page opens, critical tasks have an amber outline and an amber dot in
-the outline, and the arrows between them are amber and heavier.
+The path starts at the tasks with no float and runs back from each task on
+it to the task that drives it most tightly. It is shown whole even where
+the dates leave room between two of its tasks: a task on the path, and not
+yet done, is **critical** whether or not it has float. With **Critical
+path** on, which it is when the page opens, critical tasks have an amber
+outline and an amber dot in the outline, and the arrows between them are
+amber and heavier.
 
 Float is drawn on the chart as well. After the bar of a task that drives
 another, a thin dashed line runs to the last day its end can slip to before it
@@ -249,11 +253,13 @@ types project plans use:
 | **Finish to finish** (FF) | The task finishes no earlier than the other finishes | Joins the two ends |
 | **Start to finish** (SF) | The task finishes no earlier than the other starts | From the other's start to the task's end |
 
-A relationship belongs to both of its tasks, and each one's panel lists it under **Relationships**,
-named from that task's side: by this task's end, then the other task's end. Open *Write the
-requirements* and its relationship to *Design* reads **Finish to start: that starts after this
-finishes**; open *Design* and the same relationship reads **Start to finish: this starts after that
-finishes**. You can add, change or remove it from either one:
+A relationship belongs to both of its tasks, and each one's panel lists it
+under **Relationships**, named from that task's side: by this task's end,
+then the other task's end. Open *Write the requirements* and its
+relationship to *Design* reads **Finish to start: that starts after this
+finishes**; open *Design* and the same relationship reads **Start to
+finish: this starts after that finishes**. You can add, change or remove
+it from either one:
 
 | From this task | Type | Which drives |
 | --- | --- | --- |
@@ -266,10 +272,12 @@ finishes**. You can add, change or remove it from either one:
 | Finish to finish: this finishes after that finishes | FF | The other task |
 | Finish to start: this finishes after that starts | SF | The other task |
 
-To add one, choose how this task relates to the other, then the other task. A task can have several
-relationships, so two tasks can together decide when a third starts: *Build the prototype* can wait
-for *Wheel guard design* and for *Electronics* to finish. Two tasks have one relationship between
-them: setting another replaces it. Change a relationship in its row, or remove it with the cross.
+To add one, choose how this task relates to the other, then the other task.
+A task can have several relationships, so two tasks can together decide
+when a third starts: *Build the prototype* can wait for *Wheel guard
+design* and for *Electronics* to finish. Two tasks have one relationship
+between them: setting another replaces it. Change a relationship in its
+row, or remove it with the cross.
 
 ### Offsets
 
@@ -290,10 +298,12 @@ float and the critical path count the offset as time the task cannot use.
 
 ### Recalculating the plan
 
-In a manual plan, OpenV never moves a task on its own. **Recalculate**, above the chart, moves them
-when you ask: every task that another task drives, or that a constraint holds to a date, goes to the
-dates those ask for. Tick **Only move tasks later** to treat relationships as minimums: a task that
-already starts on or after the day asked is left where it is, and nothing is pulled earlier.
+In a manual plan, OpenV never moves a task on its own. **Recalculate**,
+above the chart, moves them when you ask: every task that another task
+drives, or that a constraint holds to a date, goes to the dates those ask
+for. Tick **Only move tasks later** to treat relationships as minimums: a
+task that already starts on or after the day asked is left where it is,
+and nothing is pulled earlier.
 
 | Relationship | The driven task |
 | --- | --- |
@@ -482,6 +492,8 @@ name, a date, and any criteria with their targets. An early milestone
 might ask only that every user need is addressed; a later one that 80% of
 requirements are verified.
 
+![① Add milestone, above the chart.](/manual-images/gantt/add-milestone.webp)
+
 A milestone's progress is how far its criteria have come toward their
 targets, averaged. It is **met** when every criterion has reached its
 target, and **late** when its date has passed and it is not met. Select a
@@ -504,11 +516,13 @@ counts toward the milestone unless it is given a milestone of its own. The
 milestone counts the tasks that have no sub-tasks, so a task and its
 sub-tasks are not counted twice.
 
-A milestone with tasks measures **Milestone tasks done**, the share of those tasks in Done, as one
-of its criteria, with a target of 100%. You do not have to add it: it is there as soon as the
-milestone has a task, so finishing the tasks is part of the milestone's percentage alongside its
-other criteria. To ask for less than all of them, add the criterion yourself and set its target. A
-milestone whose only criterion is its tasks is met when they are all done.
+A milestone with tasks measures **Milestone tasks done**, the share of
+those tasks in Done, as one of its criteria, with a target of 100%. You do
+not have to add it: it is there as soon as the milestone has a task, so
+finishing the tasks is part of the milestone's percentage alongside its
+other criteria. To ask for less than all of them, add the criterion
+yourself and set its target. A milestone whose only criterion is its tasks
+is met when they are all done.
 
 **Plan tasks done** is a different measure: it counts every task of the
 plan due by the milestone's date, assigned or not.
@@ -539,6 +553,8 @@ that release. A release marked **Released** is met.
   milestones on a second sheet.
 - **CSV**: the tasks, then the milestones and their criteria.
 - **Microsoft Project (XML)**: a file Microsoft Project opens, with the tasks, their outline, dates, durations, progress, constraints, deadlines and relationships, the milestones, and the people with their assignments.
+
+![① Export, above the chart: choose the format from its list.](/manual-images/gantt/export.webp)
 
 In Excel and CSV, the **relationships** column names each driving task by
 its outline number and type, with any offset after it, as in *1.1FS,

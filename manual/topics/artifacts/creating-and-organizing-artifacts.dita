@@ -15,6 +15,10 @@
       <li><b>Fold all / unfold all</b> above the table folds every branch at once, or opens them all.</li>
     </ul>
     <fig>
+      <title>① An artifact's ⋯ button opens the same menu as a right-click, with ② Create new child.</title>
+      <image href="/manual-images/artifacts/row-menu.webp" scope="external" placement="break"><alt>① An artifact's ⋯ button opens the same menu as a right-click, with ② Create new child.</alt></image>
+    </fig>
+    <fig>
       <title>Right-click an artifact to create before, after or under it, or to move it.</title>
       <image href="/manual-images/artifacts/context-menu.webp" scope="external" placement="break"><alt>Right-click an artifact to create before, after or under it, or to move it.</alt></image>
     </fig>

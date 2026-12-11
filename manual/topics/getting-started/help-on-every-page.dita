@@ -5,6 +5,10 @@
   <conbody>
     <p>Press the <b>?</b> button in the top bar, or the <b>?</b> or <b>F1</b> key, to open the help panel (on a phone, tap <b>?</b> in the top bar). Outside a project — the projects list, workspace settings, workspace runs, platform admin and <i>What's new</i> — the <b>?</b> sits beside the notification bell, and the keys work there too. It shows the page of this manual for the screen you are on, written for the release your workspace is on, so what it describes matches what you see. Links between pages open in the panel, <b>Back</b> returns, and the search box at the top searches the whole manual.</p>
     <fig>
+      <title>① The ? button in the top bar opens the help panel.</title>
+      <image href="/manual-images/getting-started/help-button.webp" scope="external" placement="break"><alt>① The ? button in the top bar opens the help panel.</alt></image>
+    </fig>
+    <fig>
       <title>The help panel open on the board: the manual's page for the board's columns, with its screenshot.</title>
       <image href="/manual-images/getting-started/help-panel.webp" scope="external" placement="break"><alt>The help panel open on the board: the manual's page for the board's columns, with its screenshot.</alt></image>
     </fig>

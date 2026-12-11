@@ -64,6 +64,8 @@ of the rail on every page.
 | **Save as template** | snapshot this project as a reusable template |
 | **Delete project** | removes the project and all its artifacts |
 
+![① The ⋯ button at the end of a project's row opens its actions; ② Download opens the download wizard.](/manual-images/projects/row-actions.webp)
+
 A workspace with no activity yet shows no Activity panel: **Needs you**
 takes the width until there is something to report.
 
@@ -85,6 +87,8 @@ Click **+ New Project**. **Parent project** places the new project in the hierar
   any), useful for exploring the product with realistic data.
 - **🎲 Random product (for testing)** — start from a made-up product, when
   what you want is something to try OpenV on rather than your real work.
+
+![① + New Project and ② ↑ Import Project, under the projects on Home.](/manual-images/projects/new-project-button.webp)
 
 ![The New Project form: a parent, a starting point, a name and a description.](/manual-images/projects/new-project.webp)
 

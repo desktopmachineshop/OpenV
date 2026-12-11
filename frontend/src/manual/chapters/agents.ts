@@ -13,7 +13,7 @@ leads, which group each specialist is in, and who reports to whom. It is a
 picture of how the work is divided; no agent starts another, and each run is
 a run of one agent.
 
-![The Agents page: the V&V Assistant leads, and the specialists report to it.](/manual-images/agents/agents.webp)
+![The Agents page: ① Mission and tools, ② ▶ Launch and ③ Edit agent on each agent, and ④ New agent.](/manual-images/agents/agents.webp)
 
 - **The top card** is the lead: an agent in no group that reports to no one.
   Below the top cards, a line totals everything on the page.
@@ -111,7 +111,7 @@ so they can also be edited outside the app and synced in.
 
 ## Launching a run
 
-Click **▶ Launch run**, enter a prompt, and launch. Keep prompts lean — the
+Click **▶ Launch** on the agent, enter a prompt, and launch. Keep prompts lean — the
 agent fetches requirement content itself through its OpenV tools, so name the
 work rather than pasting requirement text. You're taken to the **Runs** page
 to watch progress.

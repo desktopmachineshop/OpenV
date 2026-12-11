@@ -14,7 +14,7 @@ duration, token usage, and cost. Statuses:
 queued · running · awaiting_approval · succeeded · failed · timed_out ·
 cancelled
 
-![Runs: the pending approvals open at the top, then each run with its status, tokens and cost.](/manual-images/runs-runners/runs.webp)
+![Runs: ① the status chips filter the list; among the pending approvals, ② Select several, ③ Add a note and ④ Approve.](/manual-images/runs-runners/runs.webp)
 
 - Click a run to open the **detail panel**: the prompt, live progress/log,
   results, and links to related runs (e.g. a retry of a failed run).
@@ -68,6 +68,8 @@ and pressing **Reject** again rejects with whatever you wrote, or nothing.
 **Add a note** opens the same field for an approval. To decide several
 together, press **Select several**: each card gets a tick, and a bar offers
 **Select all**, one note and **Approve Selected** or **Reject Selected**.
+
+![① Select several puts a tick on each pending approval, to decide several together.](/manual-images/runs-runners/select-several.webp)
 
 ## Runner types
 

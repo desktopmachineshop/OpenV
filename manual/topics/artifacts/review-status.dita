@@ -28,8 +28,8 @@
         <li><b>Approved</b> — what you approved from the board.</li>
       </ul>
       <fig>
-        <title>The Review Queue: in review, suspect links, changes requested and approved.</title>
-        <image href="/manual-images/artifacts/review-queue.webp" scope="external" placement="break"><alt>The Review Queue: in review, suspect links, changes requested and approved.</alt></image>
+        <title>The Review Queue: ① Send project for review, then ② Approve or ③ Send back on each card.</title>
+        <image href="/manual-images/artifacts/review-queue.webp" scope="external" placement="break"><alt>The Review Queue: ① Send project for review, then ② Approve or ③ Send back on each card.</alt></image>
       </fig>
       <p>The last two are a record of your visit: a decision moves its card across instead of making it vanish, and they start empty again when the page is reloaded. Above the board, <b>All</b>, <b>Suspect links</b> and <b>In review</b> narrow it to those columns. On a phone the columns become a row of tabs at the top, each with its count, and the board shows one column at a time.</p>
       <p>Each card in <b>In review</b> carries what you need to judge without opening anything: the reference and type, how long ago it last changed, the title, the start of the description, and small previews of the artifact's figures — pictures as thumbnails, PDFs and CAD files as chips naming them. Any of them opens the full file; the title and <b>Open</b> open the artifact.</p>

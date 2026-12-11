@@ -20,7 +20,7 @@ project's others.
 Backlog · To Do · In Progress · Review · Done. Each column shows its card
 count and has a **+ Add card** composer at the bottom.
 
-![The Board: agents' cards in To Do and Review among the plan's tasks.](/manual-images/board/board.webp)
+![The Board: ① + Add card at the foot of a column, and ② the button that opens a card in full.](/manual-images/board/board.webp)
 
 ## Creating a card
 
@@ -117,7 +117,7 @@ note's artifact.
 - A to-do is one paragraph, at most 1000 characters. Anything longer is a
   piece of work: put it on the board.
 
-![Plan → To-dos: quick add at the top, then each to-do with who has it and when it is due.](/manual-images/board/todos.webp)
+![Plan → To-dos: type a to-do and ① Add it; ② Just mine shows only yours; ③ Promote to board task makes it a card.](/manual-images/board/todos.webp)
 
 ### My to-dos
 

@@ -62,6 +62,14 @@ made-up people at `example.com`), at a 1280×800 viewport, scale factor 1,
 light theme, locale en-GB, and crop to the part of the screen the text
 describes.
 
+Where the text tells the reader to press something, mark it: an orange
+outline with a numbered badge on each control the text names, and the
+caption naming them in the same order (`① Edit, ② the ⋯ menu, …`). When the
+control is small or far from the screenshot showing it, add a close-up
+after the instruction: a crop around the marked control and a little of
+what surrounds it, taken at scale factor 2 so it stays sharp when shown
+larger.
+
 **Give a section a context key.** Add it to `CHAPTER_KEYS` or
 `SECTION_KEYS` in `scripts/manual/docs.py`, sync, and (for a page) map the
 page's route in `help-contexts.yaml`.
