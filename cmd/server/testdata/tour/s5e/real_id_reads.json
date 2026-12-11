@@ -126,6 +126,7 @@
         "name": "real ids, GET",
         "about": "Every GET route of internal/api/testdata/routes.txt with a path variable, in its order, filled with the real id of a fixture in W or P.",
         "rows": [
+          "GET /api/v1/admin/metrics/adoption/{id} | 401: authentication required | 403: platform admins only | 403: platform admins only | 403: platform admins only | 403: platform admins only | 401: authentication required | 401: authentication required | 200 json",
           "GET /api/v1/agent-runs/{id} | 401: authentication required | 200 text | 200 text | 200 text | 404: agent run not found | 401: authentication required | 401: authentication required | 200 text",
           "GET /api/v1/agent-runs/{id}/logs | 401: authentication required | 200 text[0] | 200 text[0] | 200 text[0] | 404: agent run not found | 401: authentication required | 401: authentication required | 200 text[0]",
           "GET /api/v1/agent-runs/{id}/stream | 401: authentication required | 200 sse | 200 sse | 200 sse | 404: agent run not found | 401: authentication required | 401: authentication required | 200 sse",

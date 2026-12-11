@@ -182,6 +182,7 @@ type app struct {
 	userMetricsService   *usermetrics.DefaultService
 	visitorMetrics       *usermetrics.DefaultVisitorService
 	usageMetrics         *usermetrics.DefaultUsageService
+	adoptionMetrics      *usermetrics.DefaultAdoptionService
 	connectedApps        *connectedapps.DefaultService
 	notificationService  *notifications.DefaultService
 	minutesMonitor       *notify.MinutesMonitor

@@ -9,6 +9,19 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+### New features
+
+- **See how new people take OpenV up.** Platform admins have an
+  *Adoption* section on the Platform admin page. Pick a sign-up window
+  and it shows how many of those people joined a project, wrote a
+  requirement, recorded a hazard, wrote a test case, made a trace link,
+  recorded a test result, captured a baseline, invited someone and came
+  back another day, and how many days each step took. Each person shows
+  what they created by type, in how many projects, and how much of it ran
+  through their runner key. **Details** breaks one person's work down by
+  kind of change and by project. Like *Usage*, it shows counts and dates
+  only: no artifact's text and no project's name.
+
 ### Security fixes
 
 - **Rebuilt on Go 1.26.12.** The server and the runner are built with
