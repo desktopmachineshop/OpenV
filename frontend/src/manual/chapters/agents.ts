@@ -13,6 +13,8 @@ leads, which group each specialist is in, and who reports to whom. It is a
 picture of how the work is divided; no agent starts another, and each run is
 a run of one agent.
 
+![The Agents page: ① Mission and tools, ② ▶ Launch and ③ Edit agent on each agent, and ④ New agent.](/manual-images/agents/agents.webp)
+
 - **The top card** is the lead: an agent in no group that reports to no one.
   Below the top cards, a line totals everything on the page.
 - **One column per group**, each with a coloured marker and a summary line
@@ -109,10 +111,12 @@ so they can also be edited outside the app and synced in.
 
 ## Launching a run
 
-Click **▶ Launch run**, enter a prompt, and launch. Keep prompts lean — the
+Click **▶ Launch** on the agent, enter a prompt, and launch. Keep prompts lean — the
 agent fetches requirement content itself through its OpenV tools, so name the
 work rather than pasting requirement text. You're taken to the **Runs** page
 to watch progress.
+
+![Launching a run: a short prompt is all it needs.](/manual-images/agents/launch.webp)
 
 ## The agent editor
 
@@ -131,6 +135,8 @@ to watch progress.
 | Timeout (seconds) | Wall-clock limit per run |
 | Allowed tools | Comma-separated tool allowlist — **required**, see below |
 | System prompt | The agent's instructions (markdown) |
+
+![The agent editor: provider, model, effort, write mode and allowed tools.](/manual-images/agents/agent-editor.webp)
 
 Existing agents also have a **Raw markdown** tab showing the underlying
 definition file (frontmatter + system prompt) for direct editing.

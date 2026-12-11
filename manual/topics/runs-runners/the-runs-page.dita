@@ -8,6 +8,10 @@
   <conbody>
     <p><b>Runs</b> in the project menu lists agent runs with status, start time, duration, token usage, and cost. Statuses:</p>
     <p>queued · running · awaiting_approval · succeeded · failed · timed_out · cancelled</p>
+    <fig>
+      <title>Runs: ① the status chips filter the list; among the pending approvals, ② Select several, ③ Add a note and ④ Approve.</title>
+      <image href="/manual-images/runs-runners/runs.webp" scope="external" placement="break"><alt>Runs: ① the status chips filter the list; among the pending approvals, ② Select several, ③ Add a note and ④ Approve.</alt></image>
+    </fig>
     <ul>
       <li>Click a run to open the <b>detail panel</b>: the prompt, live progress/log, results, and links to related runs (e.g. a retry of a failed run).</li>
       <li>The <b>Status</b> chips above the list filter it: <b>All runs</b>, or one status.</li>

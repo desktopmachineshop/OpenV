@@ -11,6 +11,10 @@
       <li>A <b>public</b> link opens the live project <b>read only</b>, to anyone who holds it, with no account: the tree, every artifact, its attributes and traceability. Attachments and comments are not part of the shared view.</li>
       <li>A <b>reviewer</b> link asks the holder to sign in (or create an account) and then makes them a <b>reviewer</b> of the project. A member who already holds a stronger role keeps it.</li>
     </ul>
+    <fig>
+      <title>Share links: choose public or reviewer, label the link, and revoke it when it is no longer needed.</title>
+      <image href="/manual-images/projects/share-links.webp" scope="external" placement="break"><alt>Share links: choose public or reviewer, label the link, and revoke it when it is no longer needed.</alt></image>
+    </fig>
     <p>Give each link a label saying who it is for and, if you like, an expiry. The link is shown <b>once</b>, when it is created — copy it then. <b>Revoke</b> a link and it stops opening anything for everyone who has it. Pasted into Slack, Discord, LinkedIn, Teams and the like, a link shows a preview card naming the project and its workspace.</p>
     <p>Contributor (editor) access is never a link: grant it by name or team above.</p>
   </conbody>

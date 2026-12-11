@@ -20,6 +20,8 @@ project's others.
 Backlog · To Do · In Progress · Review · Done. Each column shows its card
 count and has a **+ Add card** composer at the bottom.
 
+![The Board: ① + Add card at the foot of a column, and ② the button that opens a card in full.](/manual-images/board/board.webp)
+
 ## Creating a card
 
 The composer takes:
@@ -28,6 +30,8 @@ The composer takes:
 - **Assignee** — Unassigned, *Me*, or any **agent**.
 - **Artifact IDs** — optional comma-separated artifact IDs to attach the
   relevant requirements to the card.
+
+![+ Add card opens the composer at the foot of the column.](/manual-images/board/add-card.webp)
 
 ## Driving agents from the board
 
@@ -64,6 +68,8 @@ Either way the card lets you:
   artifact has: **Comments**, **Changes** and **All** choose what it
   lists, and with the card opened in full it is a card of its own.
 - Delete the card.
+
+![A card open beside the board: its description, to-dos and history.](/manual-images/board/card-drawer.webp)
 
 Opened in full on a computer, the card also shows everything the plan
 holds on it, on the right: its **schedule** (start, due date, duration,
@@ -111,6 +117,8 @@ note's artifact.
 - A to-do is one paragraph, at most 1000 characters. Anything longer is a
   piece of work: put it on the board.
 
+![Plan → To-dos: type a to-do and ① Add it; ② Just mine shows only yours; ③ Promote to board task makes it a card.](/manual-images/board/todos.webp)
+
 ### My to-dos
 
 **My to-dos**, the **To-dos** tab under **Plan** in the workspace's rail (and
@@ -118,6 +126,8 @@ linked from every project's To-dos page), gathers your to-dos across the workspa
 to-do assigned to you in a project you can open, each labelled with its
 project, and your **personal** to-dos. A personal to-do belongs to no
 project and nobody else sees it; the quick add on My to-dos makes one.
+
+![My to-dos: what is assigned to you across the workspace.](/manual-images/board/my-todos.webp)
 
 ### Promote to board task
 

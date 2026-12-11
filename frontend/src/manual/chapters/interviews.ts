@@ -21,6 +21,8 @@ Click **+ New interview**:
   different people in the same role describe their needs. The persona's title
   and description are included in the interviewer agent's context.
 
+![The new interview form: its name, the interviewer's brief and a persona.](/manual-images/interviews/new-interview.webp)
+
 ## Sharing invite links
 
 Click **Copy invite link** on an interview to create an invite and copy its
@@ -29,6 +31,8 @@ URL. The link opens a public, mobile-friendly chat page:
 1. The participant enters their name.
 2. They chat with the interviewer agent — replies stream in live.
 3. When they're done, the session is complete.
+
+![Interviews: ① + New interview, and on an open interview ② Copy invite link and ③ Email invite.](/manual-images/interviews/interviews.webp)
 
 ### Emailing an invite
 

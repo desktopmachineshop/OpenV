@@ -11,6 +11,10 @@
       <li><b>Links from this artifact</b> — outgoing links, grouped by type.</li>
       <li><b>Links to this artifact</b> — incoming links, shown with inverse labels.</li>
     </ul>
+    <fig>
+      <title>An artifact's traceability links: links from it and links to it, grouped by type.</title>
+      <image href="/manual-images/links/link-panel.webp" scope="external" placement="break"><alt>An artifact's traceability links: links from it and links to it, grouped by type.</alt></image>
+    </fig>
     <p>Clicking a linked artifact navigates to it.</p>
   </conbody>
 </concept>

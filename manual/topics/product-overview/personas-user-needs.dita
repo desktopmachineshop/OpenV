@@ -6,5 +6,10 @@
   <prolog>
     <resourceid appname="openv-web" appid="overview.personas"/>
   </prolog>
-  <conbody/>
+  <conbody>
+    <fig>
+      <title>① View in Requirements, under the personas and under the user needs.</title>
+      <image href="/manual-images/product-overview/view-in-requirements.webp" scope="external" placement="break"><alt>① View in Requirements, under the personas and under the user needs.</alt></image>
+    </fig>
+  </conbody>
 </concept>

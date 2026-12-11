@@ -19,10 +19,18 @@
         <li><b>Just mine</b> narrows the list to the to-dos assigned to you.</li>
         <li>A to-do is one paragraph, at most 1000 characters. Anything longer is a piece of work: put it on the board.</li>
       </ul>
+      <fig>
+        <title>Plan → To-dos: type a to-do and ① Add it; ② Just mine shows only yours; ③ Promote to board task makes it a card.</title>
+        <image href="/manual-images/board/todos.webp" scope="external" placement="break"><alt>Plan → To-dos: type a to-do and ① Add it; ② Just mine shows only yours; ③ Promote to board task makes it a card.</alt></image>
+      </fig>
     </section>
     <section id="my-to-dos">
       <title>My to-dos</title>
       <p><b>My to-dos</b>, the <b>To-dos</b> tab under <b>Plan</b> in the workspace's rail (and linked from every project's To-dos page), gathers your to-dos across the workspace: every to-do assigned to you in a project you can open, each labelled with its project, and your <b>personal</b> to-dos. A personal to-do belongs to no project and nobody else sees it; the quick add on My to-dos makes one.</p>
+      <fig>
+        <title>My to-dos: what is assigned to you across the workspace.</title>
+        <image href="/manual-images/board/my-todos.webp" scope="external" placement="break"><alt>My to-dos: what is assigned to you across the workspace.</alt></image>
+      </fig>
     </section>
     <section id="promote-to-board-task">
       <title>Promote to board task</title>

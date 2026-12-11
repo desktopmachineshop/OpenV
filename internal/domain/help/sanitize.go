@@ -2,6 +2,7 @@ package help
 
 import (
 	"net/url"
+	"regexp"
 	"strings"
 
 	"golang.org/x/net/html"
@@ -23,23 +24,30 @@ var allowed = map[atom.Atom][]string{
 	atom.Code: nil, atom.Pre: nil, atom.Kbd: nil, atom.Samp: nil, atom.Var: nil,
 	atom.Sup: nil, atom.Sub: nil, atom.Span: {"class"}, atom.Q: nil, atom.Cite: nil,
 	atom.Blockquote: nil, atom.Br: nil, atom.Hr: nil,
-	atom.A: {"href"},
+	atom.A: {"href"}, atom.Img: {"src", "alt"},
 }
+
+// manualImage is the one source an image may have: a screenshot the
+// frontend serves from its own origin (frontend/public/manual-images), as
+// scripts/manual/docs.py writes it. The help panel is on that origin, so the
+// app's Content-Security-Policy (img-src 'self') lets it load, and nothing
+// in a topic can make the browser fetch from anywhere else.
+var manualImage = regexp.MustCompile(`^/manual-images/[a-z0-9/_-]+\.(webp|png)$`)
 
 // dropped elements go with everything inside them.
 var dropped = map[atom.Atom]bool{
 	atom.Script: true, atom.Style: true, atom.Iframe: true, atom.Object: true, atom.Embed: true,
 	atom.Form: true, atom.Input: true, atom.Button: true, atom.Select: true, atom.Textarea: true,
 	atom.Template: true, atom.Noscript: true, atom.Svg: true, atom.Math: true, atom.Link: true, atom.Meta: true,
-	// No docs site serves the manual's images: an image would only show as broken.
-	atom.Img: true, atom.Picture: true, atom.Video: true, atom.Audio: true,
+	atom.Picture: true, atom.Video: true, atom.Audio: true,
 }
 
 // Sanitize keeps only the allowed markup of a rendered manual topic. Links
 // to other topics (pages under base, the bundle's link base, for which
 // isTopic is true) become in-drawer links with data-help-topic, the topic's
 // page id, and a same-page href; other https links open in a new tab;
-// nothing else survives, and no images.
+// nothing else survives, and an image only from the frontend's
+// /manual-images/ (an image without one is dropped).
 func Sanitize(fragment, base string, isTopic func(id string) bool) string {
 	nodes, err := html.ParseFragment(strings.NewReader(fragment), &html.Node{Type: html.ElementNode, Data: "div", DataAtom: atom.Div})
 	if err != nil {
@@ -64,6 +72,10 @@ func clean(n *html.Node, base string, isTopic func(string) bool, b *strings.Buil
 	if dropped[n.DataAtom] {
 		return
 	}
+	if n.DataAtom == atom.Img {
+		writeImage(n, b)
+		return
+	}
 	attrs, ok := allowed[n.DataAtom]
 	if !ok || n.DataAtom == 0 {
 		for c := n.FirstChild; c != nil; c = c.NextSibling {
@@ -84,6 +96,25 @@ func clean(n *html.Node, base string, isTopic func(string) bool, b *strings.Buil
 		clean(c, base, isTopic, b)
 	}
 	b.WriteString("</" + n.Data + ">")
+}
+
+// writeImage writes an image whose src is one of the manual's screenshots,
+// with its alternative text, and drops any other.
+func writeImage(n *html.Node, b *strings.Builder) {
+	src, alt := "", ""
+	for _, a := range n.Attr {
+		switch {
+		case a.Namespace != "":
+		case a.Key == "src":
+			src = a.Val
+		case a.Key == "alt":
+			alt = a.Val
+		}
+	}
+	if !manualImage.MatchString(src) {
+		return
+	}
+	b.WriteString(`<img src="` + html.EscapeString(src) + `" alt="` + html.EscapeString(alt) + `" loading="lazy">`)
 }
 
 // keepAttrs returns the attributes n keeps.

@@ -32,6 +32,14 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
   (GO-2026-7051, GO-2026-7052). One could let an HTTPS proxy see a
   request meant for another server (GO-2026-7049).
 
+### Maintenance updates
+
+- **Screenshots in the manual and the help panel.** Each page of the user
+  manual now shows the screen it describes, with a caption under each
+  picture, both in the manual and in the help panel the **?** button
+  opens. Where it asks you to press a button, the picture marks that
+  button with a number, and a close-up shows the smaller ones.
+
 ## 0.38.1 — 2026-12-08
 
 Stable channel release since 2026-12-08.

@@ -2,9 +2,14 @@
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
 <concept id="launching-a-run">
   <title>Launching a run</title>
-  <shortdesc>Click <b>▶ Launch run</b>, enter a prompt, and launch. Keep prompts lean — the agent fetches requirement content itself through its OpenV tools, so name the work rather than pasting requirement text. You're taken to the <b>Runs</b> page to watch progress.</shortdesc>
+  <shortdesc>Click <b>▶ Launch</b> on the agent, enter a prompt, and launch. Keep prompts lean — the agent fetches requirement content itself through its OpenV tools, so name the work rather than pasting requirement text. You're taken to the <b>Runs</b> page to watch progress.</shortdesc>
   <prolog>
     <resourceid appname="openv-web" appid="agents.launch"/>
   </prolog>
-  <conbody/>
+  <conbody>
+    <fig>
+      <title>Launching a run: a short prompt is all it needs.</title>
+      <image href="/manual-images/agents/launch.webp" scope="external" placement="break"><alt>Launching a run: a short prompt is all it needs.</alt></image>
+    </fig>
+  </conbody>
 </concept>

@@ -11,6 +11,10 @@
       <li><b>Workspace membership</b> gets someone into the workspace.</li>
       <li><b>Project access</b> is granted per project (Project Settings → Access) — directly or via teams.</li>
     </ul>
+    <fig>
+      <title>Members: each member's workspace role, and Add member.</title>
+      <image href="/manual-images/org-settings/members.webp" scope="external" placement="break"><alt>Members: each member's workspace role, and Add member.</alt></image>
+    </fig>
     <section id="who-gets-told">
       <title>Who gets told</title>
       <p>Membership changes are not silent, because nobody should discover their access changed by noticing a button has gone.</p>

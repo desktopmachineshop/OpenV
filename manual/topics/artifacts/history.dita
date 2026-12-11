@@ -7,6 +7,10 @@
   </prolog>
   <conbody>
     <p><b>History</b> is the last section of the artifact's detail panel, below its links and figures. The open mark beside the artifact's title shows the artifact in full, over the page, with its History in a card of its own beside it. History is the artifact's record: what OpenV wrote down each time the artifact changed, and what people have said about it, newest first. A new version, a status move, a link added or removed, a figure replaced, a test result recorded — each leaves an entry, alongside the notes members write themselves.</p>
+    <fig>
+      <title>History: comments and Add note, with Changes and All beside Comments.</title>
+      <image href="/manual-images/artifacts/history.webp" scope="external" placement="break"><alt>History: comments and Add note, with Changes and All beside Comments.</alt></image>
+    </fig>
     <p>Three buttons above the list decide what you are reading:</p>
     <ul>
       <li><b>All</b> — the whole record, changes and comments interleaved.</li>
@@ -23,6 +27,10 @@
       <title>Read and unread comments</title>
       <p><b>Needs you</b>, on Home, lists the comments you have not read. Comments count as read once you see them here: as soon as the <b>History</b> comes into view, or straight away when you came from a <b>Needs you</b> line. A comment written since you last read the artifact's comments shows <b>New</b>.</p>
       <p>To keep a comment in <b>Needs you</b> for later, click <b>Mark unread</b> on it. That comment, and every comment written after it on the same artifact, show <b>Unread</b> and stay in <b>Needs you</b> until you open them again or mark them read there. Your own comments are never unread to you.</p>
+      <fig>
+        <title>① Mark unread keeps a comment in Needs you for later.</title>
+        <image href="/manual-images/artifacts/mark-unread.webp" scope="external" placement="break"><alt>① Mark unread keeps a comment in Needs you for later.</alt></image>
+      </fig>
     </section>
     <section id="tagging-inside-a-comment">
       <title>Tagging inside a comment</title>

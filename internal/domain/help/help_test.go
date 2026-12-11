@@ -316,8 +316,13 @@ func TestSanitize(t *testing.T) {
 		`<div><style>p{}</style><iframe src="x"></iframe>t</div>`: `<div>t</div>`,
 		`<p class="a&quot;b" id="ok" style="color:red">x</p>`:     `<p id="ok">x</p>`,
 		`<p><img src="` + base + `a.png" alt="A">t</p>`:           `<p>t</p>`,
-		`<custom-el><p>kept</p></custom-el>`:                      `<p>kept</p>`,
-		`<svg><script>alert(1)</script></svg><p>z</p>`:            `<p>z</p>`,
+		`<figure><figcaption>The board</figcaption><div class="image-break"><img src="/manual-images/board/board.webp" alt="The &lt;b&gt; board" onerror="x()" width="9"></div></figure>`: `<figure><figcaption>The board</figcaption><div class="image-break"><img src="/manual-images/board/board.webp" alt="The &lt;b&gt; board" loading="lazy"></div></figure>`,
+		`<p><img src="https://example.com/manual-images/a.webp">t</p>`: `<p>t</p>`,
+		`<p><img src="/manual-images/../api/v1/x.png">t</p>`:           `<p>t</p>`,
+		`<p><img src="/manual-images/a.svg">t</p>`:                     `<p>t</p>`,
+		`<p><img src="//evil.example/manual-images/a.png">t</p>`:       `<p>t</p>`,
+		`<custom-el><p>kept</p></custom-el>`:                           `<p>kept</p>`,
+		`<svg><script>alert(1)</script></svg><p>z</p>`:                 `<p>z</p>`,
 	}
 	for in, want := range cases {
 		if got := Sanitize(in, b, func(id string) bool { return id == "topics/a/b" }); got != want {

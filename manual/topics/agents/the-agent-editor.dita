@@ -21,6 +21,10 @@
       <strow><stentry>Allowed tools</stentry><stentry>Comma-separated tool allowlist — <b>required</b>, see below</stentry></strow>
       <strow><stentry>System prompt</stentry><stentry>The agent's instructions (markdown)</stentry></strow>
     </simpletable>
+    <fig>
+      <title>The agent editor: provider, model, effort, write mode and allowed tools.</title>
+      <image href="/manual-images/agents/agent-editor.webp" scope="external" placement="break"><alt>The agent editor: provider, model, effort, write mode and allowed tools.</alt></image>
+    </fig>
     <p>Existing agents also have a <b>Raw markdown</b> tab showing the underlying definition file (frontmatter + system prompt) for direct editing.</p>
   </conbody>
 </concept>

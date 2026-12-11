@@ -13,6 +13,10 @@
       <li><b>Test cases + latest result</b> — verifying tests, each chip showing its latest recorded result (pass / fail / blocked / not-run)</li>
       <li><b>Linked hazards</b></li>
     </ul>
+    <fig>
+      <title>The Traceability Matrix: one row per requirement, with its needs, design, test cases and hazards.</title>
+      <image href="/manual-images/links/matrix.webp" scope="external" placement="break"><alt>The Traceability Matrix: one row per requirement, with its needs, design, test cases and hazards.</alt></image>
+    </fig>
     <p>Extras:</p>
     <ul>
       <li><b>Baseline selector</b> — view the matrix as of any baseline (read-only).</li>

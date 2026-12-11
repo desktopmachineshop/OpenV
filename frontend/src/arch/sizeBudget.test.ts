@@ -20,7 +20,10 @@
 //
 // What is measured: the production sources repo.ts lists (no tests, no
 // declaration files, nothing under src/arch), less F2's mock helper
-// (src/test), K11's generated code (src/generated) and test data. A file's
+// (src/test), K11's generated code (src/generated), test data, and the user
+// manual's chapters (src/manual/chapters): prose with its screenshots, which
+// leave the app once the help drawer reads the manual from OpenD
+// (docs/plans/opend-help.md). A file's
 // lines are counted as `wc -l` counts them. A component is what a .tsx module
 // declares at its top level, with a name that starts with a capital letter:
 // a function, a class, or a const bound to a function or to a call that wraps
@@ -136,7 +139,7 @@ function componentsIn(fileName: string, text: string): { name: string; line: num
 
 /** frontend/src-relative path of every measured source, sorted. */
 function measuredSources(): string[] {
-  return productionSources().filter((f) => !/^(test|generated)\/|(^|\/)(testdata|__snapshots__)\//.test(srcRel(f)));
+  return productionSources().filter((f) => !/^(test|generated|manual\/chapters)\/|(^|\/)(testdata|__snapshots__)\//.test(srcRel(f)));
 }
 
 function measure(): { files: Map<string, Measured>; components: Map<string, Measured> } {

@@ -31,6 +31,8 @@ The view has two parts side by side:
   *The detail panel*). Drag its left edge to make it wider; the width is
   remembered.
 
+![Requirements: the list as a table, with its figures above it, and the detail panel on the right.](/manual-images/artifacts/requirements.webp)
+
 The selected artifact's comments and recorded changes are its **History**, the
 last section of the detail panel (see *History*). The V&V Assistant floats over
 the page from the **✦ Assistant** button in the bottom corner (see *Guided
@@ -39,6 +41,8 @@ definition & the V&V Assistant* → *The V&V Assistant on every page*).
 One bar runs across the top: the search and its filters, the **Table / Tree** switch, then **Working copy** (it reads
 **Baseline** while you view one), which opens the baseline picker with **Compare**, **Capture Baseline**, **Delete baseline**,
 **Draft test cases** and **↓ Download**, and one blue button, **+ New Artifact**, at its end.
+
+![The Requirements toolbar: ① Table / Tree, ② Working copy, which opens the baseline picker, and ③ + New Artifact.](/manual-images/artifacts/toolbar.webp)
 
 The **?** button in the top bar (or **?** on the keyboard) opens the help panel for
 this page, with the artifact and link types.
@@ -90,6 +94,8 @@ right: one box per artifact, with its type, **ref**, **status** and title, and
 elbow connectors from each parent to its children, which are stacked in the
 next column.
 
+![The Tree view: the project's hierarchy drawn left to right, coloured by type.](/manual-images/artifacts/tree.webp)
+
 - **Folding** — the diagram opens with the first two levels showing. The small
   **⊖** on a parent's connector folds what is under it, and **⊕** (with the
   number of artifacts hidden beside it) unfolds it again. The fold all /
@@ -121,6 +127,8 @@ menu with **History** and **Archive**. Straight under the title is the artifact'
 requirement), then one line of facts: its type, owner, verification method, the **releases** it is planned for
 (when it sets its own and the project plans target releases, such as *MVP onwards*), version and when it last changed.
 **Details** opens them as a table with its UID. Then comes the review step it can take next (**Submit for review**, **Approve**, …).
+
+![The detail panel: ① Edit, ② the ⋯ menu with History and Archive, ③ Details, and ④ the review step it can take next.](/manual-images/artifacts/detail-panel.webp)
 
 - **Trace** lists every artifact this one is linked to, ↑ above and ↓ below,
   with the link's type; a **suspect** link is marked in yellow. Click one to
@@ -164,6 +172,10 @@ is the blue button beside it. While an artifact is open, the app's own bottom ba
   open and shut a branch, and **Enter** opens the artifact.
 - **Fold all / unfold all** above the table folds every branch at once, or
   opens them all.
+
+![① An artifact's ⋯ button opens the same menu as a right-click, with ② Create new child.](/manual-images/artifacts/row-menu.webp)
+
+![Right-click an artifact to create before, after or under it, or to move it.](/manual-images/artifacts/context-menu.webp)
 
 ## Moving through the document
 
@@ -264,6 +276,8 @@ ref beside the title, which is what tells two similarly named requirements
 apart. A longer ref that contains what you typed still appears below the exact
 match: **REQ-3** finds REQ-3 first and leaves REQ-30 further down.
 
+![The top bar's search: matches from every project you can see, grouped by project.](/manual-images/artifacts/search.webp)
+
 ### The search bar
 
 The list's box is a **search bar with chips**. Each filter you add shows as a
@@ -273,6 +287,8 @@ Click a chip's **×** to remove that filter alone. Whatever you type sits after
 the chips and searches as before; with the box empty, **Backspace** removes
 the last chip. Blue chips filter, purple chips group, and yellow chips are
 saved searches.
+
+![The list's filter menu: filters, group by, and saved searches.](/manual-images/artifacts/filters.webp)
 
 **Typing suggests chips.** Type **dav** and the bar offers *Owner: Dave*,
 *Search Owner for: dav*, *Search Title for: dav* and so on. Pick one with the
@@ -319,6 +335,8 @@ however narrow the list.
 ## Editing, versions & history
 
 Select an artifact to see its details; **Edit** opens the editor.
+
+![The editor: the artifact's parent, type, priority, owner and releases.](/manual-images/artifacts/editor.webp)
 
 - The editor's choice fields — **Parent Artifact**, **Type**, **Priority**,
   **Owner**, **How is this verified?**, **Releases** and the project's own
@@ -395,6 +413,8 @@ at a glance:
 - **Changes requested** — what you sent back from the board, with your reason.
 - **Approved** — what you approved from the board.
 
+![The Review Queue: ① Send project for review, then ② Approve or ③ Send back on each card.](/manual-images/artifacts/review-queue.webp)
+
 The last two are a record of your visit: a decision moves its card across
 instead of making it vanish, and they start empty again when the page is
 reloaded. Above the board, **All**, **Suspect links** and **In review** narrow
@@ -438,6 +458,8 @@ artifact's own reference — \`REQ-17-FIG-1\` — and that number is never reiss
 so it stays a safe citation even after the figure it named is deleted. The
 stored file takes the figure's name too, so downloading one saves
 \`REQ-17-FIG-1.png\` rather than whatever the camera called it.
+
+![A design item's figure, numbered DES-1-FIG-1 from the artifact's own reference.](/manual-images/artifacts/figure.webp)
 
 ### What can be attached
 
@@ -519,6 +541,8 @@ it, newest first. A new version, a status move, a link added or removed, a figur
 replaced, a test result recorded — each leaves an entry, alongside the notes
 members write themselves.
 
+![History: comments and Add note, with Changes and All beside Comments.](/manual-images/artifacts/history.webp)
+
 Three buttons above the list decide what you are reading:
 
 - **All** — the whole record, changes and comments interleaved.
@@ -554,6 +578,8 @@ To keep a comment in **Needs you** for later, click **Mark unread** on it.
 That comment, and every comment written after it on the same artifact,
 show **Unread** and stay in **Needs you** until you open them again or mark
 them read there. Your own comments are never unread to you.
+
+![① Mark unread keeps a comment in Needs you for later.](/manual-images/artifacts/mark-unread.webp)
 
 ### Tagging inside a comment
 
@@ -592,6 +618,8 @@ top bar of the Requirements view controls them:
 - **↓ Download** — opens the download wizard for the live project or the
   selected baseline: PDF, Word, JSON, CSV, Excel or ReqIF, narrowed to the sections,
   types and attachments you pick. See the Projects chapter.
+
+![The Requirements toolbar's baseline menu: choose a baseline, Compare, Capture Baseline and Download.](/manual-images/artifacts/baseline-menu.webp)
 
 Baselines also drive comparisons in the **V&V** dashboard and the
 **Matrix** view, both of which have their own baseline selector.

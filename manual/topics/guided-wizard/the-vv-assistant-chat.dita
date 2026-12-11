@@ -24,6 +24,14 @@
         <li>On a phone it opens as a sheet from the bottom of the screen.</li>
         <li>The quick actions fit where you are: <i>Review this</i> and <i>How would I verify it?</i> beside a requirement, <i>Gap analysis</i> and <i>Draft tests</i> for the project as a whole.</li>
       </ul>
+      <fig>
+        <title>① ✦ Assistant opens the V&amp;V Assistant; ② the arrow beside it tucks the button into the edge of the window.</title>
+        <image href="/manual-images/guided-wizard/assistant-button.webp" scope="external" placement="break"><alt>① ✦ Assistant opens the V&amp;V Assistant; ② the arrow beside it tucks the button into the edge of the window.</alt></image>
+      </fig>
+      <fig>
+        <title>The V&amp;V Assistant open over the Requirements page.</title>
+        <image href="/manual-images/guided-wizard/assistant.webp" scope="external" placement="break"><alt>The V&amp;V Assistant open over the Requirements page.</alt></image>
+      </fig>
       <p>Suggestion cards beside the project add a draft artifact, or make the change they describe, when you press their button, and only then. Ask for any change you could make yourself and the assistant answers with a card for it:</p>
       <ul>
         <li><b>Release</b>: add a target release, or change one's name, date or status.</li>

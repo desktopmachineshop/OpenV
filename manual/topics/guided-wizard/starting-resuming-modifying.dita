@@ -7,6 +7,10 @@
     <resourceid appname="openv-web" appid="guided.session"/>
   </prolog>
   <conbody>
+    <fig>
+      <title>Guided Definition: the eight steps on the left, the step's form, and the V&amp;V Assistant on the right.</title>
+      <image href="/manual-images/guided-wizard/guided.webp" scope="external" placement="break"><alt>Guided Definition: the eight steps on the left, the step's form, and the V&amp;V Assistant on the right.</alt></image>
+    </fig>
     <ul>
       <li><b>Start guided definition</b> — begins a fresh session.</li>
       <li>If a session is <b>in progress</b>, it resumes exactly where you left off.</li>

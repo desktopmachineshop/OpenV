@@ -7,6 +7,10 @@
     <resourceid appname="openv-web" appid="gantt.view"/>
   </prolog>
   <conbody>
+    <fig>
+      <title>The bar under the chart's header: ① Find a task, ② the filter, ③ Sort, ④ Group and ⑤ Columns.</title>
+      <image href="/manual-images/gantt/list-bar.webp" scope="external" placement="break"><alt>The bar under the chart's header: ① Find a task, ② the filter, ③ Sort, ④ Group and ⑤ Columns.</alt></image>
+    </fig>
     <ul>
       <li><b>Find a task</b> lists the tasks whose name contains what you type.</li>
       <li>The <b>filter</b> lists only tasks that are not done, late, critical, behind the status date, not scheduled or over-allocated. In the outline, a task that matches keeps the tasks it sits under. <b>Dated only</b>, the checkbox beside it, leaves out the tasks with no dates, which have nothing to draw; it works with any filter and is remembered in your browser.</li>

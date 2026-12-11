@@ -82,6 +82,30 @@ class Convert(unittest.TestCase):
             ],
         )
 
+    def test_a_screenshot_becomes_a_figure_with_its_caption(self):
+        md = ['Before.', '![The **board**, three columns](/manual-images/board/board.webp)', 'After.']
+        self.assertEqual(
+            docs.blocks(md, ''),
+            [
+                '<p>Before.</p>',
+                '<fig>',
+                '  <title>The <b>board</b>, three columns</title>',
+                '  <image href="/manual-images/board/board.webp" scope="external" placement="break">'
+                '<alt>The board, three columns</alt></image>',
+                '</fig>',
+                '<p>After.</p>',
+            ],
+        )
+
+    def test_a_figure_must_be_a_manual_image(self):
+        with self.assertRaises(docs.DocsError):
+            docs.blocks(['![Logo](https://example.com/logo.png)'], '')
+
+    def test_a_figure_is_never_the_shortdesc(self):
+        xml = docs.topic('t', 'Title', ['![Shot](/manual-images/t/shot.webp)', '', 'Body.'], [])
+        self.assertNotIn('<shortdesc>', xml)
+        self.assertIn('<fig>', xml)
+
     def test_topic_takes_a_short_first_paragraph_as_shortdesc_and_carries_keys(self):
         xml = docs.topic('t', 'Title', ['Short.', '', 'Body.'], ['vv.runs'])
         self.assertIn('<shortdesc>Short.</shortdesc>', xml)

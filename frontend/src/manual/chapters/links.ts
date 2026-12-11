@@ -43,6 +43,8 @@ On the artifact details:
 - **Links from this artifact** — outgoing links, grouped by type.
 - **Links to this artifact** — incoming links, shown with inverse labels.
 
+![An artifact's traceability links: links from it and links to it, grouped by type.](/manual-images/links/link-panel.webp)
+
 Clicking a linked artifact navigates to it.
 
 ## Where links come from automatically
@@ -63,6 +65,8 @@ for:
 - **Test cases + latest result** — verifying tests, each chip showing its
   latest recorded result (pass / fail / blocked / not-run)
 - **Linked hazards**
+
+![The Traceability Matrix: one row per requirement, with its needs, design, test cases and hazards.](/manual-images/links/matrix.webp)
 
 Extras:
 
@@ -94,6 +98,8 @@ to this requirement touch?" before you make it. Pick the requirement, or open
 the page from **Show impact →** on a requirement or a row of the
 Traceability Matrix. The analysis starts from a requirement and flows from it
 to every artifact its links lead to.
+
+![Impact of REQ-3: upstream to the user need it derives from, downstream to the test case that verifies it.](/manual-images/links/impact-req.webp)
 
 - **Picking the requirement.** The list on the left holds the project's
   requirements as the requirements page's Table does, under the headings they

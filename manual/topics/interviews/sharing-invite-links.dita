@@ -13,6 +13,10 @@
       <li>They chat with the interviewer agent — replies stream in live.</li>
       <li>When they're done, the session is complete.</li>
     </ol>
+    <fig>
+      <title>Interviews: ① + New interview, and on an open interview ② Copy invite link and ③ Email invite.</title>
+      <image href="/manual-images/interviews/interviews.webp" scope="external" placement="break"><alt>Interviews: ① + New interview, and on an open interview ② Copy invite link and ③ Email invite.</alt></image>
+    </fig>
     <section id="emailing-an-invite">
       <title>Emailing an invite</title>
       <p>To have OpenV send the invite for you, click <b>Email invite</b> on an open interview and enter the person's email address. OpenV makes a new invite, names it after the address, and emails them the link with the interview's name and yours. They need no account: the link opens the same chat page.</p>

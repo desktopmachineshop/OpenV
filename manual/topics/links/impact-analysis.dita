@@ -7,6 +7,10 @@
   </prolog>
   <conbody>
     <p><b>Impact</b>, under <b>Verify</b> in the project menu, answers "what does a change to this requirement touch?" before you make it. Pick the requirement, or open the page from <b>Show impact →</b> on a requirement or a row of the Traceability Matrix. The analysis starts from a requirement and flows from it to every artifact its links lead to.</p>
+    <fig>
+      <title>Impact of REQ-3: upstream to the user need it derives from, downstream to the test case that verifies it.</title>
+      <image href="/manual-images/links/impact-req.webp" scope="external" placement="break"><alt>Impact of REQ-3: upstream to the user need it derives from, downstream to the test case that verifies it.</alt></image>
+    </fig>
     <ul>
       <li><b>Picking the requirement.</b> The list on the left holds the project's requirements as the requirements page's Table does, under the headings they sit in, each with its reference and title; fold a heading with its caret. Type in the search bar above it to narrow the list: a reference such as <i>REQ-73</i>, part of a title, or a chip from its caret (status, priority, owner, dates, Mine, In review). Click a requirement to run its impact; it stays highlighted. <b>‹ Hide list</b> folds the list away to give the result the width, and <b>› Show list</b> brings it back. On a phone the list sits above the result and folds away once you pick.</li>
       <li>The result is a tree diagram with the requirement in the middle. <b>Upstream</b> — what it depends on, its sources and rationale — branches out to the left; <b>Downstream</b> — what depends on it, what a change here could affect — branches out to the right. Each artifact hangs off the one it was reached through.</li>

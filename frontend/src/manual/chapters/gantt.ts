@@ -33,6 +33,8 @@ the middle of the window: its description, linked artifacts, to-dos and
 activity on the left, and everything the plan holds on it on the right. A
 milestone's open button shows the milestone beside the chart.
 
+![The Gantt: ① Add task, ② Add milestone, ③ Export, ④ the View picker, ⑤ Critical path and ⑥ Plan tools.](/manual-images/gantt/gantt.webp)
+
 On the timeline, each task is a bar from its start to its due date:
 
 - The bar **fills** from the left as the task progresses.
@@ -127,6 +129,8 @@ is its sub-tasks' effort added up. Its panel shows these, with no fields to
 set, and its bar does not drag: schedule the sub-tasks to move it. Dates a
 task had before it was given sub-tasks are no longer used. Its float is the least of its sub-tasks': it has no room when one of them has none. It cannot be linked to another task, since it is one of its sub-tasks that the other task waits for: link that sub-task. A relationship it was given before stays until you remove it.
 
+![A task with sub-tasks selected: its panel shows the dates its sub-tasks give it.](/manual-images/gantt/task-panel.webp)
+
 Fold a task with the arrow in the outline and its bar stands for everything
 under it:
 
@@ -142,6 +146,8 @@ under it:
 ## Listing, ordering and editing tasks
 
 The bar under the chart's header changes how the tasks are listed. It changes nothing in the plan itself.
+
+![The bar under the chart's header: ① Find a task, ② the filter, ③ Sort, ④ Group and ⑤ Columns.](/manual-images/gantt/list-bar.webp)
 
 - **Find a task** lists the tasks whose name contains what you type.
 - The **filter** lists only tasks that are not done, late, critical, behind the status date, not scheduled or over-allocated. In the outline, a task that matches keeps the tasks it sits under. **Dated only**, the checkbox beside it, leaves out the tasks with no dates, which have nothing to draw; it works with any filter and is remembered in your browser.
@@ -486,6 +492,8 @@ name, a date, and any criteria with their targets. An early milestone
 might ask only that every user need is addressed; a later one that 80% of
 requirements are verified.
 
+![① Add milestone, above the chart.](/manual-images/gantt/add-milestone.webp)
+
 A milestone's progress is how far its criteria have come toward their
 targets, averaged. It is **met** when every criterion has reached its
 target, and **late** when its date has passed and it is not met. Select a
@@ -546,6 +554,8 @@ that release. A release marked **Released** is met.
 - **CSV**: the tasks, then the milestones and their criteria.
 - **Microsoft Project (XML)**: a file Microsoft Project opens, with the tasks, their outline, dates, durations, progress, constraints, deadlines and relationships, the milestones, and the people with their assignments.
 
+![① Export, above the chart: choose the format from its list.](/manual-images/gantt/export.webp)
+
 In Excel and CSV, the **relationships** column names each driving task by
 its outline number and type, with any offset after it, as in *1.1FS,
 2SS+5*, and each task has its
@@ -579,6 +589,8 @@ Select a task in any of them to open its panel.
 ## All projects, and links between them
 
 **All projects** shows the plan of every project of the workspace that you can read, each on a line with its tasks, its milestones and its progress. **Level**, beside the Project heading, sets how far down the tasks go: Level 1, which it opens on until you choose another (your browser remembers the choice), is each project's top-level tasks, each level further adds the sub-tasks beneath their parents, whose bars stay as they do on the Gantt, and **All levels** goes all the way down. Milestones show at every level. The bars are the Gantt's own: green when done, red when late, filled as far as the work has gone, and a parent in grey. Each project's critical path is the top row of its line. The lines share one time scale and scroll sideways together, while the projects' names stay in place. A project's name opens its Gantt. A project that belongs under another is listed beneath it, indented, and the arrow beside a parent's name folds its projects away. The same chart has a page of its own that belongs to no project: **Plan**, in the workspace's menu, with its own **Critical path**, **Today** and time scale. Beside it under Plan, **My tasks** lists the tasks you work on across every project (the ones assigned to you on a board and the ones you are a resource of), the late ones first; a task's name opens its project's Gantt. On the workspace's **Plan** page, the **View** menu also draws every project at once with the views a project's Gantt has: **Gantt** (a row per project, its tasks beneath it), **Network**, **Calendar** and **Resource usage**, which adds up each person's work across the projects. These views only read: a task's open mark leads to its own project's Gantt, where it is changed.
+
+![All projects: each project's plan on a line of its own, and the links between projects under them.](/manual-images/gantt/all-projects.webp)
 
 A task can wait on a task of another project of the same workspace. In the task's panel, under **Other projects**, choose **Wait on a task of another project**, then the project, the task, the relationship and an offset. The task then follows the other one when the plan is recalculated, or at once on an automatic plan. The other project's task is never moved from here, and it is not a row of this plan: it is named on the task it is linked to, in both projects, where two joined rings beside the task's name mark the link (red when the dates break it; ⇄ before the name on the Timeline and All projects), and under **Links between projects** in All projects. A link whose dates are broken is marked.
 

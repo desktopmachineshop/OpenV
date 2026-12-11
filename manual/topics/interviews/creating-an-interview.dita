@@ -12,5 +12,9 @@
       <li><b>Brief for the interviewer agent</b> — what the interview should find out: topics, tone, questions to cover.</li>
       <li><b>Persona</b> (optional) — link the interview to the persona the participant represents. Several interviews can share one persona, so you can compare how different people in the same role describe their needs. The persona's title and description are included in the interviewer agent's context.</li>
     </ul>
+    <fig>
+      <title>The new interview form: its name, the interviewer's brief and a persona.</title>
+      <image href="/manual-images/interviews/new-interview.webp" scope="external" placement="break"><alt>The new interview form: its name, the interviewer's brief and a persona.</alt></image>
+    </fig>
   </conbody>
 </concept>

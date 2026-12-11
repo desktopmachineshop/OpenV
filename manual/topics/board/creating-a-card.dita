@@ -12,5 +12,9 @@
       <li><b>Assignee</b> — Unassigned, <i>Me</i>, or any <b>agent</b>.</li>
       <li><b>Artifact IDs</b> — optional comma-separated artifact IDs to attach the relevant requirements to the card.</li>
     </ul>
+    <fig>
+      <title>+ Add card opens the composer at the foot of the column.</title>
+      <image href="/manual-images/board/add-card.webp" scope="external" placement="break"><alt>+ Add card opens the composer at the foot of the column.</alt></image>
+    </fig>
   </conbody>
 </concept>

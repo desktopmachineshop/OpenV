@@ -3,5 +3,10 @@
 <concept id="columns">
   <title>Columns</title>
   <shortdesc>Backlog · To Do · In Progress · Review · Done. Each column shows its card count and has a <b>+ Add card</b> composer at the bottom.</shortdesc>
-  <conbody/>
+  <conbody>
+    <fig>
+      <title>The Board: ① + Add card at the foot of a column, and ② the button that opens a card in full.</title>
+      <image href="/manual-images/board/board.webp" scope="external" placement="break"><alt>The Board: ① + Add card at the foot of a column, and ② the button that opens a card in full.</alt></image>
+    </fig>
+  </conbody>
 </concept>

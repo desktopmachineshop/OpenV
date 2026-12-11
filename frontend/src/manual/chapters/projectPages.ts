@@ -47,6 +47,8 @@ or the system; what they did, coloured like its dot on Home; and the thing
 they did it to, by its reference and title, as a link that opens it.
 **Type** narrows the log to one kind of event.
 
+![Activity: ① the ▸ at the end of an event shows its detail.](/manual-images/project-pages/activity.webp)
+
 Click **▸** at the end of an event for its detail:
 
 - a status change shows the old and new status as chips, with the version;
@@ -68,6 +70,8 @@ and its old address opens Requirements with the **Type: Design item** filter
 on. Switch to **Tree** to see the items nested as they are in the document:
 an item under another is drawn under it.
 
+![Design items: Requirements with the Type: Design item filter.](/manual-images/project-pages/design.webp)
+
 Select an item to read it in the detail panel: its text straight under its
 title, its attributes, the requirements it **satisfies** (and anything else
 it links to, such as the hazards it mitigates), and **Verified through**:
@@ -84,6 +88,8 @@ satisfies: it flows down to the item and what it links to.
 shows the run's passes in green, fails in red and blocked results in amber
 out of every test case in the project; the rest are still to go. Select a
 card to open the run and record results.
+
+![Tests: the newest runs as cards, then each test case with its last result.](/manual-images/project-pages/tests.webp)
 
 Below, **Test cases** lists every test case with its method (automated,
 manual or physical), the requirements it **verifies**, its **last result**
@@ -102,6 +108,8 @@ the **Working copy**, the project as it is now, at the top. Select a
 baseline to compare from it; it is marked **from**, and what it is compared
 to is marked **to**. Choose what to compare to under **Compare to**: the
 working copy or another baseline.
+
+![Baselines: the timeline on the left, and the comparison on the right.](/manual-images/project-pages/baselines.webp)
 
 The comparison counts the artifacts **added**, **changed** and **removed**,
 and lists every change with the fields that changed. **Text only** narrows
@@ -129,6 +137,8 @@ selected change's text stays on screen below it. With a change selected,
 to the first and last, and the text follows. When you compare to the working
 copy, the links of that artifact that are suspect now are named under it.
 **Open the full comparison** opens the comparison page with every link, and the same **Plan** figures above them.
+
+![The full comparison: where the plan stood on each side, then every artifact added, removed and modified.](/manual-images/project-pages/compare.webp)
 `;
 
 export default content;

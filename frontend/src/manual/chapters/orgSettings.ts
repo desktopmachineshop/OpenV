@@ -16,6 +16,8 @@ are admin-only; other members see read-only or explanatory views.
   force are listed on the [pricing page](/pricing).
 - **Details** — workspace ID, slug, and creation date.
 
+![Workspace settings → General.](/manual-images/org-settings/general.webp)
+
 ## Members
 
 The people in the workspace. Admins add members by email and manage each
@@ -25,6 +27,8 @@ member). Note the distinction:
 - **Workspace membership** gets someone into the workspace.
 - **Project access** is granted per project (Project Settings → Access) —
   directly or via teams.
+
+![Members: each member's workspace role, and Add member.](/manual-images/org-settings/members.webp)
 
 ### Who gets told
 
@@ -106,6 +110,8 @@ instead of offering *Create a new account*.
 how much of each is used. It is there so you find out before you are stopped,
 rather than at the moment something refuses you.
 
+![Limits: what the workspace may do, and how much of each it uses.](/manual-images/org-settings/limits.webp)
+
 | Limit | What it counts |
 | --- | --- |
 | Workspace members | People in the workspace. **Invitations you have sent but nobody has accepted count towards it**, so a seat is reserved from the moment you invite somebody. A **personal workspace always seats exactly one person** — you — and no plan changes that. |
@@ -149,12 +155,16 @@ access as a unit (Project Settings → Access → team access), with a role per
 grant. Admins create teams, add/remove members, rename, and delete them —
 deleting a team also removes its project access grants.
 
+![Teams, with + New team.](/manual-images/org-settings/teams.webp)
+
 > Teams are groups of people. They have nothing to do with agents, which
 > are arranged on the *Agents* page.
 
 ## Plan calendar
 
 The days of the week every project's plan in the workspace works, and the days each member is away. An admin sets the working days and anyone's time off; a member records their own time off. See *The plan (Gantt)* → *Working days* for what they do to a plan.
+
+![Plan calendar: the working days, and time off.](/manual-images/org-settings/plan-calendar.webp)
 
 ## AI Providers (admin only)
 
@@ -169,6 +179,8 @@ Per-provider configuration for agent runs:
   settings instead — see *Runs & runners*.)
 - Enable/disable providers for runs.
 
+![AI Providers: for each provider, its auth mode and default model.](/manual-images/org-settings/providers.webp)
+
 ## Runners
 
 Everything that executes agent work:
@@ -182,6 +194,8 @@ Everything that executes agent work:
 - **Worker keys** — shared workspace keys for self-managed always-on workers.
   The plaintext key is shown **once**, right after creation — store it
   safely. Keys can be revoked at any time.
+
+![Runners: ① Set up Agent Connector and ② Create key manually for your own runner, and ③ + Create key for a workspace key.](/manual-images/org-settings/runners.webp)
 
 A script, or an AI client that runs the \`openv-mcp\` server with a key, can
 also **create projects** with one, and file a project under a parent. A
