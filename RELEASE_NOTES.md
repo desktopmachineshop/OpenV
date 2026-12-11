@@ -22,6 +22,16 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
   kind of change and by project. Like *Usage*, it shows counts and dates
   only: no artifact's text and no project's name.
 
+### Security fixes
+
+- **Rebuilt on Go 1.26.12.** The server and the runner are built with
+  Go 1.26.12 and the newest Go networking library, which close five
+  advisories. Two let a crafted upload or request header make the server
+  use too much memory (GO-2026-7037, GO-2026-7039). Two let a very long
+  host name or a response with very many trailers use too much CPU
+  (GO-2026-7051, GO-2026-7052). One could let an HTTPS proxy see a
+  request meant for another server (GO-2026-7049).
+
 ## 0.38.1 — 2026-12-08
 
 Stable channel release since 2026-12-08.
