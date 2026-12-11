@@ -9,6 +9,8 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+## 0.39.0 — 2026-12-11
+
 ### New features
 
 - **See how new people take OpenV up.** Platform admins have an
