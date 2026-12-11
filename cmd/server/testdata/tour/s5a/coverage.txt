@@ -99,4 +99,4 @@ PUT /api/v1/links/{id}/confirm: 200, 404; links_managed_edits
 PUT /api/v1/me/comment-reads: 200, 400; review_chatter_search
 PUT /api/v1/projects/{id}: 200, 400; projects_templates
 
-s5a: 87 of 398 routes reached (21.9%), 86 with a 2xx or 3xx answer (21.6%)
+s5a: 87 of 400 routes reached (21.8%), 86 with a 2xx or 3xx answer (21.5%)

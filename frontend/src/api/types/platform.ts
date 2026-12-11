@@ -184,3 +184,72 @@ export interface AdminUsage {
   workspaces: WorkspaceUsage[];
   users: UserUsage[];
 }
+
+// GET /api/v1/admin/metrics/adoption: how each person has taken OpenV up,
+// counts and dates only (Go's usermetrics.Adoption). `created` maps an
+// artifact type to how many the person created; `milestones` maps each
+// first step reached to its day (YYYY-MM-DD).
+export type AdoptionMilestone =
+  | 'signed_up'
+  | 'joined_project'
+  | 'first_requirement'
+  | 'first_hazard'
+  | 'first_test_case'
+  | 'first_link'
+  | 'first_test_result'
+  | 'first_baseline'
+  | 'invited_someone'
+  | 'returned';
+
+export interface PersonAdoption {
+  id: string;
+  signed_up: string;
+  projects: number;
+  owned_projects: number;
+  workspaces_active: number;
+  created: Record<string, number>;
+  links: number;
+  test_results: number;
+  baselines: number;
+  comments: number;
+  invitations: number;
+  changes: number;
+  via_runner_key: number;
+  changes_recent: number;
+  active_days: number;
+  milestones: Partial<Record<AdoptionMilestone, string>>;
+}
+
+export interface AdminAdoption {
+  generated_at: string;
+  milestones: AdoptionMilestone[];
+  recent_days: number;
+  people: PersonAdoption[];
+}
+
+// GET /api/v1/admin/metrics/adoption/{id}: one person's drill-down. Their
+// projects are numbered, never named.
+export interface AdoptionAction {
+  event_type: string;
+  total: number;
+  recent: number;
+  via_runner_key: number;
+  last: string;
+}
+
+export interface AdoptionProject {
+  number: number;
+  workspace_id?: string;
+  role?: string;
+  created: Record<string, number>;
+  changes: number;
+  first_change?: string;
+  last_change?: string;
+}
+
+export interface PersonAdoptionDetail extends PersonAdoption {
+  recent_days: number;
+  active_days_recent: number;
+  actions: AdoptionAction[];
+  projects_detail: AdoptionProject[];
+}

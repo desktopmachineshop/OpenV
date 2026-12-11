@@ -129,6 +129,7 @@ func (a *app) handlers() {
 		UserMetricsService:   a.userMetricsService,
 		VisitorMetrics:       a.visitorMetrics,
 		UsageMetrics:         a.usageMetrics,
+		AdoptionMetrics:      a.adoptionMetrics,
 		ConnectedApps:        a.connectedApps,
 		VAPID:                a.vapid,
 		Provisioner:          a.provisioner,

@@ -54,7 +54,8 @@
     "key-projects",
     "project-covers",
     "email-invites",
-    "google-ai-studio"
+    "google-ai-studio",
+    "admin-adoption"
   ],
   "event_types": [
     "artifact.created",

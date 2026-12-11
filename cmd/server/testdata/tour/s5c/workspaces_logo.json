@@ -2252,7 +2252,11 @@
         "preview": true,
         "features": "<the stable channel's gates>"
       },
-      "gzip": "not compressed: the same answer as without Accept-Encoding"
+      "gzip": {
+        "content_encoding": "gzip",
+        "content_type": null,
+        "vary": "Accept-Encoding"
+      }
     },
     {
       "n": 48,

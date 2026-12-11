@@ -9,6 +9,29 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+### New features
+
+- **See how new people take OpenV up.** Platform admins have an
+  *Adoption* section on the Platform admin page. Pick a sign-up window
+  and it shows how many of those people joined a project, wrote a
+  requirement, recorded a hazard, wrote a test case, made a trace link,
+  recorded a test result, captured a baseline, invited someone and came
+  back another day, and how many days each step took. Each person shows
+  what they created by type, in how many projects, and how much of it ran
+  through their runner key. **Details** breaks one person's work down by
+  kind of change and by project. Like *Usage*, it shows counts and dates
+  only: no artifact's text and no project's name.
+
+### Security fixes
+
+- **Rebuilt on Go 1.26.12.** The server and the runner are built with
+  Go 1.26.12 and the newest Go networking library, which close five
+  advisories. Two let a crafted upload or request header make the server
+  use too much memory (GO-2026-7037, GO-2026-7039). Two let a very long
+  host name or a response with very many trailers use too much CPU
+  (GO-2026-7051, GO-2026-7052). One could let an HTTPS proxy see a
+  request meant for another server (GO-2026-7049).
+
 ### Maintenance updates
 
 - **Screenshots in the manual and the help panel.** Each page of the user

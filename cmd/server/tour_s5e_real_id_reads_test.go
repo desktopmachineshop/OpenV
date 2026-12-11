@@ -365,6 +365,7 @@ var realIdReadsSecondVars = map[string]string{
 }
 
 var realIdReadsIDs = map[string]string{
+	"admin":              "{{owner}}", // admin/metrics/adoption/{id}: a real account
 	"agent-runs":         "{{run}}",
 	"agents":             "tour-matrix",
 	"artifacts":          "{{a}}",

@@ -25,6 +25,7 @@ func (a *app) workspace() {
 	a.userMetricsService = usermetrics.NewDefaultService(a.userMetricsRepo)
 	a.visitorMetrics = usermetrics.NewDefaultVisitorService(a.userMetricsRepo)
 	a.usageMetrics = usermetrics.NewDefaultUsageService(a.userMetricsRepo)
+	a.adoptionMetrics = usermetrics.NewDefaultAdoptionService(a.userMetricsRepo)
 	a.memberService = members.NewDefaultService(a.memberRepo)
 	a.orgService = orgs.NewDefaultService(a.orgRepo)
 

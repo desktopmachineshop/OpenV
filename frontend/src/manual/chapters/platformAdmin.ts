@@ -61,6 +61,37 @@ did that shows in a project's Activity; jobs the system runs itself do not
 count. A person who only reads is paced on the days they signed in. Hover
 a badge to see the two totals it compares.
 
+## Adoption
+
+The *Adoption* section shows how people take OpenV up once they sign up:
+which first steps they reach, how soon, and what they create. Like
+*Usage* it shows **counts and dates only**. It never shows what an
+artifact says, its title or its reference, and it never names a project.
+
+- Choose a **sign-up window** (the last 7, 30 or 90 days, or everyone).
+  The tiles show how many people signed up in it and the share who
+  started on a project, wrote a requirement and came back on another day.
+- The **first steps** list each step: joining or starting a project,
+  writing a requirement, recording a hazard, writing a test case, making a
+  trace link, recording a test result, capturing a baseline, inviting
+  someone and coming back on a second day. Each shows how many people in
+  the window reached it, their share, and the median number of days from
+  signing up to reaching it.
+- Each person's row shows when they signed up, in how many projects they
+  work, what they created by type (requirements, hazards, test cases and
+  the rest), their links, their changes in the last 30 days and how many
+  of the first steps they have reached. Search by name or email.
+- **Details** opens one person: the day each step was reached, counted in
+  days after signing up; what they created; their changes by kind (all
+  time, the last 30 days and through a runner key); and their projects,
+  shown as *Project 1*, *Project 2* and so on in the order they came to
+  them, with the workspace, their role and what they created in each.
+
+A person's change is one they made signed in, or through their own runner
+key, as the MCP server and scripts do; the share made through a key shows
+how much of their work runs from tools. A change an agent makes is the
+agent's, not the person's who started it.
+
 ## Workspaces and plans
 
 The *Workspaces* table (in *Usage*, *By workspace*, once your release has

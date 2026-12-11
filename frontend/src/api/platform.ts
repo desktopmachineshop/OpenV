@@ -6,7 +6,17 @@
 
 import { client } from './http';
 import type { Org } from './types/orgs';
-import type { AdminUsage, AdminUser, AdminWorkspace, ReleaseInfo, SiteVisit, UserDashboard, VisitorDashboard } from './types/platform';
+import type {
+  AdminAdoption,
+  AdminUsage,
+  AdminUser,
+  AdminWorkspace,
+  PersonAdoptionDetail,
+  ReleaseInfo,
+  SiteVisit,
+  UserDashboard,
+  VisitorDashboard,
+} from './types/platform';
 import type { WorkspacePlan } from '../generated/contract';
 
 export const releaseAPI = {
@@ -40,6 +50,8 @@ export const adminAPI = {
   userMetrics: () => client.get<UserDashboard>('/api/v1/admin/metrics/users'),
   visitorMetrics: () => client.get<VisitorDashboard>('/api/v1/admin/metrics/visitors'),
   usage: () => client.get<AdminUsage>('/api/v1/admin/metrics/usage'),
+  adoption: () => client.get<AdminAdoption>('/api/v1/admin/metrics/adoption'),
+  personAdoption: (userId: string) => client.get<PersonAdoptionDetail>(`/api/v1/admin/metrics/adoption/${userId}`),
   setPlan: (orgId: string, plan: string) => client.put<Org>(`/api/v1/orgs/${orgId}/plan`, { plan }),
   setAdmin: (userId: string, isAdmin: boolean) =>
     client.put<AdminUser>(`/api/v1/admin/users/${userId}/admin`, { is_admin: isAdmin }),

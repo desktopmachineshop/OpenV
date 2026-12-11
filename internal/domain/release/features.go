@@ -92,6 +92,7 @@ var Registry = []Feature{
 	{Key: FeatureProjectCovers, ShippedIn: "0.37.0", Summary: "Give a project a cover photo from its Overview, and see each project's photo on its card in All projects"},
 	{Key: FeatureEmailInvites, ShippedIn: "0.38.0", Summary: "Email an interview invite straight to the person you want to hear from, and add someone with no account to a project: OpenV emails them an invitation that opens the project once they join"},
 	{Key: FeatureGoogleAIStudio, ShippedIn: "0.38.0", Summary: "Google AI Studio as an agent provider: paste a Gemini API key from AI Studio into workspace settings and agents run on it in every project, with no Google sign-in"},
+	{Key: FeatureAdminAdoption, ShippedIn: "0.39.0", Summary: "Platform admins see how new people take OpenV up: a sign-up funnel of first steps, and for each person what they created by type, in how many projects and through which channel, in counts only"},
 }
 
 // Feature keys the code gates on.
@@ -385,6 +386,11 @@ const (
 	// key whatever the project's agent auth. Like antigravity-cli it gates
 	// choosing the provider, never a run.
 	FeatureGoogleAIStudio = "google-ai-studio"
+	// FeatureAdminAdoption is the platform admin's adoption view (GET
+	// /api/v1/admin/metrics/adoption and .../adoption/{id}): the sign-up
+	// funnel of first steps and each person's counts by artifact type,
+	// action, project and channel. Gated on the admin's active workspace.
+	FeatureAdminAdoption = "admin-adoption"
 )
 
 // Enabled reports whether a feature is on for a workspace on the given

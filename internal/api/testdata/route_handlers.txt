@@ -41,6 +41,8 @@ PUT /api/v1/admin/users/{id}/admin -> AdminSetUserAdmin
 GET /api/v1/admin/metrics/users -> AdminUserMetrics
 GET /api/v1/admin/metrics/visitors -> AdminVisitorMetrics
 GET /api/v1/admin/metrics/usage -> AdminUsageMetrics
+GET /api/v1/admin/metrics/adoption -> AdminAdoptionMetrics
+GET /api/v1/admin/metrics/adoption/{id} -> AdminPersonAdoption
 POST /api/v1/public/visits -> RecordSiteVisit
 GET /api/v1/public/plans -> GetPublicPlans
 GET /api/v1/orgs/{id}/billing -> GetOrgBilling
