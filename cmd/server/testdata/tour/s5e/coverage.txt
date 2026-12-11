@@ -59,6 +59,8 @@ DELETE /mcp: 405; phantom_matrix (errors only)
 GET /.well-known/oauth-authorization-server: 200; phantom_matrix
 GET /.well-known/oauth-protected-resource: 200; phantom_matrix
 GET /.well-known/oauth-protected-resource/mcp: 200; phantom_matrix
+GET /api/v1/admin/metrics/adoption: 200, 401, 403; phantom_matrix
+GET /api/v1/admin/metrics/adoption/{id}: 401, 403, 404; phantom_matrix (errors only)
 GET /api/v1/admin/metrics/usage: 200, 401, 403; phantom_matrix
 GET /api/v1/admin/metrics/users: 200, 401, 403; phantom_matrix
 GET /api/v1/admin/metrics/visitors: 200, 401, 403; phantom_matrix
@@ -410,4 +412,4 @@ PUT /api/v1/work-items/{id}/external-links/{otherId}: 401, 404; phantom_matrix (
 PUT /api/v1/work-items/{id}/relationships/{otherId}: 401, 404; phantom_matrix (errors only)
 PUT /api/v1/work-items/{id}/schedule: 401, 404; phantom_matrix (errors only)
 
-s5e: 397 of 398 routes reached (99.7%), 176 with a 2xx or 3xx answer (44.2%)
+s5e: 399 of 400 routes reached (99.8%), 177 with a 2xx or 3xx answer (44.2%)

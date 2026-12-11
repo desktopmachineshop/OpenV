@@ -1,10 +1,11 @@
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { AdminUser, AdminWorkspace, PLANS, adminAPI } from '../api/client';
-import { ADMIN_USAGE_FEATURE } from '../features';
+import { ADMIN_ADOPTION_FEATURE, ADMIN_USAGE_FEATURE } from '../features';
 import { useFeature } from '../hooks/useFeature';
 import { AdminToggle, PlanSelect, ResetLinkButton, linkButton } from '../components/admin/adminControls';
 import { UsageOverview } from '../components/admin/UsageOverview';
+import { AdoptionOverview } from '../components/admin/AdoptionOverview';
 import { apiErrorMessage } from '../api/errors';
 import { Navbar } from '../components/Navbar';
 import { UserDashboard } from '../components/admin/UserDashboard';
@@ -55,6 +56,7 @@ export const PlatformAdmin: React.FC = () => {
   const [copied, setCopied] = useState(false);
   // The usage view replaces the two plain tables once it is in the release.
   const usageOn = useFeature(ADMIN_USAGE_FEATURE);
+  const adoptionOn = useFeature(ADMIN_ADOPTION_FEATURE);
   const [reload, setReload] = useState(0);
 
   const load = useCallback(async () => {
@@ -214,6 +216,7 @@ export const PlatformAdmin: React.FC = () => {
         {usageOn && (
           <UsageOverview compact={compact} workspaces={workspaces} users={users} onChangePlan={changePlan} reload={reload} {...personActions} />
         )}
+        {adoptionOn && <AdoptionOverview compact={compact} workspaces={workspaces} users={users} reload={reload} />}
 
         <section className="card" hidden={usageOn} style={{ padding: compact ? 14 : 20, marginBottom: 16 }}>
           <h2 style={{ margin: '0 0 10px', fontSize: 18 }}>Workspaces</h2>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="adoption">
+  <title>Adoption</title>
+  <shortdesc>The <i>Adoption</i> section shows how people take OpenV up once they sign up: which first steps they reach, how soon, and what they create. Like <i>Usage</i> it shows <b>counts and dates only</b>. It never shows what an artifact says, its title or its reference, and it never names a project.</shortdesc>
+  <conbody>
+    <ul>
+      <li>Choose a <b>sign-up window</b> (the last 7, 30 or 90 days, or everyone). The tiles show how many people signed up in it and the share who started on a project, wrote a requirement and came back on another day.</li>
+      <li>The <b>first steps</b> list each step: joining or starting a project, writing a requirement, recording a hazard, writing a test case, making a trace link, recording a test result, capturing a baseline, inviting someone and coming back on a second day. Each shows how many people in the window reached it, their share, and the median number of days from signing up to reaching it.</li>
+      <li>Each person's row shows when they signed up, in how many projects they work, what they created by type (requirements, hazards, test cases and the rest), their links, their changes in the last 30 days and how many of the first steps they have reached. Search by name or email.</li>
+      <li><b>Details</b> opens one person: the day each step was reached, counted in days after signing up; what they created; their changes by kind (all time, the last 30 days and through a runner key); and their projects, shown as <i>Project 1</i>, <i>Project 2</i> and so on in the order they came to them, with the workspace, their role and what they created in each.</li>
+    </ul>
+    <p>A person's change is one they made signed in, or through their own runner key, as the MCP server and scripts do; the share made through a key shows how much of their work runs from tools. A change an agent makes is the agent's, not the person's who started it.</p>
+  </conbody>
+</concept>

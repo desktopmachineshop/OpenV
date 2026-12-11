@@ -14,6 +14,7 @@ import (
 
 	"github.com/openv/requirements-platform/internal/domain/orgs"
 	"github.com/openv/requirements-platform/internal/domain/release"
+	"github.com/openv/requirements-platform/internal/domain/usermetrics"
 	"github.com/openv/requirements-platform/internal/domain/users"
 )
 
@@ -24,6 +25,8 @@ func (h *Handler) registerAdminRoutes(router *mux.Router) {
 	router.HandleFunc("/api/v1/admin/metrics/users", h.AdminUserMetrics).Methods("GET")
 	router.HandleFunc("/api/v1/admin/metrics/visitors", h.AdminVisitorMetrics).Methods("GET")
 	router.HandleFunc("/api/v1/admin/metrics/usage", h.AdminUsageMetrics).Methods("GET")
+	router.HandleFunc("/api/v1/admin/metrics/adoption", h.AdminAdoptionMetrics).Methods("GET")
+	router.HandleFunc("/api/v1/admin/metrics/adoption/{id}", h.AdminPersonAdoption).Methods("GET")
 	router.HandleFunc("/api/v1/public/visits", h.RecordSiteVisit).Methods("POST")
 }
 
@@ -172,4 +175,59 @@ func (h *Handler) AdminUsageMetrics(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	respondJSON(w, http.StatusOK, u)
+}
+
+// adoptionService answers the adoption service once the caller is a
+// platform admin whose active workspace has the adoption view, writing the
+// refusal and answering nil otherwise.
+func (h *Handler) adoptionService(w http.ResponseWriter, r *http.Request) usermetrics.AdoptionService {
+	if h.requirePlatformAdmin(w, r, "platform admins only", http.StatusUnauthorized) == nil {
+		return nil
+	}
+	if !h.featureEnabled(r, ActiveOrg(r), release.FeatureAdminAdoption) {
+		writeJSONError(w, http.StatusForbidden, "the adoption view is not in your workspace's release yet")
+		return nil
+	}
+	if h.AdoptionMetrics == nil {
+		writeJSONError(w, http.StatusServiceUnavailable, "adoption metrics are not available")
+		return nil
+	}
+	return h.AdoptionMetrics
+}
+
+// AdminAdoptionMetrics answers the adoption view: for every person, the
+// day they reached each first step and their counts by artifact type, by
+// kind of change and by channel. Counts and dates only, never what any
+// artifact says or what any project is called (FeatureAdminAdoption).
+func (h *Handler) AdminAdoptionMetrics(w http.ResponseWriter, r *http.Request) {
+	svc := h.adoptionService(w, r)
+	if svc == nil {
+		return
+	}
+	a, err := svc.Adoption()
+	if err != nil {
+		respondInternal(w, r, "failed to build the adoption view", err)
+		return
+	}
+	respondJSON(w, http.StatusOK, a)
+}
+
+// AdminPersonAdoption answers one person's drill-down: their row of the
+// adoption view, their changes by kind and their projects, numbered rather
+// than named.
+func (h *Handler) AdminPersonAdoption(w http.ResponseWriter, r *http.Request) {
+	svc := h.adoptionService(w, r)
+	if svc == nil {
+		return
+	}
+	d, err := svc.Person(mux.Vars(r)["id"])
+	if err != nil {
+		if errors.Is(err, usermetrics.ErrUnknownPerson) {
+			writeJSONError(w, http.StatusNotFound, err.Error())
+			return
+		}
+		respondInternal(w, r, "failed to build the person's adoption", err)
+		return
+	}
+	respondJSON(w, http.StatusOK, d)
 }

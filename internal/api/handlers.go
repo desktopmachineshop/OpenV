@@ -148,6 +148,9 @@ type HandlerDeps struct {
 	// UsageMetrics answers the platform admin's usage view: counts per
 	// workspace and person, and their pace. nil answers 503.
 	UsageMetrics usermetrics.UsageService
+	// AdoptionMetrics answers the platform admin's adoption view: the
+	// sign-up funnel and each person's counts by type, action and project.
+	AdoptionMetrics usermetrics.AdoptionService
 	// ConnectedApps holds the AI clients members attach to a workspace over
 	// the remote MCP endpoint, their consents and their tokens (REQ-44). nil
 	// turns the endpoint and its OAuth off: they answer 404.

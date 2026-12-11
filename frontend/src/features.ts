@@ -91,6 +91,11 @@ export const ARTIFACT_REINSTATE_FEATURE: FeatureKey = 'artifact-reinstate';
 // filtered by plan or workspace.
 export const ADMIN_USAGE_FEATURE: FeatureKey = 'admin-usage';
 
+// The platform admin's adoption view (components/admin/AdoptionOverview):
+// the sign-up funnel of first steps and each person's counts by artifact
+// type, kind of change, project and channel.
+export const ADMIN_ADOPTION_FEATURE: FeatureKey = 'admin-adoption';
+
 /**
  * The project plan (internal/domain/plan): the Gantt page under Plan, a
  * task's schedule, sub-tasks, dependencies and to-dos, milestones with

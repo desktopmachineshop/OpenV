@@ -69,6 +69,7 @@ export const FEATURE_KEYS = [
   'project-covers',
   'email-invites',
   'google-ai-studio',
+  'admin-adoption',
 ] as const;
 export type FeatureKey = (typeof FEATURE_KEYS)[number];
 
