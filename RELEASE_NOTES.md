@@ -9,6 +9,14 @@ is in [CONTRIBUTING.md](CONTRIBUTING.md#release-notes).
 
 ## Unreleased
 
+### Security fixes
+
+- **The web app's connection library carries two security fixes.** The app
+  now uses axios 1.22.0, which closes two published advisories: a crash when
+  a request is cleaned up (GHSA-6746-99mh-37fc), and requests that could be
+  sent to another address (GHSA-26pv-57r2-4g6r). Nothing you do in the app
+  changes.
+
 ## 0.39.0 — 2026-12-11
 
 Stable channel release since 2026-12-11.
